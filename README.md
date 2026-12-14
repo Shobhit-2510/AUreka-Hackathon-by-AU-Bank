@@ -74,8 +74,32 @@ Run these commands from inside the `frontend` directory.
 
 ## Project Structure
 ```text
+
+AUreka-Hackathon-by-AU-Bank/
+│
 ├── backend/
-├── frontend/
+│   └── Backend application and API services
+│
 ├── eval/
+│   └── Evaluation datasets and testing resources
+│
+├── frontend/
+│   ├── public/
+│   │   └── Static assets and widget demo
+│   │
+│   ├── src/
+│   │   ├── components/
+│   │   ├── services/
+│   │   ├── hooks/
+│   │   ├── assets/
+│   │   └── ...
+│   │
+│   ├── .env.example
+│   ├── index.html
+│   ├── package.json
+│   └── vite.config.js
+│
+├── .gitignore
 └── README.md
+
 ```
