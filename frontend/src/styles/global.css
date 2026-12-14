@@ -1,0 +1,163 @@
+/* AUra Assistant - Full-Page Black, White & Light Grey Design Tokens
+ * Primary: #000000 | Main Bg: #FFFFFF | Secondary Bg: #F2F2F2 | Borders: #D0D0D0 | Text: #222222
+ * Scoped on :host and .aura-shell for Shadow DOM compatibility.
+ */
+
+:host {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 620px;
+  contain: layout style;
+}
+
+:host,
+.aura-shell {
+  --aura-black: #000000;
+  --aura-black-hover: #222222;
+  --aura-white: #ffffff;
+  --aura-grey-light: #f2f2f2;
+  --aura-grey-surface: #fafafa;
+  --aura-grey-hover: #e8e8e8;
+  --aura-border-grey: #d0d0d0;
+  --aura-border-subtle: #e5e5e5;
+  --aura-text: #222222;
+  --aura-text-secondary: #444444;
+  --aura-text-muted: #666666;
+
+  --aura-success: #16a34a;
+  --aura-danger: #dc2626;
+  --aura-danger-bg: #fef2f2;
+  --aura-danger-border: #fecaca;
+
+  --aura-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
+  --aura-shadow-md: 0 4px 18px rgba(0, 0, 0, 0.07);
+  --aura-shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.14);
+
+  --aura-radius-sm: 8px;
+  --aura-radius-md: 12px;
+  --aura-radius-lg: 16px;
+  --aura-radius-pill: 9999px;
+
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: var(--aura-text);
+  font-size: 14px;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1.5;
+  text-align: left;
+  letter-spacing: normal;
+  word-spacing: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Optional dark theme support via data-theme="dark" */
+.aura-shell[data-theme='dark'] {
+  --aura-white: #141414;
+  --aura-grey-surface: #1b1b1b;
+  --aura-grey-light: #242424;
+  --aura-grey-hover: #2e2e2e;
+  --aura-border-grey: #3a3a3a;
+  --aura-border-subtle: #2c2c2c;
+  --aura-text: #f3f3f3;
+  --aura-text-secondary: #cccccc;
+  --aura-text-muted: #999999;
+}
+
+.aura-shell *,
+.aura-shell *::before,
+.aura-shell *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #ffffff;
+  color: #222222;
+}
+
+.aura-shell button,
+.aura-shell input,
+.aura-shell textarea,
+.aura-shell select {
+  font-family: inherit;
+}
+
+.aura-shell button {
+  cursor: pointer;
+}
+
+.aura-shell button:focus-visible,
+.aura-shell a:focus-visible,
+.aura-shell textarea:focus-visible,
+.aura-shell input:focus-visible {
+  outline: 2px solid var(--aura-black);
+  outline-offset: 2px;
+}
+
+/* Monochrome AU Circular Brand Emblem */
+.aura-au-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--aura-black);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  flex-shrink: 0;
+  user-select: none;
+  box-shadow: var(--aura-shadow-sm);
+}
+
+.aura-au-badge--sm {
+  width: 32px;
+  height: 32px;
+  font-size: 12px;
+}
+
+.aura-au-badge--md {
+  width: 36px;
+  height: 36px;
+  font-size: 13.5px;
+}
+
+.aura-au-badge--lg {
+  width: 44px;
+  height: 44px;
+  font-size: 16px;
+}
+
+.aura-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.aura-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.aura-scroll::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.18);
+  border-radius: 999px;
+}
+
+.aura-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.aura-spin {
+  animation: auraSpin 0.9s linear infinite;
+}
+
+@keyframes auraSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}

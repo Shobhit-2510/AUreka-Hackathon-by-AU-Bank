@@ -1,0 +1,62 @@
+{
+  "name": "aura-chatbot",
+  "version": "1.0.0",
+  "private": false,
+  "description": "AUra – Intelligent Banking Discovery Assistant for AU Small Finance Bank with Text Chat, Live Voice, Shadow DOM Web Component, and FastAPI integration.",
+  "type": "module",
+  "main": "./dist/lib/aura-widget.js",
+  "module": "./dist/lib/aura-widget.es.js",
+  "exports": {
+    ".": {
+      "import": "./dist/lib/aura-widget.es.js",
+      "require": "./dist/lib/aura-widget.js"
+    },
+    "./widget": {
+      "import": "./dist/lib/aura-widget.es.js",
+      "script": "./dist/lib/aura-widget.js"
+    },
+    "./react": {
+      "import": "./dist/react/aura-react.js",
+      "require": "./dist/react/aura-react.cjs"
+    },
+    "./style.css": "./dist/react/aura-react.css"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:lib": "vite build --config vite.lib.config.js && vite build --config vite.react.config.js",
+    "build:all": "npm run build && npm run build:lib",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "keywords": [
+    "aura",
+    "au-bank",
+    "banking-assistant",
+    "ai-chatbot",
+    "voice-assistant",
+    "web-component",
+    "shadow-dom",
+    "react"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "lucide-react": "^0.511.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.3.0",
+    "@testing-library/user-event": "^14.6.1",
+    "@vitejs/plugin-react": "^4.4.1",
+    "jsdom": "^26.1.0",
+    "vite": "^6.3.5",
+    "vitest": "^3.1.3"
+  }
+}

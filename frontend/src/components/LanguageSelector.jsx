@@ -1,0 +1,89 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { Check, ChevronDown, Globe } from 'lucide-react';
+import { SUPPORTED_LANGUAGES } from '../utils/i18n.js';
+
+/**
+ * Language selection dropdown supporting English, Hindi, and Hinglish.
+ */
+export default function LanguageSelector({ language, onChange }) {
+  const [isOpen, setIsOpen] = useState(false);
+  const containerRef = useRef(null);
+
+  useEffect(() => {
+    const handleOutsideClick = (event) => {
+      if (containerRef.current && !containerRef.current.contains(event.target)) {
+        setIsOpen(false);
+      }
+    };
+
+    const handleEscape = (event) => {
+      if (event.key === 'Escape') {
+        setIsOpen(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleOutsideClick);
+    document.addEventListener('keydown', handleEscape);
+    return () => {
+      document.removeEventListener('mousedown', handleOutsideClick);
+      document.removeEventListener('keydown', handleEscape);
+    };
+  }, []);
+
+  const current =
+    SUPPORTED_LANGUAGES.find((item) => item.code === language) || SUPPORTED_LANGUAGES[0];
+
+  const handleSelect = (code) => {
+    onChange(code);
+    setIsOpen(false);
+  };
+
+  return (
+    <div className="aura-lang-selector" ref={containerRef}>
+      <button
+        type="button"
+        className="aura-lang-trigger"
+        onClick={() => setIsOpen((prev) => !prev)}
+        aria-haspopup="listbox"
+        aria-expanded={isOpen}
+        aria-label="Select conversation language"
+      >
+        <Globe size={16} strokeWidth={2} />
+        <span>{current.label}</span>
+        <ChevronDown size={15} strokeWidth={2.2} />
+      </button>
+
+      {isOpen && (
+        <div
+          className="aura-lang-menu"
+          role="listbox"
+          aria-label="Supported languages"
+        >
+          {SUPPORTED_LANGUAGES.map((item) => {
+            const selected = item.code === language;
+            return (
+              <button
+                key={item.code}
+                type="button"
+                role="option"
+                aria-selected={selected}
+                className={`aura-lang-option ${
+                  selected ? 'aura-lang-option--selected' : ''
+                }`}
+                onClick={() => handleSelect(item.code)}
+              >
+                <div>
+                  <div>{item.label}</div>
+                  {item.nativeHint !== item.label && (
+                    <div className="aura-lang-option__sub">{item.nativeHint}</div>
+                  )}
+                </div>
+                {selected && <Check size={15} />}
+              </button>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+}

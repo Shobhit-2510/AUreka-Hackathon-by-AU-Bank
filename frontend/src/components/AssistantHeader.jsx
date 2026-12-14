@@ -1,0 +1,65 @@
+import React from 'react';
+import { ShieldCheck } from 'lucide-react';
+import LanguageSelector from './LanguageSelector.jsx';
+
+/**
+ * Full-width Black AUra Assistant Header with AU emblem,
+ * Source-Grounded status indicator, and Language dropdown.
+ */
+export default function AssistantHeader({
+  copy,
+  brandTitle,
+  language,
+  onLanguageChange,
+}) {
+  return (
+    <div className="aura-assistant-header">
+      <div className="aura-assistant-header__waves" aria-hidden="true">
+        <svg viewBox="0 0 600 140" fill="none" preserveAspectRatio="none">
+          <path
+            d="M40 140C150 40 280 20 420 75C510 110 560 40 600 10V140H40Z"
+            fill="url(#auraWaveGrad1)"
+          />
+          <path
+            d="M120 140C240 60 360 95 490 35C540 12 575 22 600 45V140H120Z"
+            fill="url(#auraWaveGrad2)"
+          />
+          <defs>
+            <linearGradient id="auraWaveGrad1" x1="40" y1="20" x2="600" y2="140" gradientUnits="userSpaceOnUse">
+              <stop stopColor="#FFFFFF" stopOpacity="0.1" />
+              <stop offset="1" stopColor="#FFFFFF" stopOpacity="0.02" />
+            </linearGradient>
+            <linearGradient id="auraWaveGrad2" x1="120" y1="12" x2="600" y2="140" gradientUnits="userSpaceOnUse">
+              <stop stopColor="#FFFFFF" stopOpacity="0.08" />
+              <stop offset="1" stopColor="#FFFFFF" stopOpacity="0.01" />
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+
+      <div className="aura-assistant-header__left">
+        <span className="aura-au-badge aura-au-badge--lg" aria-hidden="true">
+          AU
+        </span>
+        <div className="aura-assistant-header__titles">
+          <h1 className="aura-assistant-header__title">
+            {brandTitle || copy.assistantTitle}
+          </h1>
+          <p className="aura-assistant-header__subtitle">{copy.assistantSubtitle}</p>
+        </div>
+      </div>
+
+      <div className="aura-assistant-header__right">
+        <div
+          className="aura-status-badge"
+          title="Answers are grounded in official AU Bank sources from the backend RAG service"
+        >
+          <ShieldCheck size={16} strokeWidth={2} />
+          <span>{copy.sourceGrounded}</span>
+        </div>
+
+        <LanguageSelector language={language} onChange={onLanguageChange} />
+      </div>
+    </div>
+  );
+}

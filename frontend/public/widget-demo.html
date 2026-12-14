@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AUra Shadow DOM Host Isolation Demo</title>
+    <!-- Intentionally hostile host styles to verify Shadow DOM CSS isolation -->
+    <style>
+      body {
+        margin: 0;
+        padding: 24px;
+        font-family: Georgia, serif;
+        background: #f1f5f9;
+        color: #b91c1c;
+      }
+      .host-banner {
+        margin-bottom: 16px;
+        padding: 12px 16px;
+        border-radius: 10px;
+        background: #ffffff;
+        border: 2px dashed #94a3b8;
+        color: #1e293b;
+      }
+      button {
+        background: #84cc16 !important;
+        color: #000000 !important;
+        border-radius: 0 !important;
+      }
+      h1 {
+        font-size: 32px;
+        color: #b91c1c;
+      }
+      .widget-slot {
+        height: 760px;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="host-banner">
+      <h1 style="margin: 0 0 6px; font-size: 18px;">Host Page (Conflicting Global CSS Active)</h1>
+      <p style="margin: 0 0 8px; font-size: 13px;">
+        This page defines aggressive global styles (green buttons, Georgia serif, red text).
+        The embedded <code>&lt;aura-assistant&gt;</code> below remains isolated via Shadow DOM.
+      </p>
+      <button type="button">Host Page Button (Affected by Global CSS)</button>
+    </div>
+
+    <div class="widget-slot">
+      <aura-assistant
+        api-url="http://localhost:8000"
+        language="Hinglish"
+        theme="light"
+      ></aura-assistant>
+    </div>
+
+    <script type="module" src="/widget/register.js"></script>
+  </body>
+</html>
