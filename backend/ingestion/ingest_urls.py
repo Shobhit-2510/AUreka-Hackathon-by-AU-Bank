@@ -11,7 +11,7 @@ from langchain_huggingface import HuggingFaceEmbeddings
 from read_sitemap import load_sitemap_urls
 
 load_dotenv(Path(__file__).parents[1] / ".env")
-urls = load_sitemap_urls()
+urls = load_sitemap_urls()[:1]
 print(f"Found {len(urls)} URLs")
 
 # Extract webpage content
@@ -36,6 +36,7 @@ vectorstore = OpenSearchVectorSearch.from_documents(
     embedding=embeddings,
     opensearch_url=os.environ["OPENSEARCH_URL"],
     index_name="website-documents",
+    engine="lucene",
     http_auth=(
         os.environ["OPENSEARCH_USERNAME"],
         os.environ["OPENSEARCH_PASSWORD"],
