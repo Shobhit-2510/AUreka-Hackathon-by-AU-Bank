@@ -36,6 +36,7 @@ vectorstore = OpenSearchVectorSearch.from_documents(
     embedding=embeddings,
     opensearch_url=os.environ["OPENSEARCH_URL"],
     index_name="website-documents",
+    engine="lucene",
     http_auth=(
         os.environ["OPENSEARCH_USERNAME"],
         os.environ["OPENSEARCH_PASSWORD"],
