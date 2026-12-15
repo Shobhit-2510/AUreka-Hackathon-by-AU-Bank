@@ -5,9 +5,20 @@ import { SUPPORTED_LANGUAGES } from '../utils/i18n.js';
 /**
  * Language selection dropdown supporting English, Hindi, and Hinglish.
  */
-export default function LanguageSelector({ language, onChange }) {
+export default function LanguageSelector({
+  language,
+  onChange,
+  openSignal = 0,
+  highlighted = false,
+}) {
   const [isOpen, setIsOpen] = useState(false);
   const containerRef = useRef(null);
+
+  useEffect(() => {
+    if (openSignal > 0) {
+      setIsOpen(true);
+    }
+  }, [openSignal]);
 
   useEffect(() => {
     const handleOutsideClick = (event) => {
@@ -43,6 +54,13 @@ export default function LanguageSelector({ language, onChange }) {
       <button
         type="button"
         className="aura-lang-trigger"
+        style={
+          highlighted
+            ? {
+                boxShadow: '0 0 0 3px rgba(255, 255, 255, 0.55)',
+              }
+            : undefined
+        }
         onClick={() => setIsOpen((prev) => !prev)}
         aria-haspopup="listbox"
         aria-expanded={isOpen}

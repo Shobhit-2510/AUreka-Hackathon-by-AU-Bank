@@ -32,25 +32,65 @@ describe('AUra Assistant - Rich Formatting, Modals, Preserved Voice Service & We
     expect(screen.getByText('₹0')).toBeInTheDocument();
   });
 
-  it('opens Search, Login, and Open Account modals from the Top Navbar', async () => {
+  it('opens Search, in-app Demo Login, and in-app Open Account modals without external redirects', async () => {
     const user = userEvent.setup();
     render(<App />);
 
+    // Search modal
     await user.click(screen.getByRole('button', { name: 'Search questions and messages' }));
-    const dialog = screen.getByRole('dialog');
-    expect(dialog).toBeInTheDocument();
-    const searchInput = within(dialog).getByPlaceholderText('Search recent or suggested topics...');
+    const searchDialog = screen.getByRole('dialog');
+    expect(searchDialog).toBeInTheDocument();
+    const searchInput = within(searchDialog).getByPlaceholderText('Search recent or suggested topics...');
     await user.type(searchInput, 'Service charges');
-    expect(within(dialog).getByRole('button', { name: 'Service charges details' })).toBeInTheDocument();
-    await user.click(within(dialog).getByRole('button', { name: 'Close dialog' }));
+    expect(within(searchDialog).getByRole('button', { name: 'Service charges details' })).toBeInTheDocument();
+    await user.click(within(searchDialog).getByRole('button', { name: 'Close dialog' }));
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
 
+    // In-app Demo Login modal (no external au.bank.in link, no password field, has validation, Close & Cancel)
     await user.click(screen.getByRole('button', { name: 'Login' }));
-    expect(screen.getByText('AU Bank Customer Login')).toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: 'Close' }));
+    const loginDialog = screen.getByRole('dialog');
+    expect(within(loginDialog).getByText('AU Bank Customer Login')).toBeInTheDocument();
+    expect(within(loginDialog).getByText(/Demo Login Preview/i)).toBeInTheDocument();
+    expect(loginDialog.querySelector('a[href*="au.bank.in"]')).toBeNull();
+    expect(loginDialog.querySelector('input[type="password"]')).toBeNull();
 
+    // Validation on empty submit
+    await user.click(within(loginDialog).getByRole('button', { name: 'Continue in Demo Mode' }));
+    expect(within(loginDialog).getByRole('alert')).toHaveTextContent(
+      'Please enter your display name (at least 2 characters).'
+    );
+
+    // Valid demo submit
+    await user.type(within(loginDialog).getByLabelText('Full Name'), 'Riya Verma');
+    await user.type(
+      within(loginDialog).getByLabelText('Demo Customer ID or Email'),
+      'DEMO-AU-2026'
+    );
+    await user.click(within(loginDialog).getByRole('button', { name: 'Continue in Demo Mode' }));
+    expect(within(loginDialog).getByText(/Signed in as Riya Verma \(Demo Mode\)/i)).toBeInTheDocument();
+
+    await user.click(within(loginDialog).getByRole('button', { name: 'Close' }));
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(screen.getByText('Demo: Riya Verma')).toBeInTheDocument();
+
+    // Reopen Login modal -> Sign Out Demo -> Cancel closes modal
+    await user.click(screen.getByRole('button', { name: /Demo login active for Riya Verma/i }));
+    await user.click(screen.getByRole('button', { name: 'Sign Out Demo' }));
+    await user.click(screen.getByRole('button', { name: 'Cancel' }));
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Login' })).toBeInTheDocument();
+
+    // In-app Open Account modal (no external au.bank.in link, verified categories, steps, Close)
     await user.click(screen.getByRole('button', { name: 'Open Account' }));
-    expect(screen.getByText('Open an AU Bank Account')).toBeInTheDocument();
+    const accountDialog = screen.getByRole('dialog');
+    expect(within(accountDialog).getByText('Open an AU Bank Account')).toBeInTheDocument();
+    expect(within(accountDialog).getByText(/Informational Demo Preview/i)).toBeInTheDocument();
+    expect(within(accountDialog).getByText(/AU Value Savings Account/i)).toBeInTheDocument();
+    expect(within(accountDialog).getByText(/AU BSBDA Savings Account/i)).toBeInTheDocument();
+    expect(within(accountDialog).getByText(/Step-by-Step Overview/i)).toBeInTheDocument();
+    expect(accountDialog.querySelector('a[href*="au.bank.in"]')).toBeNull();
+    await user.click(within(accountDialog).getByRole('button', { name: 'Close' }));
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 
   it('handles WebRTC signaling failure cleanly in preserved AuraVoiceClient and cleans up tracks on disconnect', async () => {

@@ -1,4 +1,11 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, {
+  forwardRef,
+  useCallback,
+  useEffect,
+  useImperativeHandle,
+  useRef,
+  useState,
+} from 'react';
 import { Loader2, Mic, MicOff, Paperclip, Send, X } from 'lucide-react';
 
 function mergeDictatedText(prefix, transcript) {
@@ -16,15 +23,18 @@ function mergeDictatedText(prefix, transcript) {
  * Supports Enter to send, Shift+Enter for newline, optional file attachment,
  * ordinary Web Speech API dictation via the microphone button, and loading state.
  */
-export default function MessageInput({
-  copy,
-  language,
-  value,
-  onChange,
-  onSendMessage,
-  isLoading,
-  onVoiceDictationError,
-}) {
+const MessageInput = forwardRef(function MessageInput(
+  {
+    copy,
+    language,
+    value,
+    onChange,
+    onSendMessage,
+    isLoading,
+    onVoiceDictationError,
+  },
+  ref
+) {
   const isControlled = value !== undefined;
   const [internalText, setInternalText] = useState('');
   const text = isControlled ? value : internalText;
@@ -350,14 +360,9 @@ export default function MessageInput({
     event.target.value = '';
   };
 
-  const toggleDictation = () => {
+  const startDictation = useCallback(() => {
     lastPointerInsideShellRef.current = true;
-
-    if (isDictating && recognitionRef.current) {
-      stopRecognition({ abort: false });
-      restoreFocusToInputIfNeeded({ allowWhenTextareaFocused: true });
-      return;
-    }
+    focusMessageInput(true);
 
     const SpeechRecognition =
       typeof window !== 'undefined' &&
@@ -367,7 +372,6 @@ export default function MessageInput({
       onVoiceDictationError?.(
         'Speech-to-text dictation is not supported in this browser. Please type your question.'
       );
-      focusMessageInput(true);
       return;
     }
 
@@ -399,11 +403,25 @@ export default function MessageInput({
       }
     };
 
-    recognition.onerror = () => {
+    recognition.onerror = (event) => {
       if (recognitionRef.current !== recognition) return;
       recognitionRef.current = null;
       setIsDictating(false);
-      restoreFocusToInputIfNeeded();
+      const errorCode = event?.error;
+      if (errorCode === 'not-allowed' || errorCode === 'service-not-allowed') {
+        onVoiceDictationError?.(
+          'Microphone permission is required for voice input. Please allow microphone access in your browser settings or type your question.'
+        );
+      } else if (errorCode === 'audio-capture') {
+        onVoiceDictationError?.(
+          'No microphone was detected. Please connect a microphone or type your question.'
+        );
+      } else if (errorCode === 'network') {
+        onVoiceDictationError?.(
+          'Voice recognition network error. Please try again or type your question.'
+        );
+      }
+      focusMessageInput(true);
     };
 
     recognition.onend = () => {
@@ -415,6 +433,24 @@ export default function MessageInput({
 
     recognitionRef.current = recognition;
     setIsDictating(true);
+
+    if (typeof navigator !== 'undefined' && navigator.permissions?.query) {
+      navigator.permissions
+        .query({ name: 'microphone' })
+        .then((status) => {
+          if (status?.state === 'denied' && recognitionRef.current === recognition) {
+            stopRecognition({ abort: true });
+            onVoiceDictationError?.(
+              'Microphone permission is required for voice input. Please allow microphone access in your browser settings or type your question.'
+            );
+            focusMessageInput(true);
+          }
+        })
+        .catch(() => {
+          // Ignore Permissions API unsupported errors
+        });
+    }
+
     try {
       recognition.start();
     } catch {
@@ -423,11 +459,43 @@ export default function MessageInput({
         setIsDictating(false);
       }
       onVoiceDictationError?.(
-        'Unable to start speech-to-text dictation. Please check microphone access or type your question.'
+        'Microphone permission is required or unavailable. Please check microphone access or type your question.'
       );
       focusMessageInput(true);
     }
+  }, [
+    focusMessageInput,
+    language,
+    onVoiceDictationError,
+    restoreFocusToInputIfNeeded,
+    stopRecognition,
+    updateText,
+  ]);
+
+  const toggleDictation = () => {
+    lastPointerInsideShellRef.current = true;
+
+    if (isDictating && recognitionRef.current) {
+      stopRecognition({ abort: false });
+      restoreFocusToInputIfNeeded({ allowWhenTextareaFocused: true });
+      return;
+    }
+
+    startDictation();
   };
+
+  useImperativeHandle(
+    ref,
+    () => ({
+      focusInput: () => focusMessageInput(true),
+      startDictation: () => {
+        if (!isLoading) {
+          startDictation();
+        }
+      },
+    }),
+    [focusMessageInput, isLoading, startDictation]
+  );
 
   return (
     <div className="aura-composer" ref={composerRef}>
@@ -513,4 +581,6 @@ export default function MessageInput({
       <div className="aura-composer__hint">{copy.inputHint}</div>
     </div>
   );
-}
+});
+
+export default MessageInput;

@@ -1,0 +1,875 @@
+/* ==========================================================================
+ * AUra Welcome & Onboarding Experience Styles
+ * - Screen 1 (.aura-welcome): Dark cinematic theme with neon-blue highlights
+ * - Screens 2 & 3 (.aura-onboarding): Black (#000000), White (#FFFFFF),
+ *   Light Grey (#F2F2F2), Borders (#D0D0D0), Text (#222222)
+ * ========================================================================== */
+
+/* ---------- Screen 1: Dark Cinematic Welcome / Landing Page ---------- */
+.aura-welcome {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #040810;
+  color: #f8fafc;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  box-sizing: border-box;
+}
+
+.aura-welcome *,
+.aura-welcome *::before,
+.aura-welcome *::after {
+  box-sizing: border-box;
+}
+
+.aura-welcome__canvas {
+  position: relative;
+  width: 100%;
+  max-width: 1480px;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: #050a14;
+}
+
+.aura-welcome__media {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: max(100%, 177.78vh);
+  aspect-ratio: 16 / 9;
+  z-index: 1;
+}
+
+.aura-welcome__hero-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+}
+
+.aura-welcome__scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(4, 8, 16, 0.92) 0%,
+      rgba(4, 8, 16, 0.72) 28%,
+      rgba(4, 8, 16, 0.22) 48%,
+      rgba(4, 8, 16, 0.04) 68%,
+      rgba(4, 8, 16, 0.25) 100%
+    ),
+    radial-gradient(circle at 22% 76%, rgba(14, 165, 233, 0.14) 0%, transparent 40%);
+  pointer-events: none;
+}
+
+.aura-welcome__overlay {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: clamp(32px, 5vw, 64px) clamp(24px, 5vw, 68px);
+}
+
+.aura-welcome__content {
+  max-width: 470px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.aura-welcome__heading {
+  margin: 0;
+  font-size: clamp(2.1rem, 3.8vw, 3.35rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.55);
+}
+
+.aura-welcome__name {
+  color: #38bdf8;
+  text-shadow:
+    0 0 18px rgba(56, 189, 248, 0.75),
+    0 0 38px rgba(14, 165, 233, 0.45);
+}
+
+.aura-welcome__wave {
+  display: inline-block;
+  transform-origin: 70% 70%;
+  animation: auraWaveHand 2.8s ease-in-out infinite;
+}
+
+@keyframes auraWaveHand {
+  0%, 60%, 100% { transform: rotate(0deg); }
+  12% { transform: rotate(16deg); }
+  24% { transform: rotate(-10deg); }
+  36% { transform: rotate(14deg); }
+  48% { transform: rotate(-6deg); }
+}
+
+.aura-welcome__subtitle {
+  margin: -2px 0 0;
+  font-size: clamp(1.3rem, 2.2vw, 1.85rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  color: #f8fafc;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.5);
+}
+
+.aura-welcome__accent-line {
+  width: 64px;
+  height: 3px;
+  margin: 4px 0 6px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #7dd3fc 0%, #38bdf8 60%, rgba(56, 189, 248, 0.2) 100%);
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.9);
+}
+
+.aura-welcome__description {
+  margin: 0 0 12px;
+  max-width: 410px;
+  font-size: clamp(0.98rem, 1.25vw, 1.08rem);
+  line-height: 1.55;
+  color: #dbe4ef;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.6);
+}
+
+.aura-welcome__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-width: 240px;
+  padding: 14px 34px;
+  border-radius: 9999px;
+  border: 2px solid #38bdf8;
+  background: linear-gradient(180deg, rgba(10, 42, 74, 0.72) 0%, rgba(5, 16, 36, 0.88) 100%);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 16.5px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  box-shadow:
+    0 0 22px rgba(56, 189, 248, 0.62),
+    0 0 46px rgba(14, 165, 233, 0.3),
+    inset 0 0 14px rgba(56, 189, 248, 0.25);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.aura-welcome__cta:hover {
+  transform: translateY(-2px);
+  border-color: #7dd3fc;
+  background: linear-gradient(180deg, rgba(14, 116, 144, 0.62) 0%, rgba(8, 30, 58, 0.92) 100%);
+  box-shadow:
+    0 0 32px rgba(56, 189, 248, 0.85),
+    0 0 64px rgba(14, 165, 233, 0.42),
+    inset 0 0 18px rgba(125, 211, 252, 0.35);
+}
+
+.aura-welcome__cta:focus-visible {
+  outline: 2px solid #7dd3fc;
+  outline-offset: 4px;
+}
+
+.aura-welcome__cta-arrow {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+.aura-welcome__cta:hover .aura-welcome__cta-arrow {
+  transform: translateX(4px);
+}
+
+.aura-welcome__bubble {
+  position: absolute;
+  top: 13.5%;
+  left: 65.5%;
+  right: auto;
+  padding: 11px 20px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(14, 43, 78, 0.84) 0%, rgba(7, 23, 46, 0.92) 100%);
+  border: 1.5px solid #67e8f9;
+  color: #ffffff;
+  font-size: clamp(13.5px, 1.3vw, 17px);
+  font-weight: 600;
+  line-height: 1.32;
+  text-align: center;
+  box-shadow:
+    0 0 24px rgba(56, 189, 248, 0.65),
+    inset 0 0 14px rgba(56, 189, 248, 0.2);
+  backdrop-filter: blur(8px);
+  animation: auraBubbleFloat 4s ease-in-out infinite;
+  z-index: 3;
+}
+
+.aura-welcome__bubble::after {
+  content: '';
+  position: absolute;
+  left: 16px;
+  bottom: -9px;
+  width: 15px;
+  height: 15px;
+  background: rgba(8, 25, 49, 0.96);
+  border-right: 1.5px solid #67e8f9;
+  border-bottom: 1.5px solid #67e8f9;
+  transform: rotate(45deg);
+  box-shadow: 3px 3px 10px rgba(56, 189, 248, 0.28);
+}
+
+@keyframes auraBubbleFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-5px); }
+}
+
+/* ---------- Screens 2 & 3: Monochrome Onboarding Layout ---------- */
+.aura-onboarding {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  color: #222222;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.aura-onboarding *,
+.aura-onboarding *::before,
+.aura-onboarding *::after {
+  box-sizing: border-box;
+}
+
+.aura-onboarding__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px clamp(18px, 4vw, 48px);
+  background: #ffffff;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.aura-onboarding__logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: transparent;
+  border: none;
+  padding: 4px 6px 4px 0;
+  cursor: pointer;
+  text-align: left;
+  border-radius: 10px;
+}
+
+.aura-onboarding__logo:focus-visible,
+.aura-onboarding__nav-link:focus-visible,
+.aura-onboarding__nav-btn:focus-visible,
+.aura-onboarding__chip:focus-visible,
+.aura-onboarding__faq-trigger:focus-visible {
+  outline: 2px solid #000000;
+  outline-offset: 2px;
+}
+
+.aura-onboarding__logo-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #000000;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  flex-shrink: 0;
+}
+
+.aura-onboarding__logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+  color: #000000;
+  font-size: 14.5px;
+  font-weight: 700;
+}
+
+.aura-onboarding__logo-sub {
+  font-size: 13px;
+  font-weight: 600;
+  color: #222222;
+}
+
+.aura-onboarding__nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.aura-onboarding__nav-link {
+  border: none;
+  background: transparent;
+  color: #222222;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 8px 16px;
+  border-radius: 9999px;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.aura-onboarding__nav-link:hover {
+  background: #f2f2f2;
+  color: #000000;
+}
+
+.aura-onboarding__nav-link--active {
+  background: #f2f2f2;
+  color: #000000;
+  font-weight: 700;
+  border: 1px solid #d0d0d0;
+}
+
+.aura-onboarding__main {
+  flex: 1;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: clamp(24px, 4vw, 44px) clamp(18px, 4vw, 40px) 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.aura-onboarding__hero-head {
+  text-align: center;
+  margin-bottom: clamp(24px, 3.2vw, 36px);
+}
+
+.aura-onboarding__title {
+  margin: 0 0 8px;
+  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: #000000;
+}
+
+.aura-onboarding__subtitle {
+  margin: 0;
+  font-size: clamp(0.95rem, 1.3vw, 1.08rem);
+  color: #444444;
+}
+
+/* Screen 2: Feature Discovery Grid */
+.aura-features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.aura-feature-card {
+  width: 100%;
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 22px 20px;
+  border-radius: 14px;
+  background: #f2f2f2;
+  border: 1px solid #d0d0d0;
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+
+.aura-feature-card:hover {
+  transform: translateY(-2px);
+  background: #ffffff;
+  border-color: #000000;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.06);
+}
+
+.aura-feature-card:focus-visible {
+  outline: 2px solid #000000;
+  outline-offset: 2px;
+}
+
+.aura-feature-card__top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.aura-feature-card__arrow {
+  color: #666666;
+  transition: transform 0.18s ease, color 0.18s ease;
+}
+
+.aura-feature-card:hover .aura-feature-card__arrow {
+  color: #000000;
+  transform: translate(2px, -2px);
+}
+
+.aura-feature-card__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid #d0d0d0;
+  color: #000000;
+}
+
+.aura-feature-card__title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: #000000;
+}
+
+.aura-feature-card__desc {
+  margin: -2px 0 0;
+  font-size: 13.8px;
+  line-height: 1.5;
+  color: #222222;
+}
+
+/* Screen 3: How AUra Works Steps + Example Questions */
+.aura-steps-flow {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr auto 1fr;
+  align-items: stretch;
+  gap: 14px;
+}
+
+.aura-step-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  padding: 24px 18px;
+  border-radius: 14px;
+  background: #f2f2f2;
+  border: 1px solid #d0d0d0;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.aura-step-card:hover {
+  background: #ffffff;
+  border-color: #000000;
+}
+
+.aura-step-card__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid #d0d0d0;
+  color: #000000;
+}
+
+.aura-step-card__title-row {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.aura-step-card__num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #000000;
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.aura-step-card__title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: #000000;
+}
+
+.aura-step-card__desc {
+  margin: 0;
+  font-size: 13.8px;
+  line-height: 1.5;
+  color: #222222;
+}
+
+.aura-steps-connector {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #222222;
+}
+
+.aura-examples {
+  margin-top: clamp(24px, 3vw, 34px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.aura-examples__heading {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 17px;
+  font-weight: 700;
+  color: #000000;
+}
+
+.aura-examples__grid {
+  width: 100%;
+  max-width: 820px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.aura-onboarding__chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 12px 18px;
+  border-radius: 9999px;
+  background: #f2f2f2;
+  border: 1px solid #d0d0d0;
+  color: #222222;
+  font-family: inherit;
+  font-size: 13.8px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.16s ease;
+}
+
+.aura-onboarding__chip:hover {
+  background: #000000;
+  border-color: #000000;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+/* Bottom Footer Navigation */
+.aura-onboarding__footer {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 16px clamp(18px, 4vw, 40px) 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.aura-onboarding__nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 24px;
+  border-radius: 9999px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+}
+
+.aura-onboarding__nav-btn--back {
+  background: #ffffff;
+  border: 1px solid #d0d0d0;
+  color: #222222;
+}
+
+.aura-onboarding__nav-btn--back:hover {
+  background: #f2f2f2;
+  border-color: #000000;
+  color: #000000;
+}
+
+.aura-onboarding__nav-btn--next {
+  background: #000000;
+  border: 1px solid #000000;
+  color: #ffffff;
+}
+
+.aura-onboarding__nav-btn--next:hover {
+  background: #222222;
+  transform: translateY(-1px);
+}
+
+.aura-onboarding__dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.aura-onboarding__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #d0d0d0;
+  transition: background-color 0.16s ease, transform 0.16s ease;
+}
+
+.aura-onboarding__dot--active {
+  background: #000000;
+  transform: scale(1.2);
+}
+
+/* Lightweight FAQ Modal on Onboarding Pages */
+.aura-faq-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(2px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 60;
+}
+
+.aura-faq-modal {
+  width: 100%;
+  max-width: 520px;
+  background: #ffffff;
+  border: 1px solid #d0d0d0;
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.aura-faq-modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.aura-faq-modal__title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: #000000;
+}
+
+.aura-faq-modal__close {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid #d0d0d0;
+  background: #f2f2f2;
+  color: #000000;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.aura-faq-modal__close:hover {
+  background: #e5e5e5;
+}
+
+.aura-faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.aura-faq-item {
+  width: 100%;
+  text-align: left;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #f2f2f2;
+  border: 1px solid #d0d0d0;
+  color: #222222;
+  font-family: inherit;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.aura-faq-item:hover {
+  background: #ffffff;
+  border-color: #000000;
+}
+
+.aura-faq-item__q {
+  font-size: 14px;
+  font-weight: 700;
+  color: #000000;
+}
+
+.aura-faq-item__a {
+  font-size: 12.8px;
+  color: #444444;
+  line-height: 1.45;
+}
+
+/* ---------- Responsive Breakpoints ---------- */
+@media (max-width: 960px) {
+  .aura-welcome__canvas {
+    flex-direction: column-reverse;
+    justify-content: center;
+    padding: 24px 18px 32px;
+    gap: 24px;
+  }
+
+  .aura-welcome__media {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    width: 100%;
+    max-width: 680px;
+    aspect-ratio: 16 / 9;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid rgba(56, 189, 248, 0.28);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+  }
+
+  .aura-welcome__scrim {
+    background: linear-gradient(180deg, rgba(4, 8, 16, 0.08) 0%, rgba(4, 8, 16, 0.35) 100%);
+  }
+
+  .aura-welcome__overlay {
+    padding: 0;
+    display: flex;
+    justify-content: center;
+  }
+
+  .aura-welcome__content {
+    max-width: 560px;
+    align-items: center;
+    text-align: center;
+  }
+
+  .aura-welcome__description {
+    max-width: 480px;
+  }
+
+  .aura-welcome__bubble {
+    top: 13.5%;
+    left: 65.5%;
+    right: auto;
+    padding: 8px 13px;
+    font-size: 12.5px;
+  }
+
+  .aura-features-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .aura-steps-flow {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .aura-steps-connector {
+    transform: rotate(90deg);
+    padding: 2px 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .aura-welcome__bubble {
+    top: 12%;
+    left: 65%;
+    right: auto;
+    padding: 6px 10px;
+    font-size: 10.5px;
+    border-radius: 10px;
+  }
+
+  .aura-welcome__bubble::after {
+    left: 12px;
+    bottom: -6px;
+    width: 10px;
+    height: 10px;
+  }
+
+  .aura-welcome__cta {
+    width: 100%;
+    max-width: 280px;
+  }
+
+  .aura-onboarding__header {
+    flex-wrap: wrap;
+    padding: 12px 16px;
+  }
+
+  .aura-onboarding__nav {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .aura-onboarding__nav-link {
+    padding: 6px 12px;
+    font-size: 13px;
+  }
+
+  .aura-features-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .aura-examples__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .aura-onboarding__footer {
+    padding: 14px 16px 22px;
+  }
+
+  .aura-onboarding__nav-btn {
+    padding: 9px 18px;
+    font-size: 13.5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aura-welcome__wave,
+  .aura-welcome__bubble {
+    animation: none;
+  }
+}
