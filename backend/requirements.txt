@@ -1,0 +1,8 @@
+requests
+python-dotenv
+langchain-community
+langchain-text-splitters
+langchain-huggingface
+langchain-opensearch
+sentence-transformers
+beautifulsoup4
