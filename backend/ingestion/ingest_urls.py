@@ -11,7 +11,7 @@ from langchain_huggingface import HuggingFaceEmbeddings
 from read_sitemap import load_sitemap_urls
 
 load_dotenv(Path(__file__).parents[1] / ".env")
-urls = load_sitemap_urls()[:1]
+urls = load_sitemap_urls()
 print(f"Found {len(urls)} URLs")
 
 # Extract webpage content
