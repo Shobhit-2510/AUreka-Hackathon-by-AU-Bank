@@ -1,4 +1,5 @@
-import React, { useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { X } from 'lucide-react';
 import Navbar from './components/Navbar.jsx';
 import AssistantHeader from './components/AssistantHeader.jsx';
 import Sidebar from './components/Sidebar.jsx';
@@ -20,12 +21,114 @@ export default function App({
   brandTitle,
   embedded = false,
   onLanguageChange,
+  initialQuestion,
+  onInitialQuestionHandled,
+  initialFeature,
+  onInitialFeatureHandled,
+  onReturnToWelcome,
 }) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [modalType, setModalType] = useState(null);
   const [noticeText, setNoticeText] = useState('');
+  const [demoUser, setDemoUser] = useState(null);
+  const [languageOpenSignal, setLanguageOpenSignal] = useState(0);
+  const [languageHighlighted, setLanguageHighlighted] = useState(false);
 
   const chat = useChat({ apiUrl, initialLanguage });
+  const { sendMessage } = chat;
+  const messageInputRef = useRef(null);
+  const handledQuestionKeyRef = useRef(null);
+  const handledFeatureIdRef = useRef(null);
+  const noticeTimerRef = useRef(null);
+
+  const showNotice = useCallback((msg, { autoHideMs = 0 } = {}) => {
+    if (noticeTimerRef.current) {
+      clearTimeout(noticeTimerRef.current);
+      noticeTimerRef.current = null;
+    }
+    setNoticeText(msg);
+    if (autoHideMs > 0) {
+      noticeTimerRef.current = setTimeout(() => {
+        setNoticeText('');
+        noticeTimerRef.current = null;
+      }, autoHideMs);
+    }
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (noticeTimerRef.current) {
+        clearTimeout(noticeTimerRef.current);
+      }
+    };
+  }, []);
+
+  useEffect(() => {
+    const questionText =
+      typeof initialQuestion === 'string'
+        ? initialQuestion
+        : initialQuestion?.text;
+    if (!questionText) return;
+
+    const questionKey =
+      typeof initialQuestion === 'string'
+        ? `str:${initialQuestion}`
+        : `id:${initialQuestion.id}`;
+    if (handledQuestionKeyRef.current === questionKey) return;
+
+    handledQuestionKeyRef.current = questionKey;
+    sendMessage(questionText);
+    onInitialQuestionHandled?.(initialQuestion?.id);
+  }, [initialQuestion, onInitialQuestionHandled, sendMessage]);
+
+  useEffect(() => {
+    const featureKey = initialFeature?.feature;
+    if (!featureKey) return undefined;
+    if (handledFeatureIdRef.current === initialFeature.id) return undefined;
+
+    if (featureKey === 'voice') {
+      const featureId = initialFeature.id;
+      const timerId = setTimeout(() => {
+        if (handledFeatureIdRef.current === featureId) return;
+        handledFeatureIdRef.current = featureId;
+        setModalType(null);
+        messageInputRef.current?.startDictation();
+        onInitialFeatureHandled?.(featureId);
+      }, 0);
+      return () => clearTimeout(timerId);
+    }
+
+    handledFeatureIdRef.current = initialFeature.id;
+
+    if (featureKey === 'search') {
+      setModalType('search');
+    } else if (featureKey === 'ask') {
+      setModalType(null);
+      messageInputRef.current?.focusInput();
+    } else if (featureKey === 'language') {
+      setModalType(null);
+      setLanguageOpenSignal((prev) => prev + 1);
+      setLanguageHighlighted(true);
+      showNotice(
+        'Multilingual Support: Select English, Hindi, or Hinglish from the language selector above.'
+      );
+    } else if (featureKey === 'verified') {
+      setModalType(null);
+      showNotice(
+        'Verified Information: AUra provides source-grounded answers with official AU Bank citation links below responses. Ask a question to view source citations.'
+      );
+      messageInputRef.current?.focusInput();
+    } else if (featureKey === 'followup') {
+      setModalType(null);
+      showNotice(
+        'Follow-up Questions: Continue any conversation naturally by clicking related follow-up question pills shown below AUra responses.'
+      );
+      messageInputRef.current?.focusInput();
+    }
+
+    onInitialFeatureHandled?.(initialFeature.id);
+    return undefined;
+  }, [initialFeature, onInitialFeatureHandled, showNotice]);
 
   const copy = useMemo(() => getCopy(chat.language), [chat.language]);
   const suggestedQuestions = useMemo(
@@ -35,6 +138,7 @@ export default function App({
 
   const handleLanguageChange = (nextLang) => {
     chat.setLanguage(nextLang);
+    setLanguageHighlighted(false);
     onLanguageChange?.(nextLang);
   };
 
@@ -43,10 +147,20 @@ export default function App({
     setNoticeText('');
   };
 
-  const handleDictationError = (msg) => {
-    setNoticeText(msg);
-    setTimeout(() => setNoticeText(''), 4000);
+  const handleBrandClick = () => {
+    if (onReturnToWelcome) {
+      onReturnToWelcome();
+    } else {
+      handleNewChat();
+    }
   };
+
+  const handleDictationError = useCallback(
+    (msg) => {
+      showNotice(msg, { autoHideMs: 6000 });
+    },
+    [showNotice]
+  );
 
   return (
     <div
@@ -58,7 +172,8 @@ export default function App({
         onToggleSidebar={() => setSidebarOpen((prev) => !prev)}
         onOpenSearch={() => setModalType('search')}
         onOpenPortalModal={(type) => setModalType(type)}
-        onBrandClick={handleNewChat}
+        onBrandClick={handleBrandClick}
+        demoUser={demoUser}
       />
 
       <main className="aura-workspace-frame">
@@ -68,6 +183,8 @@ export default function App({
             brandTitle={brandTitle}
             language={chat.language}
             onLanguageChange={handleLanguageChange}
+            languageOpenSignal={languageOpenSignal}
+            languageHighlighted={languageHighlighted}
           />
 
           <div className="aura-workspace-body">
@@ -104,15 +221,35 @@ export default function App({
                     border: '1px solid var(--aura-border-grey)',
                     color: 'var(--aura-text)',
                     fontSize: 12.5,
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    gap: 10,
                   }}
                 >
-                  {noticeText}
+                  <span>{noticeText}</span>
+                  <button
+                    type="button"
+                    onClick={() => setNoticeText('')}
+                    aria-label="Dismiss notice"
+                    style={{
+                      border: 'none',
+                      background: 'transparent',
+                      color: 'var(--aura-text-muted)',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      padding: 2,
+                    }}
+                  >
+                    <X size={14} />
+                  </button>
                 </div>
               )}
 
               <div className="aura-bottom-dock">
                 <div className="aura-bottom-dock__main">
                   <MessageInput
+                    ref={messageInputRef}
                     copy={copy}
                     language={chat.language}
                     value={chat.inputText}
@@ -134,6 +271,9 @@ export default function App({
         recentQuestions={chat.recentQuestions}
         suggestedQuestions={suggestedQuestions}
         onSelectQuestion={chat.sendMessage}
+        demoUser={demoUser}
+        onDemoLogin={(user) => setDemoUser(user)}
+        onDemoLogout={() => setDemoUser(null)}
       />
     </div>
   );

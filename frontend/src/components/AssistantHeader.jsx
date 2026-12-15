@@ -11,6 +11,8 @@ export default function AssistantHeader({
   brandTitle,
   language,
   onLanguageChange,
+  languageOpenSignal = 0,
+  languageHighlighted = false,
 }) {
   return (
     <div className="aura-assistant-header">
@@ -58,7 +60,12 @@ export default function AssistantHeader({
           <span>{copy.sourceGrounded}</span>
         </div>
 
-        <LanguageSelector language={language} onChange={onLanguageChange} />
+        <LanguageSelector
+          language={language}
+          onChange={onLanguageChange}
+          openSignal={languageOpenSignal}
+          highlighted={languageHighlighted}
+        />
       </div>
     </div>
   );

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Menu, Search } from 'lucide-react';
+import { Menu, Search, UserCheck } from 'lucide-react';
 
 /**
  * Top AU Bank Navigation Bar.
@@ -11,6 +11,7 @@ export default function Navbar({
   onOpenSearch,
   onOpenPortalModal,
   onBrandClick,
+  demoUser,
 }) {
   return (
     <header className="aura-navbar" role="banner">
@@ -52,8 +53,16 @@ export default function Navbar({
           type="button"
           className="aura-btn aura-btn--outline"
           onClick={() => onOpenPortalModal('login')}
+          aria-label={demoUser ? `Demo login active for ${demoUser.name}` : copy.login}
         >
-          {copy.login}
+          {demoUser ? (
+            <>
+              <UserCheck size={15} aria-hidden="true" />
+              <span>Demo: {demoUser.name}</span>
+            </>
+          ) : (
+            copy.login
+          )}
         </button>
 
         <button
