@@ -33,9 +33,20 @@ ENV_FILE = Path(__file__).parents[1] / ".env"
 DEFAULT_RECORD_FILE = Path(__file__).parent / "vectorized_links.json"
 
 
+def _strip_inline_comment(raw: str) -> str:
+    """Strip an unquoted inline # comment without disturbing empty values."""
+    cleaned = raw.strip()
+    if cleaned.startswith("#"):
+        return ""
+    for sep in (" #", "\t#"):
+        if sep in cleaned:
+            cleaned = cleaned.split(sep, 1)[0].strip()
+    return cleaned
+
+
 def env_positive_int(name: str, default: int | None = None) -> int | None:
     """Read an optional positive integer environment variable."""
-    raw = os.getenv(name, "").strip()
+    raw = _strip_inline_comment(os.getenv(name, ""))
     if not raw:
         return default
     value = int(raw)
@@ -46,7 +57,7 @@ def env_positive_int(name: str, default: int | None = None) -> int | None:
 
 def env_bool(name: str) -> bool:
     """Read a boolean environment variable (true/false)."""
-    return os.getenv(name, "false").strip().lower() == "true"
+    return _strip_inline_comment(os.getenv(name, "false")).lower() == "true"
 
 
 @dataclass(frozen=True, slots=True)
@@ -60,6 +71,7 @@ class IngestConfig:
     reset_index: bool
     opensearch_url: str
     http_auth: tuple[str, str]
+    opensearch_timeout: int = 60
     record_file: Path = DEFAULT_RECORD_FILE
 
 
@@ -69,7 +81,10 @@ def load_ingest_config() -> IngestConfig:
 
     url_batch_size = env_positive_int("INGEST_URL_BATCH_SIZE", 50)
     fetch_concurrency = env_positive_int("INGEST_FETCH_CONCURRENCY", 5)
-    assert url_batch_size is not None and fetch_concurrency is not None
+    opensearch_timeout = env_positive_int("OPENSEARCH_TIMEOUT", 60)
+    assert url_batch_size is not None and fetch_concurrency is not None and opensearch_timeout is not None
+
+    record_file_raw = _strip_inline_comment(os.getenv("VECTORIZED_LINKS_FILE", ""))
 
     return IngestConfig(
         url_batch_size=url_batch_size,
@@ -79,5 +94,6 @@ def load_ingest_config() -> IngestConfig:
         reset_index=env_bool("INGEST_RESET_INDEX"),
         opensearch_url=os.environ["OPENSEARCH_URL"],
         http_auth=(os.environ["OPENSEARCH_USERNAME"], os.environ["OPENSEARCH_PASSWORD"]),
-        record_file=Path(os.getenv("VECTORIZED_LINKS_FILE", str(DEFAULT_RECORD_FILE))),
+        opensearch_timeout=opensearch_timeout,
+        record_file=Path(record_file_raw) if record_file_raw else DEFAULT_RECORD_FILE,
     )
