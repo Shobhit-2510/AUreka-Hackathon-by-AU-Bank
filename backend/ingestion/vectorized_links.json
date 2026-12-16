@@ -1,6 +1,6 @@
 {
   "https://www.au.bank.in": {
-    "vectorized_at": "2026-12-16T10:51:45.994875+05:30",
+    "vectorized_at": "2026-12-16T11:59:23.782222+05:30",
     "chunks": 8,
     "characters": 5169,
     "title": "Personal, Business, Corporate, and NRI Banking | AU Small Finance Bank",
@@ -8,7 +8,7 @@
     "language": "en"
   },
   "https://www.au.bank.in/digital-banking-units": {
-    "vectorized_at": "2026-12-16T10:51:45.994875+05:30",
+    "vectorized_at": "2026-12-16T11:59:23.782222+05:30",
     "chunks": 11,
     "characters": 6552,
     "title": "Digital Banking Unit Services (DBUs) | AU Small Finance Bank",
@@ -16,7 +16,7 @@
     "language": "en"
   },
   "https://www.au.bank.in/aadhaar-services": {
-    "vectorized_at": "2026-12-16T10:51:45.994875+05:30",
+    "vectorized_at": "2026-12-16T11:59:23.782222+05:30",
     "chunks": 7,
     "characters": 4144,
     "title": "Aadhaar Enrolment & Update Services | AU Small Finance Bank",
@@ -24,7 +24,7 @@
     "language": "en"
   },
   "https://www.au.bank.in/consent-for-loan-against-property": {
-    "vectorized_at": "2026-12-16T10:52:57.548534+05:30",
+    "vectorized_at": "2026-12-16T11:59:23.782222+05:30",
     "chunks": 2,
     "characters": 1056,
     "title": "Consent for Loan Against Property Application | AU Small Finance Bank",
@@ -32,11 +32,115 @@
     "language": "en"
   },
   "https://www.au.bank.in/consent-for-home-loan": {
-    "vectorized_at": "2026-12-16T11:08:56.957923+05:30",
+    "vectorized_at": "2026-12-16T11:59:23.782222+05:30",
     "chunks": 2,
     "characters": 1020,
     "title": "Consent for home loan Application | AU Small Finance Bank",
     "description": "Home loan Application",
+    "language": "en"
+  },
+  "https://www.au.bank.in/events": {
+    "vectorized_at": "2026-12-16T11:59:23.782222+05:30",
+    "chunks": 4,
+    "characters": 2215,
+    "title": "Events & Experiences Beyond Banking | AU Small Finance Bank",
+    "description": "Discover exclusive events and curated experiences by AU Small Finance Bank, connecting premium customers with inspiring voices, ideas, culture and communities.",
+    "language": "en"
+  },
+  "https://www.au.bank.in/events/india-experiences": {
+    "vectorized_at": "2026-12-16T11:59:23.782222+05:30",
+    "chunks": 27,
+    "characters": 18675,
+    "title": "Experiences Beyond Banking | AU Small Finance Bank",
+    "description": "Experiences Beyond Banking",
+    "language": "en"
+  },
+  "https://www.au.bank.in/events/global-experiences": {
+    "vectorized_at": "2026-12-16T11:59:23.782222+05:30",
+    "chunks": 1,
+    "characters": 707,
+    "title": "Events & Experiences Beyond Banking | AU Small Finance Bank",
+    "description": "Discover exclusive events and curated experiences by AU Small Finance Bank, connecting premium customers with inspiring voices, ideas, culture and communities.",
+    "language": "en"
+  },
+  "https://www.au.bank.in/sustainability-disclosures": {
+    "vectorized_at": "2026-12-16T11:59:23.782222+05:30",
+    "chunks": 1,
+    "characters": 272,
+    "title": "Know All About Our Sustainability Disclosures | AU Small Finance Bank",
+    "description": "Sustainability is more than a department at AU Small Finance Bank, it is a mindset. Visit us online to find out more about our CSR framework & initiatives and their impacts!",
+    "language": "en"
+  },
+  "https://www.au.bank.in/terms-and-conditions-for-au-positive-pay": {
+    "vectorized_at": "2026-12-16T11:59:23.782222+05:30",
+    "chunks": 3,
+    "characters": 1716,
+    "title": "Terms and Conditions for AU Positive Pay | AU Small Finance Bank",
+    "description": "Here are AU small finance bank terms and conditions for",
+    "language": "en"
+  },
+  "https://www.au.bank.in/fincare-products": {
+    "vectorized_at": "2026-12-16T12:02:20.625389+05:30",
+    "chunks": 3,
+    "characters": 1769,
+    "title": "Fincare Products – Smart Banking and Financial Solutions | AU Small Finance Bank",
+    "description": "Invest in our Tax Saver Fixed Deposits to avail tax exemption under Section 80C with attractive interest rates & also get additional benefits for senior citizens.",
+    "language": "en"
+  },
+  "https://www.au.bank.in/premium-banking": {
+    "vectorized_at": "2026-12-16T12:02:20.625389+05:30",
+    "chunks": 10,
+    "characters": 6562,
+    "title": "Premium Banking Program | AU Small Finance Bank",
+    "description": "Experience elite banking with AU Small Finance Bank—personalized assistance, priority service, and exceptional benefits designed for you.",
+    "language": "en"
+  },
+  "https://www.au.bank.in/premium-banking/credit-cards": {
+    "vectorized_at": "2026-12-16T12:02:20.625389+05:30",
+    "chunks": 2,
+    "characters": 1066,
+    "title": "Premium Credit Cards with Exclusive Benefits | AU Small Finance Bank",
+    "description": "Explore premium credit cards with luxury benefits, lifestyle privileges, rewards, and exclusive metal card features under AU Premium Banking. Apply now.",
+    "language": "en"
+  },
+  "https://www.au.bank.in/premium-banking/credit-cards/zenith-plus-credit-card": {
+    "vectorized_at": "2026-12-16T12:02:20.625389+05:30",
+    "chunks": 17,
+    "characters": 10807,
+    "title": "Apply for Zenith⁺ Plus Metal Credit Card | AU Small Finance Bank",
+    "description": "Zenith+ Plus Credit Card - Get movie passes, enjoy lifestyle privileges & rewards with our Metal Credit Card. Apply for credit card online at AU Small Finance Bank!.",
+    "language": "en"
+  },
+  "https://www.au.bank.in/premium-banking/credit-cards/traverse-credit-card": {
+    "vectorized_at": "2026-12-16T12:02:20.625389+05:30",
+    "chunks": 11,
+    "characters": 6952,
+    "title": "AU Traverse Credit Card for NRIs – Premium Global Benefits & Rewards",
+    "description": "Explore the AU Traverse Credit Card, designed exclusively for NRIs. Enjoy global lifestyle privileges, travel benefits & milestone rewards. Apply today & experience luxury.",
+    "language": "en"
+  },
+  "https://www.au.bank.in/premium-banking/au-eternity": {
+    "vectorized_at": "2026-12-16T12:02:20.625389+05:30",
+    "chunks": 11,
+    "characters": 6788,
+    "title": "AU Eternity Premium Banking Experience | AU Small Finance Bank",
+    "description": "Experience AU Eternity premium banking with exclusive wealth solutions, personalized services, and luxury lifestyle privileges. Explore more with AU Small Finance Bank.",
+    "language": "en"
+  },
+  "https://www.au.bank.in/premium-banking/savings-account/royale-world": {
+    "vectorized_at": "2026-12-16T12:02:20.625389+05:30",
+    "chunks": 24,
+    "characters": 14824,
+    "title": "Open Royale World Savings Account for NRIs Online | AU Small Finance Bank",
+    "description": "Royale World Savings Account for NRIs offers premium banking services, global access, and convenient international transactions. Open now with AU Small Finance Bank.",
+    "language": "en"
+  },
+  "https://www.au.bank.in/premium-banking/savings-account/au-royale-salary": {
+    "vectorized_at": "2026-12-16T12:02:20.625389+05:30",
+    "chunks": 22,
+    "characters": 13273,
+    "title": "AU Royale Salary Account – Premium Banking | AU Small Finance Bank",
+    "description": "Open AU Royale Salary Account with attractive interest payouts, airport lounge access, cashback benefits, and premium features from AU Small Finance Bank.",
     "language": "en"
   }
 }
