@@ -1,0 +1,42 @@
+{
+  "https://www.au.bank.in": {
+    "vectorized_at": "2026-12-16T11:43:00.365510+05:30",
+    "chunks": 8,
+    "characters": 5169,
+    "title": "Personal, Business, Corporate, and NRI Banking | AU Small Finance Bank",
+    "description": "AU Small Finance Bank offers hassle-free banking services online. Explore our range of products like credit cards, savings accounts, FDs, business banking, NRI banking, etc.",
+    "language": "en"
+  },
+  "https://www.au.bank.in/digital-banking-units": {
+    "vectorized_at": "2026-12-16T11:43:00.365510+05:30",
+    "chunks": 11,
+    "characters": 6552,
+    "title": "Digital Banking Unit Services (DBUs) | AU Small Finance Bank",
+    "description": "Explore AU Small Finance Bank Digital Banking Units. Open accounts, book deposits, apply for loans and access self-service digital banking services with ease, Visit now.",
+    "language": "en"
+  },
+  "https://www.au.bank.in/aadhaar-services": {
+    "vectorized_at": "2026-12-16T11:43:00.365510+05:30",
+    "chunks": 7,
+    "characters": 4144,
+    "title": "Aadhaar Enrolment & Update Services | AU Small Finance Bank",
+    "description": "Get Aadhaar enrolment and update services at selected AU Small Finance Bank branches. Update your address, mobile number and more. Find a branch near you.",
+    "language": "en"
+  },
+  "https://www.au.bank.in/consent-for-loan-against-property": {
+    "vectorized_at": "2026-12-16T11:43:00.365510+05:30",
+    "chunks": 2,
+    "characters": 1056,
+    "title": "Consent for Loan Against Property Application | AU Small Finance Bank",
+    "description": "Loan Against Property",
+    "language": "en"
+  },
+  "https://www.au.bank.in/consent-for-home-loan": {
+    "vectorized_at": "2026-12-16T11:43:00.365510+05:30",
+    "chunks": 2,
+    "characters": 1020,
+    "title": "Consent for home loan Application | AU Small Finance Bank",
+    "description": "Home loan Application",
+    "language": "en"
+  }
+}
