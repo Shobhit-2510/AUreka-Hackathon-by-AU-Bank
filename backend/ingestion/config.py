@@ -101,6 +101,10 @@ DEFAULT_RESET_INDEX = False
 DEFAULT_RESPECT_SITEMAP_LASTMOD = True
 
 
+def _strip_whitespace(value: object) -> object:
+    return value.strip() if isinstance(value, str) else value
+
+
 def _strip_comment(value: object) -> object:
     if not isinstance(value, str):
         return value
@@ -137,6 +141,7 @@ def resolve_repo_path(raw_path: str, default: Path, repo_root: Path = REPO_ROOT)
     return candidate if candidate.is_absolute() else (repo_root / posix_path.lstrip("/")).resolve()
 
 
+StrippedStr = Annotated[str, BeforeValidator(_strip_whitespace)]
 CleanStr = Annotated[str, BeforeValidator(_strip_comment)]
 OptPosInt = Annotated[int | None, BeforeValidator(_parse_optional_pos_int)]
 
@@ -147,8 +152,8 @@ class IngestConfig(BaseSettings):
     model_config = SettingsConfigDict(extra="ignore", populate_by_name=True)
 
     opensearch_url: CleanStr = Field(alias="OPENSEARCH_URL")
-    opensearch_username: CleanStr = Field(default="", alias="OPENSEARCH_USERNAME")
-    opensearch_password: CleanStr = Field(default="", alias="OPENSEARCH_PASSWORD")
+    opensearch_username: StrippedStr = Field(default="", alias="OPENSEARCH_USERNAME")
+    opensearch_password: StrippedStr = Field(default="", alias="OPENSEARCH_PASSWORD")
     http_auth: tuple[str, str] | None = None
 
     url_batch_size: Annotated[int, BeforeValidator(_strip_comment)] = Field(
