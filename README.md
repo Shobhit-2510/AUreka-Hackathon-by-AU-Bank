@@ -106,13 +106,25 @@ INGEST_FETCH_CONCURRENCY=3
 | `OPENSEARCH_URL` | Yes | — | OpenSearch endpoint URL |
 | `OPENSEARCH_USERNAME` | Yes | — | OpenSearch username |
 | `OPENSEARCH_PASSWORD` | Yes | — | OpenSearch password |
+| `OPENSEARCH_TIMEOUT` | No | `60` | OpenSearch client timeout in seconds |
 | `INGEST_URL_BATCH_SIZE` | No | `50` | Number of URLs fetched, embedded, and checkpointed per batch |
 | `INGEST_FETCH_CONCURRENCY` | No | `5` | Max concurrent HTTP requests per batch |
 | `INGEST_MAX_URLS` | No | Unset | Limit how many queued URLs to process in a run (useful for testing) |
-| `INGEST_FORCE_REINDEX` | No | `false` | Set `true` to re-crawl URLs already recorded in `vectorized_links.json` |
+| `INGEST_REFRESH_SITEMAPS` | No | `false` | Set `true` to re-download `sitemap.xml` and `blog-sitemap.xml` before crawling |
+| `INGEST_DELTA_REFRESH` | No | `false` | Set `true` to re-check pages older than `REFRESH_INTERVAL_HOURS`, skip unchanged `content_sha256` hashes without loading `EmbeddingNandi-450M`, and deactivate stale/404/410 URLs |
+| `INGEST_FORCE_REINDEX` | No | `false` | Set `true` to re-crawl and re-embed all allowed URLs even if `content_sha256` matches |
 | `INGEST_RESET_INDEX` | No | `false` | Set `true` to delete `website-documents` and clear `vectorized_links.json` before starting |
-| `VECTORIZED_LINKS_FILE` | No | `backend/ingestion/vectorized_links.json` | Custom path for the ingestion tracking JSON file |
+| `REFRESH_INTERVAL_HOURS` | No | `24` | Age threshold (in hours) before a tracked URL is re-checked during delta refreshes |
+| `VECTORIZED_LINKS_FILE` | No | `backend/ingestion/vectorized_links.json` | Tracking JSON path (relative or repo-rooted `/backend/...` paths resolve relative to the repo root across Windows and Linux) |
 | `USER_AGENT` | No | `AUrekaHackathon/1.0` | HTTP `User-Agent` header sent when checking `robots.txt` and crawling pages |
+| `LLM_PROVIDER` | No | `openai` | Optional RAG generator provider (`openai`, `bedrock`, etc.) |
+| `LLM_MODEL` | No | `gpt-4o-mini` | Optional RAG generator model identifier |
+| `LLM_TEMPERATURE` | No | `0.0` | Optional LLM sampling temperature (`>= 0.0`) |
+| `LLM_MAX_TOKENS` | No | `1024` | Optional max generation tokens |
+| `RERANKER_ENABLED` | No | `true` | Enable/disable cross-encoder reranking |
+| `RERANKER_MODEL` | No | `BAAI/bge-reranker-base` | Cross-encoder reranker model identifier |
+| `RERANKER_TOP_N` | No | `5` | Number of top reranked chunks passed to generation |
+| `RERANKER_MIN_SCORE` | No | `0.0` | Minimum reranker score threshold |
 
 > Do not commit `backend/.env` to version control.
 
@@ -130,43 +142,81 @@ This fetches `https://au.bank.in/sitemap.xml` and `https://www.au.bank.in/blog-s
 
 From the repository root:
 
-- **Run full ingestion (resumes automatically using `backend/ingestion/vectorized_links.json`):**
+- **Run resumable backfill ingestion (skips URLs already recorded in `backend/ingestion/vectorized_links.json`):**
 
 ```powershell
 python backend\ingestion\ingest_urls.py
 ```
 
+- **Run a 24h delta refresh (re-downloads sitemaps, skips unchanged `content_sha256` pages without loading `EmbeddingNandi-450M`, re-indexes modified pages, and deactivates `404`/`410`/disappeared URLs):**
+
+```powershell
+python backend\ingestion\ingest_urls.py --refresh-sitemaps --delta-refresh
+```
+
 - **Test on a small batch first (e.g., 5 URLs):**
 
 ```powershell
-$env:INGEST_MAX_URLS='5'; python backend\ingestion\ingest_urls.py
+python backend\ingestion\ingest_urls.py --max-urls 5
 ```
 
 - **Fresh start (delete & recreate OpenSearch index and clear `vectorized_links.json`):**
 
 ```powershell
-$env:INGEST_RESET_INDEX='true'; python backend\ingestion\ingest_urls.py
+python backend\ingestion\ingest_urls.py --reset-index
 ```
 
-- **Re-crawl all URLs without deleting the existing index:**
+- **Re-crawl and re-embed all URLs without deleting the existing index:**
 
 ```powershell
-$env:INGEST_FORCE_REINDEX='true'; python backend\ingestion\ingest_urls.py
+python backend\ingestion\ingest_urls.py --force-reindex
 ```
 
-> In PowerShell, `$env:...` variables persist in the current terminal session. Clear temporary overrides with `Remove-Item Env:INGEST_MAX_URLS` (or `Env:INGEST_RESET_INDEX` / `Env:INGEST_FORCE_REINDEX`) before running a normal ingestion.
+CLI flags accept `--no-*` negations (`--no-refresh-sitemaps`, `--no-delta-refresh`, `--no-force-reindex`, `--no-reset-index`) to override `.env` defaults, or you can set environment variables in PowerShell:
+
+```powershell
+$env:INGEST_MAX_URLS='5'; python backend\ingestion\ingest_urls.py
+```
+
+> In PowerShell, `$env:...` variables persist in the current terminal session. Clear temporary overrides with `Remove-Item Env:INGEST_MAX_URLS` (or `Env:INGEST_RESET_INDEX` / `Env:INGEST_FORCE_REINDEX` / `Env:INGEST_DELTA_REFRESH`) before running a normal ingestion.
+
+### 5. Run backend tests & syntax checks
+
+From the repository root (ensure `pytest` is installed in your active Python environment, e.g., `pip install pytest`):
+
+```powershell
+python -m pytest backend\tests -v
+```
+
+Verify syntax across all backend ingestion modules:
+
+```powershell
+python -m py_compile backend\ingestion\config.py backend\ingestion\import_sitemap.py backend\ingestion\ingest_urls.py backend\ingestion\link_tracker.py backend\ingestion\read_sitemap.py backend\ingestion\vector_indexer.py backend\ingestion\web_crawler.py
+```
+
+### 6. Automated 24-Hour GitHub Actions Refresh
+
+[`.github/workflows/auto_ingest.yml`](.github/workflows/auto_ingest.yml) runs `python backend/ingestion/ingest_urls.py` automatically every day at `02:00 UTC` (on the default `main` branch) and supports manual runs via **Actions -> Auto 24h Vector Ingestion -> Run workflow** (`workflow_dispatch` with optional `max_urls`, `refresh_sitemaps`, `delta_refresh`, and `force_reindex` inputs).
+
+Before enabling on GitHub, configure these **Repository Secrets** under **Settings -> Secrets and variables -> Actions**:
+
+- `OPENSEARCH_URL`
+- `OPENSEARCH_USERNAME`
+- `OPENSEARCH_PASSWORD`
+
+Updated `backend/ingestion/vectorized_links.json`, `backend/ingestion/sitemap.xml`, and `backend/ingestion/blog-sitemap.xml` are automatically committed back with `[skip ci]` when changed.
 
 ### Backend Ingestion Modules
 
 | File | Responsibility |
 |---|---|
-| `backend/ingestion/config.py` | Constants and validated `.env` configuration loader |
+| `backend/ingestion/config.py` | Constants, cross-OS repo path resolution, and validated `.env` configuration loader (`IngestConfig`) |
 | `backend/ingestion/import_sitemap.py` | Downloads `sitemap.xml` and `blog-sitemap.xml` from `au.bank.in` |
 | `backend/ingestion/read_sitemap.py` | Extracts deduplicated `<loc>` URLs from `sitemap.xml` and `blog-sitemap.xml` |
-| `backend/ingestion/web_crawler.py` | Enforces `au.bank.in` domain + `robots.txt`, fetches HTML via `requests`, strips boilerplate, and skips non-accessible/challenge pages |
-| `backend/ingestion/link_tracker.py` | Validates and atomically persists timestamped URL metadata in `vectorized_links.json` |
-| `backend/ingestion/vector_indexer.py` | Splits documents into 800-char chunks (150 overlap) with deterministic SHA-256 IDs, loads `EmbeddingNandi-450M` (`float32` on CPU), and indexes into OpenSearch |
-| `backend/ingestion/ingest_urls.py` | Main pipeline orchestrator |
+| `backend/ingestion/web_crawler.py` | Enforces `au.bank.in` domain + `robots.txt`, streams HTML headers, serializes `<table>` elements to Markdown, extracts `canonical_url` + `content_sha256`, and skips non-accessible/challenge pages |
+| `backend/ingestion/link_tracker.py` | Validates, checks 24h staleness, and atomically persists URL metadata (`content_sha256`, `canonical_url`, `is_active`, `last_checked_at`) in `vectorized_links.json` |
+| `backend/ingestion/vector_indexer.py` | Splits documents into 800-char chunks (150 overlap) with deterministic SHA-256 IDs, lazily loads `EmbeddingNandi-450M` (`float32` on CPU), indexes into OpenSearch, and soft-deactivates or deletes stale chunks (`mark_or_delete_url_chunks`) |
+| `backend/ingestion/ingest_urls.py` | CLI and callable `run_ingestion()` orchestrator returning `IngestRunSummary` metrics |
 
 
 ## Architecture
@@ -179,6 +229,10 @@ $env:INGEST_FORCE_REINDEX='true'; python backend\ingestion\ingest_urls.py
 
 AUreka-Hackathon-by-AU-Bank/
 │
+├── .github/
+│   └── workflows/
+│       └── auto_ingest.yml
+│
 ├── backend/
 │   ├── ingestion/
 │   │   ├── config.py
@@ -188,10 +242,14 @@ AUreka-Hackathon-by-AU-Bank/
 │   │   ├── read_sitemap.py
 │   │   ├── vector_indexer.py
 │   │   └── web_crawler.py
+│   ├── tests/
+│   │   ├── test_config.py
+│   │   ├── test_ingestion_pipeline.py
+│   │   └── test_web_crawler.py
 │   └── requirements.txt
 │
 ├── eval/
-│   └── Evaluation datasets and testing resources
+│   └── Evaluation datasets and testing resources (planned)
 │
 ├── frontend/
 │   ├── public/
