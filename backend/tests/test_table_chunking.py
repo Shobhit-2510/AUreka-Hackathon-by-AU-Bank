@@ -1,7 +1,7 @@
 from langchain_core.documents import Document
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
-from indexing import chunker
+from ingestion.indexing import chunker
 
 
 def test_table_aware_chunking_preserves_and_repeats_headers():

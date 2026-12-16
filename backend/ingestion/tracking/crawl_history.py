@@ -1,10 +1,10 @@
 from datetime import datetime, timedelta
 from pathlib import Path
 
-from settings.constants import MAX_CRAWL_HISTORY
-from settings.loader import IngestConfig
-from tracking.freshness import is_valid_vectorized_entry
-from tracking.json_store import parse_iso_datetime, read_json_dict, save_json_atomic
+from ingestion.config import IngestConfig, MAX_CRAWL_HISTORY
+from ingestion.tracking.alerter import evaluate_alerts
+from ingestion.tracking.freshness import is_valid_vectorized_entry
+from ingestion.tracking.json_store import parse_iso_datetime, read_json_dict, save_json_atomic
 
 
 def record_crawl_run(
@@ -46,7 +46,9 @@ def get_crawl_status(cfg: IngestConfig, *, is_running: bool = False) -> dict:
     last_dt = parse_iso_datetime(last_ok, fallback_tz=now.tzinfo)
     is_stale = last_dt is None or (now - last_dt) >= timedelta(hours=cfg.refresh_interval_hours)
 
-    return {
+    latest_run = runs[0] if runs else None
+    active_conflicts = (latest_run or {}).get("conflicts") or []
+    snapshot = {
         "is_running": is_running,
         "last_successful_at": last_ok,
         "is_stale": is_stale,
@@ -54,6 +56,10 @@ def get_crawl_status(cfg: IngestConfig, *, is_running: bool = False) -> dict:
         "total_tracked_urls": len(links),
         "active_urls": active_urls,
         "inactive_urls": len(links) - active_urls,
-        "latest_run": runs[0] if runs else None,
+        "active_conflicts": active_conflicts,
+        "conflict_count": len(active_conflicts),
+        "latest_run": latest_run,
         "recent_runs": runs[:5],
     }
+    snapshot["alerts"] = evaluate_alerts(snapshot)
+    return snapshot

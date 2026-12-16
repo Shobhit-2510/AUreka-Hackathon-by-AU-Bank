@@ -3,14 +3,14 @@ from langchain_huggingface import HuggingFaceEmbeddings
 from opensearchpy import OpenSearch
 import torch
 
-from settings.constants import (
+from ingestion.config import (
     EMBED_BATCH_SIZE,
     EMBEDDING_MODEL,
     INDEX_NAME,
+    IngestConfig,
     OPENSEARCH_ENGINE,
     OPENSEARCH_MAX_RETRIES,
 )
-from settings.loader import IngestConfig
 
 
 def create_embeddings() -> HuggingFaceEmbeddings:

@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pytest
 
-import config
+from ingestion import config
 
 
 def test_resolve_repo_path_handles_repo_rooted_relative_and_absolute(tmp_path):
@@ -30,6 +30,7 @@ def test_load_ingest_config_defaults_and_overrides(monkeypatch, tmp_path):
     monkeypatch.setenv("OPENSEARCH_PASSWORD", "pass")
     monkeypatch.setenv("VECTORIZED_LINKS_FILE", "/backend/ingestion/vectorized_links.json")
     for var in (
+        "INGEST_URL_BATCH_SIZE",
         "REFRESH_INTERVAL_HOURS",
         "INGEST_REFRESH_SITEMAPS",
         "INGEST_DELTA_REFRESH",

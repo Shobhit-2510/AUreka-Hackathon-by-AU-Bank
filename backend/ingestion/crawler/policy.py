@@ -6,7 +6,7 @@ import requests
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
-from settings.constants import (
+from ingestion.config import (
     ALLOWED_DOMAIN,
     ALLOWED_URL_SCHEMES,
     HTTP_RETRY_BACKOFF,

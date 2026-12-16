@@ -1,11 +1,9 @@
 from datetime import datetime
 
-from crawler import policy
-from pipeline.models import BatchState
-from settings.constants import USER_AGENT
-from settings.loader import IngestConfig
-from settings.rules import MAX_LINKED_PDFS_PER_RUN
-from tracking import freshness
+from ingestion.config import IngestConfig, MAX_LINKED_PDFS_PER_RUN, USER_AGENT
+from ingestion.crawler import policy
+from ingestion.pipeline.models import BatchState
+from ingestion.tracking import freshness
 
 
 def select_urls_to_process(

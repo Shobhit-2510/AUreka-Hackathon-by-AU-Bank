@@ -1,15 +1,15 @@
 """Public au.bank.in HTTP fetching, HTML cleaning, metadata, and PDF extraction."""
 
-from crawler.batch_loader import load_public_documents
-from crawler.fetcher import fetch_public_webpage
-from crawler.html_parser import extract_clean_text
-from crawler.metadata import (
+from .batch_loader import load_public_documents
+from .fetcher import fetch_public_webpage
+from .html_parser import extract_clean_text
+from .metadata import (
     compute_content_sha256,
     extract_linked_pdf_urls,
     extract_metadata,
     is_blocked_or_error_page,
 )
-from crawler.policy import (
+from .policy import (
     filter_allowed_urls,
     get_http_session,
     is_allowed_au_url,

@@ -3,9 +3,13 @@ from datetime import datetime
 from opensearchpy import OpenSearch
 from opensearchpy.exceptions import NotFoundError
 
-from indexing.opensearch_store import get_opensearch_client
-from settings.constants import DEACTIVATE_CHUNK_SCRIPT, INDEX_NAME, OPENSEARCH_QUERY_BATCH_SIZE
-from settings.loader import IngestConfig
+from ingestion.config import (
+    DEACTIVATE_CHUNK_SCRIPT,
+    INDEX_NAME,
+    IngestConfig,
+    OPENSEARCH_QUERY_BATCH_SIZE,
+)
+from ingestion.indexing.opensearch_store import get_opensearch_client
 
 
 def mark_or_delete_url_chunks(

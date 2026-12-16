@@ -4,12 +4,12 @@ import json
 from langchain_core.documents import Document
 
 from conftest import make_test_config
-from crawler import batch_loader, policy
-import import_sitemap
-from indexing import cleanup, opensearch_store, uploader
-from pipeline import runner
-import read_sitemap
-from tracking import json_store
+from ingestion.crawler import batch_loader, policy
+from ingestion.crawler import sitemap
+from ingestion.indexing import cleanup, opensearch_store, uploader
+from ingestion.pipeline import runner
+from ingestion.crawler import sitemap
+from ingestion.tracking import json_store
 
 
 def _tracked_entry(ts: str, title: str, content_hash: str) -> dict:
@@ -46,8 +46,8 @@ def test_run_ingestion_updates_changed_and_deactivates_404_and_disappeared(monke
         metadata={"source": changed_url, "title": "Changed", "canonical_url": changed_url, "content_sha256": "new-hash"},
     )
 
-    monkeypatch.setattr(import_sitemap, "download_sitemaps", lambda: None)
-    monkeypatch.setattr(read_sitemap, "load_sitemap_entries", lambda: {changed_url: None, gone_404_url: None})
+    monkeypatch.setattr(sitemap, "download_sitemaps", lambda: None)
+    monkeypatch.setattr(sitemap, "load_sitemap_entries", lambda: {changed_url: None, gone_404_url: None})
     monkeypatch.setattr(policy, "load_robots_parser", lambda *_a, **_kw: None)
     monkeypatch.setattr(batch_loader, "load_public_documents", lambda *_a, **_kw: ([changed_doc], {gone_404_url: "HTTP 404"}))
     monkeypatch.setattr(opensearch_store, "create_embeddings", lambda: object())

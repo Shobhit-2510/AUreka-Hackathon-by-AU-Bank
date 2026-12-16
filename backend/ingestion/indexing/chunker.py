@@ -4,8 +4,8 @@ import hashlib
 from langchain_core.documents import Document
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
-from indexing.table_chunker import extract_prose_and_table_blocks, split_oversized_table
-from settings.constants import CHUNK_OVERLAP, CHUNK_SIZE, MAX_TABLE_CHUNK_CHARS
+from ingestion.config import CHUNK_OVERLAP, CHUNK_SIZE, MAX_TABLE_CHUNK_CHARS
+from ingestion.indexing.table_chunker import extract_prose_and_table_blocks, split_oversized_table
 
 
 def assign_chunk_ids(chunks: list[Document]) -> list[Document]:

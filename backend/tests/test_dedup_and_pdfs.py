@@ -4,10 +4,10 @@ from bs4 import BeautifulSoup
 from langchain_core.documents import Document
 
 from conftest import make_test_config
-from crawler import batch_loader, metadata, policy
-from indexing import opensearch_store, uploader
-from pipeline import runner
-import read_sitemap
+from ingestion.crawler import batch_loader, metadata, policy
+from ingestion.indexing import opensearch_store, uploader
+from ingestion.pipeline import runner
+from ingestion.crawler import sitemap
 
 
 def test_cross_url_dedup_and_linked_pdf_ingestion(monkeypatch, tmp_path):
@@ -20,7 +20,7 @@ def test_cross_url_dedup_and_linked_pdf_ingestion(monkeypatch, tmp_path):
     html_links = '<a href="/docs/charges.pdf">Charges</a><a href="https://evil.com/x.pdf">Ext</a>'
     assert metadata.extract_linked_pdf_urls(BeautifulSoup(html_links, "html.parser"), u1) == [pdf_url]
 
-    monkeypatch.setattr(read_sitemap, "load_sitemap_entries", lambda: {u1: None, u2: None, u3: None})
+    monkeypatch.setattr(sitemap, "load_sitemap_entries", lambda: {u1: None, u2: None, u3: None})
     monkeypatch.setattr(policy, "load_robots_parser", lambda *_a, **_kw: None)
 
     def _fake_load(urls, *_a, allow_pdf=False, **_kw):

@@ -1,6 +1,6 @@
 from bs4 import BeautifulSoup
 
-from crawler import html_parser
+from ingestion.crawler import html_parser
 
 SAMPLE_HTML = """
 <html lang="en">

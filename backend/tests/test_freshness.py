@@ -1,7 +1,7 @@
 from datetime import datetime, timedelta
 
-import read_sitemap
-from tracking import freshness
+from ingestion.crawler import sitemap
+from ingestion.tracking import freshness
 
 
 def test_needs_refresh_respects_24h_window_and_missing_hash():
@@ -30,9 +30,8 @@ def test_sitemap_entries_and_lastmod_refresh(monkeypatch, tmp_path):
         "</urlset>"
     )
     (tmp_path / "sitemap.xml").write_text(xml, encoding="utf-8")
-    monkeypatch.setattr(read_sitemap, "INGESTION_DIR", tmp_path)
 
-    entries = read_sitemap.load_sitemap_entries(("sitemap.xml",))
+    entries = sitemap.load_sitemap_entries(("sitemap.xml",), sitemaps_dir=tmp_path)
     assert entries == {"https://www.au.bank.in/a": "2026-12-15T00:00:00Z"}
 
     entry = {

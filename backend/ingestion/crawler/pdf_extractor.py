@@ -1,16 +1,17 @@
-import io
 from urllib.parse import urlparse
 
 from langchain_core.documents import Document
 import requests
 
-from crawler.metadata import compute_content_sha256
-from settings.rules import MAX_PDF_BYTES, MIN_PAGE_CHARS
+from ingestion.config import MAX_PDF_BYTES, MIN_PAGE_CHARS
+from ingestion.crawler.metadata import compute_content_sha256
 
 try:
-    from pypdf import PdfReader
-except ImportError:  # pragma: no cover - optional fallback when pypdf is absent
-    PdfReader = None
+    import pymupdf
+    import pymupdf4llm
+except ImportError:  # pragma: no cover - optional fallback when pymupdf4llm is absent
+    pymupdf = None
+    pymupdf4llm = None
 
 
 def _read_bounded_bytes(response: requests.Response, max_bytes: int) -> bytes | None:
@@ -30,25 +31,20 @@ def _read_bounded_bytes(response: requests.Response, max_bytes: int) -> bytes | 
     return None if len(raw) > max_bytes else raw
 
 
-def _extract_pdf_text(raw_bytes: bytes) -> str:
-    """Extract clean text across all pages of a PDF byte payload."""
-    if PdfReader is None:
+def _extract_pdf_markdown(raw_bytes: bytes) -> str:
+    """Extract layout-aware Markdown (preserving tables, reading order, and links) from PDF bytes."""
+    if pymupdf is None or pymupdf4llm is None:
         return ""
-    reader = PdfReader(io.BytesIO(raw_bytes))
-    return "\n".join(
-        line.strip()
-        for page in reader.pages
-        for line in (page.extract_text() or "").splitlines()
-        if line.strip()
-    )
+    with pymupdf.open(stream=raw_bytes, filetype="pdf") as doc:
+        return pymupdf4llm.to_markdown(doc).strip()
 
 
 def extract_pdf_from_response(
     response: requests.Response, source_url: str, requested_url: str
 ) -> tuple[Document | None, str | None]:
-    """Validate response size and parse a downloaded PDF payload into a Document."""
-    if PdfReader is None:
-        return None, "pypdf unavailable for PDF ingestion"
+    """Validate response size and parse a downloaded PDF payload into a Markdown Document."""
+    if pymupdf is None or pymupdf4llm is None:
+        return None, "pymupdf4llm unavailable for PDF ingestion"
     content_len = response.headers.get("Content-Length", "")
     if content_len.isdigit() and int(content_len) > MAX_PDF_BYTES:
         return None, f"PDF exceeds max bytes ({content_len})"
@@ -57,7 +53,7 @@ def extract_pdf_from_response(
         return None, f"PDF exceeds max bytes ({MAX_PDF_BYTES})"
 
     try:
-        text = _extract_pdf_text(raw_bytes)
+        text = _extract_pdf_markdown(raw_bytes)
     except Exception as exc:
         return None, f"PDF parse error ({exc})"
     if len(text) < MIN_PAGE_CHARS:

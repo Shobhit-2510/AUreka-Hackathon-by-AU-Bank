@@ -1,6 +1,6 @@
-from indexing import cleanup
-from settings.loader import IngestConfig
-from tracking import link_state
+from ingestion.config import IngestConfig
+from ingestion.indexing import cleanup
+from ingestion.tracking import link_state
 
 
 def deactivate_urls(

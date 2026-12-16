@@ -1,12 +1,10 @@
 from datetime import datetime
 
-from crawler import batch_loader
-from pipeline import chunk_indexer, dedup, stale_cleanup
-from pipeline.models import BatchState
-from settings.constants import USER_AGENT
-from settings.loader import IngestConfig
-from settings.rules import STALE_HTTP_REASONS
-from tracking import json_store, link_state
+from ingestion.config import IngestConfig, STALE_HTTP_REASONS, USER_AGENT
+from ingestion.crawler import batch_loader
+from ingestion.pipeline import chunk_indexer, dedup, stale_cleanup
+from ingestion.pipeline.models import BatchState
+from ingestion.tracking import json_store, link_state
 
 
 def process_batch(
@@ -39,9 +37,11 @@ def process_batch(
             stale_urls.append(skipped_url)
 
     unchanged_urls, duplicate_urls, changed_docs = dedup.classify_documents(
-        documents, vectorized_links, state, cfg.force_reindex
+        documents, vectorized_links, state, cfg.force_reindex, checked_at=batch_ts
     )
     stale_urls.extend(duplicate_urls)
+    for stale_url in stale_urls:
+        state.lsh_index.remove(stale_url)
     state.urls_deactivated += stale_cleanup.deactivate_urls(cfg, vectorized_links, stale_urls, batch_ts)
 
     checked_dirty = link_state.mark_links_checked(

@@ -74,7 +74,7 @@ jobs:
           OPENSEARCH_URL: ${{ secrets.OPENSEARCH_URL }}
           OPENSEARCH_USERNAME: ${{ secrets.OPENSEARCH_USERNAME }}
           OPENSEARCH_PASSWORD: ${{ secrets.OPENSEARCH_PASSWORD }}
-          VECTORIZED_LINKS_FILE: /backend/ingestion/vectorized_links.json
+          VECTORIZED_LINKS_FILE: /backend/ingestion/data/vectorized_links.json
           INGEST_URL_BATCH_SIZE: '10'
           INGEST_FETCH_CONCURRENCY: '5'
           INGEST_REFRESH_SITEMAPS: ${{ github.event_name == 'schedule' && 'true' || inputs.refresh_sitemaps }}
@@ -87,7 +87,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add backend/ingestion/vectorized_links.json backend/ingestion/sitemap.xml backend/ingestion/blog-sitemap.xml
+          git add backend/ingestion/data/vectorized_links.json backend/ingestion/data/sitemaps
           if ! git diff --cached --quiet; then
             git commit -m "chore(ingestion): auto 24h vector index refresh [skip ci]"
             git push

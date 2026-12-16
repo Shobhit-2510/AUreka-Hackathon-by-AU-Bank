@@ -4,11 +4,11 @@ import json
 from langchain_core.documents import Document
 
 from conftest import make_test_config
-from crawler import batch_loader, policy
-from indexing import opensearch_store
-from pipeline import runner
-import read_sitemap
-from tracking import json_store
+from ingestion.crawler import batch_loader, policy
+from ingestion.indexing import opensearch_store
+from ingestion.pipeline import runner
+from ingestion.crawler import sitemap
+from ingestion.tracking import json_store
 
 
 def test_delta_refresh_skips_unchanged_without_loading_embeddings(monkeypatch, tmp_path):
@@ -31,7 +31,7 @@ def test_delta_refresh_skips_unchanged_without_loading_embeddings(monkeypatch, t
         },
     )
 
-    monkeypatch.setattr(read_sitemap, "load_sitemap_entries", lambda: {url: None})
+    monkeypatch.setattr(sitemap, "load_sitemap_entries", lambda: {url: None})
     monkeypatch.setattr(policy, "load_robots_parser", lambda *_a, **_kw: None)
     monkeypatch.setattr(
         batch_loader,
