@@ -1,8 +1,15 @@
 requests
 python-dotenv
-langchain-community
+langchain>=0.3.0,<1.0.0
+langchain-community>=0.3.0,<1.0.0
 langchain-text-splitters
 langchain-huggingface
 langchain-opensearch
+opensearch-py
 sentence-transformers
 beautifulsoup4
+fastapi
+uvicorn[standard]
+pydantic-settings
+litellm
+tenacity

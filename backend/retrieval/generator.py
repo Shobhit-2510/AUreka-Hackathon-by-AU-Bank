@@ -1,0 +1,200 @@
+from collections.abc import Awaitable, Callable
+from urllib.parse import urlparse
+
+from langchain_core.documents import Document
+from langchain_core.messages import BaseMessage
+import litellm
+from tenacity import retry, stop_after_attempt, wait_exponential
+
+from .config import ALLOWED_DOMAIN, OFFICIAL_BANK_URL, RetrievalConfig
+from .schemas import GroundedAnswer, SourceCitation, SupportedLanguage
+
+SYSTEM_PROMPT = """You are AUra, AU Small Finance Bank's official AI Banking Discovery Assistant.
+
+Rules:
+1. Answer ONLY using facts explicitly stated in the <evidence> blocks below. Never invent interest rates, charges, minimum balances, eligibility rules, or policy terms.
+2. Reply in the user's selected language: {language} (for Hindi use Devanagari; for Hinglish use natural Romanized Hindi + English).
+3. Format the answer cleanly in Markdown (short paragraphs, **bold** key terms, bullet lists, and Markdown tables when comparing options or fees).
+4. Cite ONLY the exact evidence IDs (e.g. ["E1", "E2"]) you actually relied on in `cited_evidence_ids`.
+5. If the evidence does not answer the question, set `cannot_answer` to true and clearly explain what could not be confirmed from public AU Bank pages, directing the customer to AU Bank's official website ({official_url}).
+6. Never ask for or collect sensitive credentials (PIN, OTP, CVV, password, account number, Aadhaar, PAN), never execute transactions, and never give personalized financial advice. For account-specific actions or issues, set `cannot_answer` to true and direct the customer to AU Bank NetBanking, the AU 0101 mobile app, or official customer support.
+7. Suggest 2-3 concise follow-up questions in {language} inside `suggested_questions`."""
+
+ABSTAIN_MESSAGES: dict[SupportedLanguage, str] = {
+    "English": (
+        "I couldn't find verified details for this in AU Bank's public pages. "
+        "For accurate or account-specific help, please visit AU Bank Official Website "
+        f"({OFFICIAL_BANK_URL}) or use AU Bank NetBanking / the AU 0101 app."
+    ),
+    "Hindi": (
+        "मुझे AU Bank के सार्वजनिक पृष्ठों में इस प्रश्न की प्रमाणित जानकारी नहीं मिली। "
+        "सटीक या खाते से जुड़ी सहायता के लिए कृपया AU Bank आधिकारिक वेबसाइट "
+        f"({OFFICIAL_BANK_URL}) या AU 0101 ऐप / नेटबैंकिंग देखें।"
+    ),
+    "Hinglish": (
+        "Mujhe AU Bank ke public pages par iski verified details nahi mili. "
+        "Accurate ya account-specific help ke liye please AU Bank Official Website "
+        f"({OFFICIAL_BANK_URL}) ya AU 0101 app / NetBanking check karein."
+    ),
+}
+
+OFFICIAL_SUPPORT_CITATION = SourceCitation(
+    title="AU Bank Official Website",
+    url=OFFICIAL_BANK_URL,
+)
+
+DEFAULT_SUGGESTIONS: dict[SupportedLanguage, list[str]] = {
+    "English": [
+        "What savings accounts does AU Bank offer?",
+        "What documents are required to open an account?",
+    ],
+    "Hindi": [
+        "AU Bank कौन-कौन से सेविंग्स अकाउंट प्रदान करता है?",
+        "खाता खोलने के लिए कौन से दस्तावेज़ चाहिए?",
+    ],
+    "Hinglish": [
+        "AU Bank ke kaun-kaun se savings accounts hain?",
+        "Account open karne ke liye kaun se documents chahiye?",
+    ],
+}
+
+
+def is_allowed_au_url(url: str) -> bool:
+    """Verify a citation URL uses http(s) and belongs to au.bank.in."""
+    parsed = urlparse(url.strip())
+    if parsed.scheme not in {"http", "https"}:
+        return False
+    host = (parsed.hostname or "").lower()
+    return host == ALLOWED_DOMAIN or host.endswith(f".{ALLOWED_DOMAIN}")
+
+
+def format_evidence_blocks(docs: list[Document]) -> tuple[str, dict[str, Document]]:
+    """Build numbered <evidence> blocks and an ID lookup map for citation verification."""
+    evidence_map: dict[str, Document] = {}
+    blocks: list[str] = []
+    for idx, doc in enumerate(docs, start=1):
+        eid = f"E{idx}"
+        evidence_map[eid] = doc
+        title = str(doc.metadata.get("title") or "AU Bank Reference").strip()
+        url = str(doc.metadata.get("source") or "").strip()
+        blocks.append(f'<evidence id="{eid}" title="{title}" url="{url}">\n{doc.page_content}\n</evidence>')
+    return "\n\n".join(blocks), evidence_map
+
+
+def resolve_citations(
+    cited_ids: list[str],
+    evidence_map: dict[str, Document],
+    *,
+    cannot_answer: bool,
+) -> list[SourceCitation]:
+    """Map cited evidence IDs strictly to deduplicated official AU Bank URLs."""
+    if cannot_answer:
+        return []
+
+    seen_urls: set[str] = set()
+    citations: list[SourceCitation] = []
+
+    candidate_ids = cited_ids or (["E1"] if "E1" in evidence_map else [])
+    for raw_id in candidate_ids:
+        doc = evidence_map.get(str(raw_id).strip().upper())
+        if doc is None:
+            continue
+        url = str(doc.metadata.get("source") or "").strip()
+        if not url or not is_allowed_au_url(url) or url in seen_urls:
+            continue
+        seen_urls.add(url)
+        title = str(doc.metadata.get("title") or "AU Bank Reference").strip()
+        citations.append(SourceCitation(title=title, url=url))
+
+    return citations
+
+
+def _to_chat_messages(
+    query: str,
+    language: SupportedLanguage,
+    history: list[BaseMessage],
+    evidence_text: str,
+) -> list[dict[str, str]]:
+    messages: list[dict[str, str]] = [
+        {
+            "role": "system",
+            "content": SYSTEM_PROMPT.format(language=language, official_url=OFFICIAL_BANK_URL),
+        }
+    ]
+    for msg in history:
+        role = "assistant" if msg.type == "ai" else "user"
+        messages.append({"role": role, "content": str(msg.content)})
+
+    messages.append(
+        {
+            "role": "user",
+            "content": f"<evidence>\n{evidence_text}\n</evidence>\n\nCustomer Question: {query}",
+        }
+    )
+    return messages
+
+
+CompletionFn = Callable[..., Awaitable[GroundedAnswer]]
+
+
+class GroundedGenerator:
+    """Grounded answer generator using LiteLLM structured outputs and citation verification."""
+
+    def __init__(self, cfg: RetrievalConfig, completion_fn: CompletionFn | None = None) -> None:
+        self.cfg = cfg
+        self._completion_fn = completion_fn
+
+    @retry(reraise=True, stop=stop_after_attempt(2), wait=wait_exponential(min=0.5, max=2))
+    async def _call_llm(self, messages: list[dict[str, str]]) -> GroundedAnswer:
+        if self._completion_fn is not None:
+            return await self._completion_fn(messages=messages, cfg=self.cfg)
+
+        response = await litellm.acompletion(
+            model=self.cfg.llm_model,
+            messages=messages,
+            temperature=self.cfg.llm_temperature,
+            max_tokens=self.cfg.llm_max_tokens,
+            timeout=self.cfg.llm_timeout,
+            response_format=GroundedAnswer,
+        )
+        raw_content = (response.choices[0].message.content or "{}").strip()
+        if raw_content.startswith("```"):
+            lines = raw_content.splitlines()
+            if len(lines) >= 3:
+                raw_content = "\n".join(lines[1:-1]).strip()
+        return GroundedAnswer.model_validate_json(raw_content)
+
+    async def agenerate(
+        self,
+        *,
+        query: str,
+        language: SupportedLanguage,
+        history: list[BaseMessage],
+        docs: list[Document],
+    ) -> tuple[str, list[SourceCitation], list[str], bool]:
+        """Generate an evidence-grounded answer with verified official citations."""
+        if not docs:
+            return (
+                ABSTAIN_MESSAGES[language],
+                [OFFICIAL_SUPPORT_CITATION],
+                DEFAULT_SUGGESTIONS[language],
+                True,
+            )
+
+        evidence_text, evidence_map = format_evidence_blocks(docs)
+        messages = _to_chat_messages(query, language, history, evidence_text)
+        draft = await self._call_llm(messages)
+
+        citations = resolve_citations(
+            draft.cited_evidence_ids,
+            evidence_map,
+            cannot_answer=draft.cannot_answer,
+        )
+        if draft.cannot_answer and not citations:
+            citations = [OFFICIAL_SUPPORT_CITATION]
+
+        suggestions = [q.strip() for q in draft.suggested_questions if q and q.strip()][:3]
+        if not suggestions:
+            suggestions = DEFAULT_SUGGESTIONS[language]
+
+        return draft.answer.strip(), citations, suggestions, draft.cannot_answer
