@@ -67,3 +67,14 @@ def test_load_ingest_config_defaults_and_overrides(monkeypatch, tmp_path):
     monkeypatch.setenv("REFRESH_INTERVAL_HOURS", "0")
     with pytest.raises(ValueError, match="REFRESH_INTERVAL_HOURS"):
         config.load_ingest_config()
+
+
+def test_load_ingest_config_preserves_password_starting_with_hash(monkeypatch, tmp_path):
+    monkeypatch.setattr(config, "ENV_FILE", tmp_path / "missing.env")
+    monkeypatch.setenv("OPENSEARCH_URL", "https://example.es.amazonaws.com")
+    monkeypatch.setenv("OPENSEARCH_USERNAME", "user")
+    monkeypatch.setenv("OPENSEARCH_PASSWORD", "#secret")
+
+    cfg = config.load_ingest_config()
+
+    assert cfg.http_auth == ("user", "#secret")

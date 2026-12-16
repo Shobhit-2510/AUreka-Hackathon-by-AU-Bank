@@ -22,7 +22,7 @@ def env_str(name: str, default: str = "") -> str:
 
 def env_required(name: str) -> str:
     """Read a required non-empty environment variable."""
-    value = env_str(name)
+    value = os.getenv(name, "").strip()
     if not value:
         raise KeyError(name)
     return value
