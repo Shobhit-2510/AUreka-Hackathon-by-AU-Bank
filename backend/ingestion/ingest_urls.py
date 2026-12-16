@@ -17,7 +17,7 @@ from langchain_huggingface import HuggingFaceEmbeddings
 from read_sitemap import load_sitemap_urls
 
 load_dotenv(Path(__file__).parents[1] / ".env")
-urls = load_sitemap_urls()[400:]
+urls = load_sitemap_urls()
 print(f"Found {len(urls)} URLs")
 
 url_batch_size = int(os.getenv("INGEST_URL_BATCH_SIZE", "50"))
