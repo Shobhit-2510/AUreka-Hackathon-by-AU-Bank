@@ -13,3 +13,4 @@ tenacity
 pydantic-settings
 fastapi
 uvicorn[standard]
+datasketch
