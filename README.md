@@ -17,6 +17,9 @@ AI-powered conversational search assistant built for **AUreka: Hackathon by AU S
 | [backend/retrieval/README.md](backend/retrieval/README.md) | Hybrid RAG pipeline (`BM25` + dense `k-NN` + RRF), LiteLLM grounded generator, FastAPI chat/session/feedback endpoints |
 | [backend/ingestion/README.md](backend/ingestion/README.md) | Sitemap & PDF ingestion pipeline, MinHash LSH dedup, conflict detection, delta refresh, and env-var configuration |
 | [backend/app/README.md](backend/app/README.md) | Standalone Admin API (`/api/admin/crawl-status`, `/api/admin/refresh`) with `X-Admin-Key` auth and single-flight locking |
+| [backend/tests/README.md](backend/tests/README.md) | Ingestion & Admin API pytest suite (20 offline tests) |
+| [backend/retrieval/tests/README.md](backend/retrieval/tests/README.md) | Retrieval & FastAPI contract pytest suite (9 offline tests) |
+| [.github/workflows/README.md](.github/workflows/README.md) | GitHub Actions CI/CD (GHCR + Azure Container Apps deploy) and 24h auto-ingestion workflows |
 | [frontend/README.md](frontend/README.md) | React + Vite standalone app, Shadow DOM `<aura-assistant>` Web Component, React library build, and REST/voice contracts |
 
 ## Quickstart (Local Run)
@@ -100,6 +103,6 @@ npm test
 
 ## Deployment & CI/CD Summary
 
-- **Backend:** Packaged via [backend/Dockerfile](backend/Dockerfile) and published to GitHub Container Registry (`ghcr.io/<owner>/aura-backend:latest`) by [backend-image.yml](.github/workflows/backend-image.yml), then hosted on **Azure Container Apps** (`eastasia`, `2.0` CPU / `4.0 GiB` RAM) to accommodate `EmbeddingNandi-450M` (`float32` CPU memory footprint).
+- **Backend:** Packaged via [backend/Dockerfile](backend/Dockerfile), published to GitHub Container Registry (`ghcr.io/<owner>/aura-backend`), and automatically deployed to **Azure Container Apps** (`aura-backend` in `aura-rg-uae`, `2.0` CPU / `4.0 GiB` RAM for `EmbeddingNandi-450M`) by [backend-image.yml](.github/workflows/backend-image.yml) on pushes to `main`.
 - **Frontend:** Hosted as a static Vite/React build on **Vercel**, pointing `VITE_API_BASE_URL` at the Azure Container App URL.
 - **24h Auto-Ingestion:** Scheduled daily at `02:00 UTC` via [auto_ingest.yml](.github/workflows/auto_ingest.yml), opening an auto-merged PR on `chore/auto-ingest` when tracking JSONs or sitemaps change (subject to Cloudflare datacenter IP rules—see [ARCHITECTURE.md](ARCHITECTURE.md#cicd--cloud-topology)).

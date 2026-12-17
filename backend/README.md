@@ -95,3 +95,5 @@ python -m pytest backend/tests -v
 # Retrieval & FastAPI contract tests (mocked OpenSearch & LiteLLM)
 python -m pytest backend/retrieval/tests -v
 ```
+
+See [tests/README.md](tests/README.md) and [retrieval/tests/README.md](retrieval/tests/README.md) for test prerequisites and per-file coverage.

@@ -1,22 +1,28 @@
-name: Build and Push Backend Image
+name: Build, Push, and Deploy Backend
 
 on:
   push:
     branches:
       - main
-      - feat/vec-search
     paths:
-      - backend/**
-      - .github/workflows/backend-image.yml
+      - 'backend/**'
+      - '!backend/**/*.md'
+      - '.github/workflows/backend-image.yml'
   workflow_dispatch:
 
 permissions:
   contents: read
   packages: write
 
+concurrency:
+  group: backend-deploy-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   build-and-push:
     runs-on: ubuntu-latest
+    outputs:
+      image_ref: ${{ steps.image.outputs.ref }}
 
     steps:
       - name: Checkout repository
@@ -36,6 +42,7 @@ jobs:
           images: ghcr.io/${{ github.repository_owner }}/aura-backend
           tags: |
             type=raw,value=latest
+            type=raw,value=${{ github.sha }}
 
       - name: Build and push Docker image
         uses: docker/build-push-action@v6
@@ -45,3 +52,48 @@ jobs:
           push: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
+
+      - name: Compute immutable image reference
+        id: image
+        run: |
+          OWNER=$(echo "${{ github.repository_owner }}" | tr '[:upper:]' '[:lower:]')
+          echo "ref=ghcr.io/${OWNER}/aura-backend:${{ github.sha }}" >> "$GITHUB_OUTPUT"
+
+  deploy:
+    needs: build-and-push
+    runs-on: ubuntu-latest
+    env:
+      AZURE_RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP || 'aura-rg-uae' }}
+      AZURE_CONTAINER_APP: ${{ vars.AZURE_CONTAINER_APP || 'aura-backend' }}
+
+    steps:
+      - name: Validate Azure credentials secret
+        env:
+          AZURE_CREDENTIALS: ${{ secrets.AZURE_CREDENTIALS }}
+        run: |
+          if [ -z "$AZURE_CREDENTIALS" ]; then
+            echo "::error::Missing AZURE_CREDENTIALS repository secret. Create a service principal with 'az ad sp create-for-rbac --sdk-auth' and add it under Settings -> Secrets and variables -> Actions."
+            exit 1
+          fi
+
+      - name: Log in to Azure
+        uses: azure/login@v2
+        with:
+          creds: ${{ secrets.AZURE_CREDENTIALS }}
+
+      - name: Deploy image to Azure Container Apps
+        run: |
+          az containerapp update \
+            --name "$AZURE_CONTAINER_APP" \
+            --resource-group "$AZURE_RESOURCE_GROUP" \
+            --image "${{ needs.build-and-push.outputs.image_ref }}"
+
+      - name: Verify live health endpoint
+        run: |
+          FQDN=$(az containerapp show \
+            --name "$AZURE_CONTAINER_APP" \
+            --resource-group "$AZURE_RESOURCE_GROUP" \
+            --query properties.configuration.ingress.fqdn -o tsv)
+          echo "Deployed FQDN: https://${FQDN}"
+          curl -fsS --retry 6 --retry-delay 10 "https://${FQDN}/health"
+          echo ""

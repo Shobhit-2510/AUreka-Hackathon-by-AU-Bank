@@ -65,8 +65,8 @@ To keep v1 lean and zero-dependency outside the core Python stack, **Redis** and
 
 - **Backend Container & Azure Hosting:**
   - [backend/Dockerfile](backend/Dockerfile) (`python:3.11-slim`, CPU-only PyTorch wheel, non-root `user`, port `7860`, serves `retrieval.api:app` only).
-  - [.github/workflows/backend-image.yml](.github/workflows/backend-image.yml) builds and pushes `ghcr.io/<owner>/aura-backend:latest` on pushes to `main` and `feat/vec-search`.
-  - **Azure Container Apps** (`eastasia`, `2.0` CPU, `4.0 GiB` RAM, `min-replicas 1`) pulls from GHCR—chosen because Azure for Students blocks ACR Tasks (`TasksOperationsNotAllowed`) and restricts regions.
+  - [.github/workflows/backend-image.yml](.github/workflows/backend-image.yml) builds and pushes both `:latest` and `:${{ github.sha }}` to `ghcr.io/<owner>/aura-backend` on pushes to `main`, then logs into Azure with `secrets.AZURE_CREDENTIALS` and runs `az containerapp update` using the immutable commit-SHA tag so Azure always rolls out a new revision (preserving existing env vars and scaling settings).
+  - **Azure Container Apps** (`2.0` CPU, `4.0 GiB` RAM, `min-replicas 1`) pulls from GHCR—chosen because Azure for Students blocks ACR Tasks (`TasksOperationsNotAllowed`) and restricts regions.
 - **Frontend Hosting:** Deployed on **Vercel** with `VITE_API_BASE_URL` pointing to the Azure Container App.
 - **24h Auto-Ingestion:** [.github/workflows/auto_ingest.yml](.github/workflows/auto_ingest.yml) runs daily at `02:00 UTC` (`cron: '0 2 * * *'`) and supports `workflow_dispatch`. Changes to `backend/ingestion/data/vectorized_links.json` and `sitemaps/` are committed to `chore/auto-ingest` and auto-merged via PR (because `main` is branch-protected).
   - **Cloudflare Datacenter IP Caveat:** `www.au.bank.in` sits behind Cloudflare, which may return `HTTP 403` to GitHub Actions (`ubuntu-latest`) or cloud VM IPs while succeeding from residential/local IPs. For reliable scheduled cloud crawls, use a `self-hosted` runner or an allowlisted static IP.
