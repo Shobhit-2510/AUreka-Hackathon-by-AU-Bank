@@ -2,7 +2,7 @@ from pathlib import Path
 from unittest.mock import Mock
 
 from conftest import make_test_config
-from indexing import cleanup
+from ingestion.indexing import cleanup
 
 
 def test_mark_or_delete_url_chunks_soft_and_hard():

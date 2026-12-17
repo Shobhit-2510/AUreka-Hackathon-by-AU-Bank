@@ -1,21 +1,12 @@
 from urllib.robotparser import RobotFileParser
-
 from bs4 import BeautifulSoup
 from langchain_core.documents import Document
 import requests
-
-from crawler import html_parser, metadata, pdf_extractor, policy
-from settings.constants import FETCH_TIMEOUT, USER_AGENT
-from settings.rules import HTML_CONTENT_TYPES, PDF_CONTENT_TYPES
+from ingestion.config import FETCH_TIMEOUT, HTML_CONTENT_TYPES, PDF_CONTENT_TYPES, USER_AGENT
+from ingestion.crawler import html_parser, metadata, pdf_extractor, policy
 
 
-def _build_html_document(
-    html: str,
-    source_url: str,
-    requested_url: str,
-    *,
-    collect_pdf_links: bool,
-) -> tuple[Document | None, str | None]:
+def _build_html_document(html: str, source_url: str, requested_url: str, *, collect_pdf_links: bool,) -> tuple[Document | None, str | None]:
     soup = BeautifulSoup(html, "html.parser")
     meta: dict[str, object] = dict(metadata.extract_metadata(soup, source_url))
     if source_url != requested_url:
@@ -42,6 +33,7 @@ def fetch_public_webpage(
     collect_pdf_links: bool = False,
 ) -> tuple[Document | None, str | None]:
     """Fetch a single URL over HTTP and return a cleaned Document if publicly accessible."""
+    
     if not policy.is_allowed_au_url(url):
         return None, "disallowed domain"
     if robots_parser is not None and not robots_parser.can_fetch(user_agent, url):

@@ -1,5 +1,7 @@
 from dataclasses import dataclass, field
 
+from ingestion.pipeline.minhash_lsh import MinHashLSHIndex
+
 
 @dataclass(frozen=True, slots=True)
 class IngestRunSummary:
@@ -12,6 +14,7 @@ class IngestRunSummary:
     chunks_stored: int
     errors: list[dict[str, str]] = field(default_factory=list)
     urls_deactivated: int = 0
+    conflicts: list[dict] = field(default_factory=list)
     started_at: str = ""
     finished_at: str = ""
 
@@ -24,6 +27,7 @@ class BatchState:
     known_norm_urls: set[str]
     known_active_urls: set[str]
     sitemap_lastmods: dict[str, str | None]
+    lsh_index: MinHashLSHIndex = field(default_factory=MinHashLSHIndex)
     discovered_pdfs: list[str] = field(default_factory=list)
     seen_pdfs: set[str] = field(default_factory=set)
     embeddings: object = None
@@ -34,6 +38,7 @@ class BatchState:
     urls_deactivated: int = 0
     chunks_stored: int = 0
     errors: list[dict[str, str]] = field(default_factory=list)
+    conflicts: list[dict] = field(default_factory=list)
 
 
 def build_batch_state(
@@ -41,8 +46,13 @@ def build_batch_state(
     vectorized_links: dict[str, dict],
     sitemap_lastmods: dict[str, str | None],
 ) -> BatchState:
-    """Initialize BatchState from tracked active hashes and allowed sitemap URLs."""
+    """Initialize BatchState from tracked active hashes, MinHash signatures, and sitemap URLs."""
     allowed_set = set(allowed_urls)
+    lsh_index = MinHashLSHIndex()
+    for url, meta in vectorized_links.items():
+        if meta.get("is_active", True) and isinstance(sig := meta.get("minhash_sig"), list):
+            lsh_index.add(url, sig)
+
     return BatchState(
         active_hash_owner={
             meta["content_sha256"]: url
@@ -53,4 +63,5 @@ def build_batch_state(
         known_active_urls=allowed_set
         | {u for u, m in vectorized_links.items() if m.get("is_active", True)},
         sitemap_lastmods=sitemap_lastmods,
+        lsh_index=lsh_index,
     )

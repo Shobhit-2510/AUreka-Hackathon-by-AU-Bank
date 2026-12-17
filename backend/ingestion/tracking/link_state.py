@@ -4,9 +4,8 @@ from pathlib import Path
 
 from langchain_core.documents import Document
 
-from settings.constants import DEFAULT_RECORD_FILE
-from settings.rules import TRACKED_META_KEYS
-from tracking.json_store import save_json_atomic
+from ingestion.config import DEFAULT_RECORD_FILE, TRACKED_META_KEYS
+from ingestion.tracking.json_store import save_json_atomic
 
 
 def mark_links_checked(

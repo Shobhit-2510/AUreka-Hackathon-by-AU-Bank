@@ -3,14 +3,14 @@ from urllib.parse import urljoin, urlparse
 
 from bs4 import BeautifulSoup, Tag
 
-from crawler.policy import is_allowed_au_url
-from settings.constants import ALLOWED_URL_SCHEMES
-from settings.rules import (
+from ingestion.config import (
+    ALLOWED_URL_SCHEMES,
     BLOCKED_TEXT_MARKERS,
     BLOCKED_TEXT_MAX_CHARS,
     BLOCKED_TITLE_MARKERS,
     MIN_PAGE_CHARS,
 )
+from ingestion.crawler.policy import is_allowed_au_url
 
 
 def compute_content_sha256(text: str) -> str:

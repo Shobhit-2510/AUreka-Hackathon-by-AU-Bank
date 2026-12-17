@@ -1,6 +1,5 @@
 from bs4 import BeautifulSoup, NavigableString, Tag
-
-from settings.rules import BOILERPLATE_TAGS, TABLE_MAX_COLSPAN
+from ingestion.config import BOILERPLATE_TAGS, TABLE_MAX_COLSPAN
 
 
 def _table_to_markdown(table_tag: Tag) -> str:

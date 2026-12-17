@@ -2,12 +2,10 @@ from pathlib import Path
 import sys
 
 BACKEND_DIR = Path(__file__).resolve().parents[1]
-INGESTION_DIR = BACKEND_DIR / "ingestion"
-for path in (str(BACKEND_DIR), str(INGESTION_DIR)):
-    if path not in sys.path:
-        sys.path.insert(0, path)
+if str(BACKEND_DIR) not in sys.path:
+    sys.path.insert(0, str(BACKEND_DIR))
 
-import config  # noqa: E402
+from ingestion import config  # noqa: E402
 
 
 def make_test_config(record_file: Path, **overrides) -> config.IngestConfig:

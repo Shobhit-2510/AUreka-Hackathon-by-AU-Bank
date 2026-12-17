@@ -5,9 +5,9 @@ from unittest.mock import Mock
 from bs4 import BeautifulSoup
 from langchain_core.documents import Document
 
-from crawler import fetcher, metadata, policy
+from ingestion.crawler import fetcher, metadata, policy
 from test_html_parser import SAMPLE_HTML
-from tracking import link_state
+from ingestion.tracking import link_state
 
 
 def test_extract_metadata_and_fetch_attach_canonical_and_sha256(monkeypatch):

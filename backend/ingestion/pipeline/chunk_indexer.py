@@ -1,7 +1,7 @@
-from indexing import chunker, cleanup, opensearch_store, uploader
-from pipeline.models import BatchState
-from settings.loader import IngestConfig
-from tracking import link_state
+from ingestion.config import IngestConfig
+from ingestion.indexing import chunker, cleanup, opensearch_store, uploader
+from ingestion.pipeline.models import BatchState
+from ingestion.tracking import link_state
 
 
 def index_changed_docs(
@@ -27,6 +27,8 @@ def index_changed_docs(
 
     chunks = chunker.assign_chunk_ids(chunker.split_documents_table_aware(changed_docs, splitter))
     for chunk in chunks:
+        chunk.metadata.pop("minhash_sig", None)
+        chunk.metadata.pop("numeric_claims", None)
         chunk.metadata["is_active"] = True
         chunk.metadata["last_checked_at"] = batch_ts
 

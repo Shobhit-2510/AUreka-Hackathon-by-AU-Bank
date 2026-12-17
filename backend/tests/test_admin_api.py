@@ -6,7 +6,7 @@ from fastapi.testclient import TestClient
 from app import admin
 from app.services import refresh_job
 from conftest import make_test_config
-from tracking import json_store
+from ingestion.tracking import json_store
 
 
 def test_admin_endpoints_auth_refresh_and_error_handling(monkeypatch, tmp_path):

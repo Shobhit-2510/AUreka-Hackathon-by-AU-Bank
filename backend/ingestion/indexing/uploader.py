@@ -10,9 +10,13 @@ from opensearchpy.exceptions import (
     TransportError,
 )
 
-from indexing.opensearch_store import build_vectorstore, opensearch_client_kwargs
-from settings.constants import INDEX_NAME, OPENSEARCH_ENGINE, OPENSEARCH_UPLOAD_MAX_ATTEMPTS
-from settings.loader import IngestConfig
+from ingestion.config import (
+    INDEX_NAME,
+    IngestConfig,
+    OPENSEARCH_ENGINE,
+    OPENSEARCH_UPLOAD_MAX_ATTEMPTS,
+)
+from ingestion.indexing.opensearch_store import build_vectorstore, opensearch_client_kwargs
 
 
 def index_chunks(
@@ -49,7 +53,7 @@ def index_chunks(
                 )
 
             vectorstore.add_embeddings(
-                text_embeddings=zip(texts, vectors), metadatas=metadatas, ids=ids
+                text_embeddings=zip(texts, vectors), metadatas=metadatas, ids=ids, bulk_size=1000
             )
             return vectorstore
         except (ConnectionTimeout, OpenSearchConnectionError, TransportError) as exc:

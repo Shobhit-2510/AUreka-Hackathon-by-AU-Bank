@@ -1,14 +1,15 @@
 from datetime import datetime, timedelta
 from pathlib import Path
 
-from settings.constants import (
+from ingestion.config import (
+    BLOCKED_TITLE_MARKERS,
     DEFAULT_RECORD_FILE,
     DEFAULT_REFRESH_INTERVAL_HOURS,
     DEFAULT_RESET_INDEX,
     DEFAULT_RESPECT_SITEMAP_LASTMOD,
+    MIN_PAGE_CHARS,
 )
-from settings.rules import BLOCKED_TITLE_MARKERS, MIN_PAGE_CHARS
-from tracking.json_store import parse_iso_datetime, read_json_dict, save_json_atomic
+from ingestion.tracking.json_store import parse_iso_datetime, read_json_dict, save_json_atomic
 
 
 def is_valid_vectorized_entry(entry: object) -> bool:
