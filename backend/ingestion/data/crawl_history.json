@@ -1,6 +1,1487 @@
 {
-  "last_successful_at": "2026-12-16T12:05:42.960299+00:00",
+  "last_successful_at": "2026-12-17T04:39:33.315592+00:00",
   "runs": [
+    {
+      "urls_scanned": 3403,
+      "urls_updated": 0,
+      "urls_skipped": 3036,
+      "urls_failed": 367,
+      "chunks_stored": 0,
+      "errors": [
+        {
+          "url": "https://www.au.bank.in/terms-and-conditions-for-au-positive-pay",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/premium-banking/savings-account",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/premium-banking/savings-account/au-royale-world",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/premium-banking/cards",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/premium-banking/cards/credit-cards",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/premium-banking/cards/debit-cards",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/premium-banking/accounts",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/premium-banking/current-account",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/personal-banking",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/personal-banking/digital-payments",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/personal-banking/digital-payments/upi",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/personal-banking/digital-banking",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/personal-banking/digital-banking/au-0101",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/personal-banking/digital-banking/au-0101-business-app",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/personal-banking/digital-banking/online-banking",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/personal-banking/digital-banking/online-banking/au-mobile",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/personal-banking/digital-banking/au-0101-app",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/personal-banking/credit-cards/swipeup-program",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/personal-banking/credit-cards/swipe-up-credit-card-upgrade-platform",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/personal-banking/loans",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/personal-banking/life-insurance/savings-plan/generali-central",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/personal-banking/life-insurance/savings-plan/future-generali",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/personal-banking/salary-account",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/personal-banking/health-insurance/health-insurance-commission-disclosure",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/personal-banking/forex/send-money-abroad/faqs",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/personal-banking/forex/inward-remittance",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/personal-banking/forex/forex-card-rates",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/personal-banking/debit-cards/visa-platinum-debit-card",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/personal-banking/corporate-salary",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/personal-banking/consumer-finance-loan",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/business-banking/vehicle-loan/commercial-vehicle-loan",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/business-banking/vehicle-loan/car-loan/personal-car-loan",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/business-banking/vehicle-loan/tractor-loan",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/business-banking/business-loan",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/business-banking/business-loan/unsecured-business-loan",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/business-banking/agriculture-loan",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/business-banking/insurance-with-current-account",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/business-banking/trade-account",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/products",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/reset-password",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/support",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/support/contact-us/retail",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/support/contact-us/retail/accounts/manage-account/create-modification-of-family-group-id",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/support/contact-us/retail/accounts/debit-card-management/transaction-rights-without-debit-card",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/support/contact-us/retail/accounts/debit-card-management/apply-for-debit-card",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/support/contact-us/retail/accounts/debit-card-management/pin-set",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/support/contact-us/retail/accounts/debit-card-management/device-protection-plan",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/support/contact-us/retail/accounts/unfreeze-or-unblock-account/unfreeze-account",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/support/contact-us/retail/au0101-app/netbanking/ib-unblock",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/support/contact-us/retail/au0101-app/au-0101-installation-or-registration-or-login/login-issue-app-biz-app",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/support/contact-us/retail/payments/upi/upi-block-unblock",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/support/contact-us/retail/profile/personal-details/mobile-update-cc-separate",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/support/contact-us/retail/profile/personal-details/email-id-update-cc-separate",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/support/contact-us/retail/profile/personal-details/address-update-cc-separate",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/support/contact-us/retail/profile/personal-details/dob-update",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/support/contact-us/retail/profile/personal-details/signature-modification",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/support/contact-us/business",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/support/contact-us/business/accounts/account-settings/how-do-i-manage-my-logged-in-devices",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/support/contact-us/business/accounts/deposit-account-details/how-do-i-download-a-deposit-interest-certificate",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/support/contact-us/business/accounts/update-account-details/how-do-i-update-my-communication-address",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/support/contact-us/business/accounts/update-account-details/how-do-i-update-my-mobile-number",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/support/contact-us/business/accounts/cheque-service/how-do-i-check-my-positive-pay-status",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/support/contact-us/business/loans/apply-for-loan/how-do-i-apply-for-a-home-loan",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/support/contact-us/business/loans/apply-for-loan/how-do-i-apply-for-a-two-wheeler-loan",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/support/contact-us/business/loans/apply-for-loan/how-do-i-apply-for-a-car-loan",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/support/contact-us/business/loans/apply-for-loan/how-do-i-apply-for-an-agri-term-loan",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/support/contact-us/business/credit-card/credit-card-management/how-do-i-freeze-my-credit-card",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/support/contact-us/business/wealth-protection/wealth-management/how-do-i-apply-for-an-ipo",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/support/contact-us/business/wealth-protection/wealth-management/how-do-i-apply-for-equity-trading",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/support/contact-us/business/payments/tax-payment/how-do-i-make-a-gst-payment",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/support/contact-us/business/collections/settlement-cycle-change/how-do-i-change-settlement-cycle-and-account-for-a-vpa",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/support/contact-us/business/collections/staff-management/how-do-i-manage-staff",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/bank-auction",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/offers",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/loans",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/faq",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/faq/airport-dining-experience",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/tnc",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/tnc/au-zaggle-prepaid-card",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/au-salary-value-and-platinum-tnc",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaigns",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaigns/akam",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/dc",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/dc/jul",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/dc/jul/25",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/dc/jul/25/act",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/dc/jul/25/act/ls-voucher",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/dc/jun",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/dc/jun/25",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/dc/jun/25/inac",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/dc/jun/25/inac/voucher",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/dc/jun/25/ntb",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/dc/jun/25/voucher2",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/dc/aug",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/dc/aug/25",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/dc/aug/25/ntb-voucher",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/dc/aug/25/inac",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/dc/aug/25/inac/voucher2",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/dc/aug/25/inac/voucher1",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/dc/aug/25/act",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/dc/aug/25/act/lt-voucher",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/dc/aug/25/act/ls-voucher",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/dc/aug/25/fuel-voucher",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/dc/aug/25/si-voucher",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/dc/aug/25/edu-voucher",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/dc/sep",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/dc/sep/25",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/dc/sep/25/fuel",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/dc/sep/25/act",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/dc/sep/25/ntb",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/dc/sep/25/inac",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/dc/sep/25/inac/voucher2",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/dc/sep/25/inac/voucher3",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/dc/sep/25/inac/voucher1",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/dc/nov",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/dc/nov/25",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/dc/nov/25/fd",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/dc/nov/25/ac",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/dc/dec",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/dc/dec/25",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/dc/dec/25/inac",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/dc/dec/25/inac2",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/dc/dec/25/act",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/dc/jan",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/dc/jan/26",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/dc/jan/26/inac2",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/dc/jan/26/act",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/dc/jan/26/inac",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/dc/feb",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/dc/feb/26",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/dc/feb/26/inac2",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/dc/feb/26/act",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/family-banking-platinum",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/25",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/25/jul",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/25/jul/1l-money-control-pro",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/25/h2c-2",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/25/h2c-3",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/current-account",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/2025",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/2025/aug",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/2025/aug/deposit-and-earn-4",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/2025/aug/deposit-and-earn-2",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/2025/oct",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/2025/oct/deposit-and-earn-1",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/2025/oct/deposit-and-earn",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/2025/oct/deposit-and-earn-3",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/2025/amazon",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/2025/amazon/voucher-worth-inr-150",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/2025/au-0101",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/2025/au-0101/bill-pay",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/ivy",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/1l-complimentary-moneycontrol",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/50k-complimentary-moneycontrol",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/amazon-voucher-worth-inr-250",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/amazon-voucher-worth-inr-100",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/amazon-voucher-worth-inr-150",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/dec",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/dec/25",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/dec/25/aarambh-savings-account-3",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/dec/25/aarambh-savings-account-dec-2",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/dec/25/deposit-and-earn",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/dec/25/deposit-and-earn-2",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/jan",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/jan/26",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/jan/26/dep-mob-1",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/jan/26/dep-mob-3",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/feb",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/feb/dep-mob-feb26-50-money-control",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/feb/deposit-and-earn-feb26-1l-money-control",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/feb/fd-campaign-tc-feb",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/feb/silent-attrition-winback-feb-26",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/mar/deposit-and-earn",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/mar/deposit-earn-1l",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/mar/deposit-and-earn-50k",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/mar/fd-campaign",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/mar/silent-attrition-winback",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/apr",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/apr/winback",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/apr/deposit-earn-50k",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/apr/deposit-and-earn-25k",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/apr/deposit-earn-1l",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/apr/fd-campaign",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/may",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/may/winback",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/may/deposit-earn-50k",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/may/deposit-and-earn-25k",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/may/deposit-earn-1l",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/may/fd-campaign",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/june",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/june/winback",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/june/deposit-earn-50k",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/june/deposit-and-earn-25k",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/june/deposit-earn-1l",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/june/fd-campaign",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/july",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/july/winback",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/july/deposit-and-earn-25k",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/july/deposit-earn-1l",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/july/fd-campaign",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/july/fixed-deposit-campaign",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/current-account-upgrade-campaign",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/current-account-upgrade-campaign-2",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/august",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/august/deposit-earn-1l",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/august/deposit-earn-50k",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/august/deposit-and-earn-25k",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/august/fixed-deposit-campaign",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/august/fd-retention",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/august/silent-attrition",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/september",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/september/fd-campaign",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/september/deposit-earn-50k",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/september/deposit-and-earn-25k",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/september/fixed-deposit-campaign",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/september/fd-retention",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/september/silent-attrition",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/september/fd",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/october",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/october/fd-campaign",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/october/deposit-earn-1l",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/october/winback",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/october/deposit-earn-50k",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/october/deposit-and-earn-25k",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/october/fixed-deposit-campaign",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/october/fd-retention",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/october/silent-attrition",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/october/fd",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/heart-to-cart",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/tnc/november",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/offer",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/offer/deposit-and-earn-sept25-campaign-3",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/offer/deposit-and-earn-sept25-campaign-1",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/offer/au-fixed-deposit-campaign-sept25",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/offer/deposit-and-earn-sept25-campaign",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/au0101",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/au0101/tnc",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/2025",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/2025/nov",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/2025/nov/tnc",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/2025/nov/tnc/dep-mob",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/2025/nov/tnc/dep-mob-1",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/2025/nov/tnc/dep-mob-2",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/campaign/2025/nov/tnc/winback",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/offer",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/offer/campaign",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/offer/campaign/current-account-txn-activation-day90-tnc",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/offer/campaign/current-account-txn-activation-day75-tnc",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/offer/campaign/current-account-txn-activation-day120-tnc",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/offer/campaign/au0101-upi",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/nri-po-page",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/insurance-mutual-funds",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/insurance-mutual-funds/life-insurance",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/cards",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/cards/commercial-credit-card",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/cards/credit-card",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/investment",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/investment/note-to-fixed-income-investors/08-aug-2024",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/investment/note-to-fixed-income-investors/07-jun-2024",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/investment/note-to-fixed-income-investors/05-apr-2024",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/investment/note-to-fixed-income-investors/08-feb-2024",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/loan",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/expense-management-tool-user-guide",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/apply-now/personal",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/apply-now/premium",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/apply-now/business",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/netbanking",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/brand-campaign",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/m-circle",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/about-us/board-of-directors/chairman-2011-2020",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/about-us/board-of-directors/director-1996-2008",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/about-us/board-of-directors/director-1996-20081",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/about-us/board-of-directors/director-1996-2010",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/about-us/board-of-directors/director-2003-2008",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/about-us/board-of-directors/director-2014-17",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/about-us/board-of-directors/director-2013-17",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/about-us/board-of-directors/director-2012-2017",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/about-us/board-of-directors/founder-and-managing-director-ceo",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/about-us/board-of-directors/director-2009-2014",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/about-us/media-centre/press-release",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/safe-banking",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/investors/employee-benefit-scheme-documents",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/interest-rate",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/system-down",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/fgli",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/thankyou",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/aadhar-consent",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/current-account-navigator",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/au-downtime-notice",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/fincare-important-system-migration-notice",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/thank-you-for-your-response",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/blogs/7-reaons-to-keep-money-in-savings-account",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/blogs/account-payee-cheque-definition",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/blogs/psychology-of-saving-money-mindset",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/blogs/savings-hacks-life-stages",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/blogs/benefits-of-salary-accounts-for-corporates",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/blogs/au-small-finance-bank-partnership-with-bajaj-markets",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/blogs/top_10_art_exhibitions_from_around_the_world_in_2020",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/blogs/how-is-credit-card-interest-calculated",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/blogs/dealing-with-tds-on-fixed-deposits-in-india",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/blogs/why-does-your-credit-score-go-down",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/blogs/note-to-fixed-income-investors-august-10-23",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/blogs/safe_banking_blog_two",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/blogs/making-cardless-payments-through-internet-banking",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/blogs/benefits-of-investing-in-fixed-deposit-for-long-term",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/blogs/best-fd-strategies-2024",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/blogs/savings-tips-fy-2024",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/blogs/building-credit-young-adults-2024",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/blogs/difference-between-lic-and-recurring-deposit-2024",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/blogs/traveling-budget-india-2024",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/blogs/6-top-apps-to-order-medicine-online-in-india",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/blogs/avoid-these-3-common-car-loan-mistakes",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/blogs/7-best-small-finance-banks-in-india",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/blogs/personal-savings-plan-fy-2024",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/blogs/tips-for-personal-loan-applications-in-2024",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/blogs/7-signs-to-take-home-loan-in-2024",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/blogs/saving-for-first-home-2024",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/blogs/how-to-change-mobile-number-in-your-current-account",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/blogs/how-to-close-a-fixed-deposit-on-maturity",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/blogs/how-does-bank-calculate-interest-on-your-fixed-deposits",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/blogs/revolving-credit-definition",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/blogs/difference-between-rupay-credit-card-and-rupay-prepaid-card",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/blogs/understanding-credit-card-interest-rates",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/blogs/how-to-redeem-your-debit-card-points",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/blogs/all-you-need-to-know-about-rupay-platinum-debit-card-from-au-small-finance-bank",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/blogs/what-is-a-debit-card-meaning-benefits-how-it-works",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/blogs/union-budget-2024-key-terms",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/blogs/what-happens-to-a-personal-loan-incase-of-death-of-the-borrower",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/blogs/what-is-pre-approved-personal-loan",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/blogs/how-does-personal-loan-affect-your-credit-score",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/blogs/how-to-change-the-emi-date-for-a-personal-loan",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/blogs/what-is-home-loan-insurance",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/blogs/how-much-personal-loan-are-you-eligible-for-based-on-your-salary",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/blogs/all-you-need-to-know-about-pre-owned-car-loans",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/blogs/top-5-safe-banking-tips-online",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/blogs/indias-used-car-market-headed-for-7-million-units-by-fy2026",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/blogs/short-supply-limits-the-used-car-sale",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/blogs/key-triggres-for-spike-in-used-car-sales",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/blogs/is-it-a-good-time-to-buy-a-pre-owned-ford-car",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/blogs/ten-percent-spike-in-pre-owned-car-prices-this-festive-season",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/blogs/tips-for-extending-the-life-of-used-cars",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/blogs/how-to-spot-a-flood-damage-used-car",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/blogs/hyundai-sees-steady-demand-for-pre-owned-cars",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/blogs/personal-loan-pre-emi-pros-cons",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/blogs/what-is-home-loan-meaning-types-application-interest-rates",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/blogs/future-of-banking-ai-blockchain-and-salary-accounts",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/blogs/what-is-remittance-meaning-benefits-and-importance",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/blogs/why-is-it-crucial-for-millennials-to-have-a-digital-savings-accounts",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/blogs/debit-card-rewards-unlocking-perks-cashback-benefits",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/blogs/what-is-a-debit-card",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/blogs/upi-international-remittances-sending-money-abroad",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/blogs/methods-for-adding-funds-to-netc-fastag",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/blogs/joint-savings-account-for-newlyweds",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/blogs/all-types-of-banking-related-frauds-and-precautions-one-needs-to-take",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/blogs/newly-married-get-a-joint-savings-account-first",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/blogs/salary-account-features-for-fresh-graduates1",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/blogs/financial-literacy",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/blogs/documents-required-nri-account-opening-india",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/blogs/au-ca-metal-credit-card-benefits-for-chartered-accountants",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/blogs/documents-required-nri-account-opening-india1",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/blogs/digital-arrest-scam-india",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/blogs/video-call-digital-arrest-scams-india1",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/blogs/fake-au-bank-website-fraud",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/blogs/fake-donation-charity-scam/140-number-calls-what-they-mean",
+          "reason": "HTTP 403"
+        },
+        {
+          "url": "https://www.au.bank.in/blogs/au-heart-to-cart-shopping-festival-offers",
+          "reason": "HTTP 403"
+        }
+      ],
+      "urls_deactivated": 5,
+      "conflicts": [],
+      "started_at": "2026-12-17T04:39:24.821750+00:00",
+      "finished_at": "2026-12-17T04:39:33.315592+00:00"
+    },
     {
       "urls_scanned": 1335,
       "urls_updated": 0,
