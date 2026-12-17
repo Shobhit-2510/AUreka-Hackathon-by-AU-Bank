@@ -8,8 +8,8 @@ langchain-opensearch
 opensearch-py
 sentence-transformers
 beautifulsoup4
-fastapi
-uvicorn[standard]
-pydantic-settings
 litellm
 tenacity
+pydantic-settings
+fastapi
+uvicorn[standard]
