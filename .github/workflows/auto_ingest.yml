@@ -24,6 +24,7 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write
 
 concurrency:
   group: auto-ingest-${{ github.ref }}
@@ -83,14 +84,24 @@ jobs:
           INGEST_MAX_URLS: ${{ inputs.max_urls }}
         run: python backend/ingestion/ingest_urls.py
 
-      - name: Commit updated tracking state and sitemaps
+      - name: Create PR and auto-merge tracking state
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add backend/ingestion/data/vectorized_links.json backend/ingestion/data/sitemaps
           if ! git diff --cached --quiet; then
+            git checkout -B chore/auto-ingest
             git commit -m "chore(ingestion): auto 24h vector index refresh [skip ci]"
-            git push
+            git push -f origin chore/auto-ingest
+            PR_URL=$(gh pr list --head chore/auto-ingest --state open --json url --jq '.[0].url')
+            if [ -z "$PR_URL" ]; then
+              PR_URL=$(gh pr create --base main --head chore/auto-ingest \
+                --title "chore(ingestion): auto 24h vector index refresh" \
+                --body "Automated 24h vector index and sitemap state refresh.")
+            fi
+            gh pr merge "$PR_URL" --auto --squash --delete-branch || gh pr merge "$PR_URL" --squash --delete-branch
           else
             echo "No ingestion state changes to commit."
           fi
