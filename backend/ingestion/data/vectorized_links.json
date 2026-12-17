@@ -141,7 +141,7 @@
   },
   "https://www.au.bank.in/premium-banking": {
     "vectorized_at": "2026-12-16T09:56:16.671675+00:00",
-    "last_checked_at": "2026-12-16T18:34:32.085141+00:00",
+    "last_checked_at": "2026-12-17T06:01:05.368646+00:00",
     "is_active": true,
     "chunks": 10,
     "characters": 6562,
@@ -155,7 +155,7 @@
   },
   "https://www.au.bank.in/premium-banking/credit-cards": {
     "vectorized_at": "2026-12-16T09:56:16.671675+00:00",
-    "last_checked_at": "2026-12-16T18:33:14.006540+00:00",
+    "last_checked_at": "2026-12-17T06:01:05.368646+00:00",
     "is_active": true,
     "chunks": 2,
     "characters": 1066,
@@ -211,7 +211,7 @@
   },
   "https://www.au.bank.in/premium-banking/savings-account/royale-world": {
     "vectorized_at": "2026-12-16T09:56:16.671675+00:00",
-    "last_checked_at": "2026-12-16T18:33:14.006540+00:00",
+    "last_checked_at": "2026-12-17T06:01:05.368646+00:00",
     "is_active": true,
     "chunks": 24,
     "characters": 14824,
