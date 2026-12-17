@@ -17,7 +17,7 @@ Welcome! This guide covers our Git workflow, local development setup, pre-PR ver
   git fetch --prune
   ```
 - **Automated `chore/auto-ingest` PRs:** [.github/workflows/auto_ingest.yml](.github/workflows/auto_ingest.yml) cannot push directly to `main`. It commits updated `backend/ingestion/data/vectorized_links.json` and `sitemaps/` to `chore/auto-ingest`, opens a PR, and runs `gh pr merge --auto --squash`. For this to auto-merge, ensure GitHub **Settings → General → Pull Requests → Allow auto-merge** and **Settings → Actions → General → Allow GitHub Actions to create and approve pull requests** are enabled with `0` required approvals.
-- **Docker Image Tag Caveat:** [.github/workflows/backend-image.yml](.github/workflows/backend-image.yml) builds and pushes `ghcr.io/<owner>/aura-backend:latest` on pushes to both `main` and `feat/vec-search`. Whichever branch finishes building last overwrites `:latest`.
+- **Backend CI/CD & `AZURE_CREDENTIALS`:** [.github/workflows/backend-image.yml](.github/workflows/backend-image.yml) builds and pushes `ghcr.io/<owner>/aura-backend` on pushes to `main` (ignoring `backend/**/*.md`) and deploys the immutable commit-SHA tag to Azure Container Apps (`aura-backend` in `aura-rg-uae` by default, overridable via `AZURE_CONTAINER_APP` / `AZURE_RESOURCE_GROUP` repository variables) using the `AZURE_CREDENTIALS` repository secret.
 
 ## Developer Setup
 
