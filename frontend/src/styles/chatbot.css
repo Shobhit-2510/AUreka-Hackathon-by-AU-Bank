@@ -481,7 +481,7 @@
   gap: 6px;
 }
 
-.aura-composer__attachment-chip {
+.aura-composer__notice {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -490,17 +490,14 @@
   border-radius: 8px;
   background: var(--aura-grey-light);
   border: 1px solid var(--aura-border-grey);
-  color: var(--aura-black);
+  color: var(--aura-text-secondary);
   font-size: 12px;
 }
 
-.aura-composer__attachment-remove {
-  border: none;
-  background: transparent;
-  color: var(--aura-text-muted);
-  padding: 0;
+.aura-composer__attach-wrap {
   display: inline-flex;
   align-items: center;
+  cursor: not-allowed;
 }
 
 .aura-composer__bar {
@@ -558,8 +555,15 @@
   transition: background-color 0.15s ease;
 }
 
-.aura-composer__icon-btn:hover {
+.aura-composer__icon-btn:hover:not(:disabled) {
   background: var(--aura-grey-light);
+}
+
+.aura-composer__icon-btn:disabled,
+.aura-composer__icon-btn--disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+  background: transparent;
 }
 
 .aura-composer__icon-btn--recording {

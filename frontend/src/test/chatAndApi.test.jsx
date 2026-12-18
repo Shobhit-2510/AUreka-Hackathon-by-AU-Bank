@@ -53,11 +53,11 @@ describe('AUra Assistant - Full-Page Layout, Text Chat & FastAPI Error Handling'
 
     await waitFor(() => {
       expect(
-        screen.getByText(
-          'Unable to connect to AUra Assistant. The AI service is currently unavailable. Please try again later.'
-        )
+        screen.getByText('Unable to connect. Please check your internet connection.')
       ).toBeInTheDocument();
     });
+
+    expect(screen.queryByText(/Failed to fetch/i)).not.toBeInTheDocument();
 
     const questionOccurrences = screen.getAllByText(
       'What is the minimum balance for a savings account?'

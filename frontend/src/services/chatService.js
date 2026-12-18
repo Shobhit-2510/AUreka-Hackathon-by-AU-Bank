@@ -1,4 +1,4 @@
-import { apiRequest, resolveApiConfig } from './api.js';
+import { ApiRequestError, apiRequest, resolveApiConfig } from './api.js';
 
 /**
  * Normalizes backend chat responses so backend schema changes require editing only this mapper.
@@ -6,17 +6,56 @@ import { apiRequest, resolveApiConfig } from './api.js';
  *   { answer: string, sources: [{ title, url }], suggested_questions: string[], status: string }
  */
 export function normalizeChatResponse(raw) {
-  if (!raw || typeof raw !== 'object') {
+  if (raw === null || raw === undefined) {
+    throw new ApiRequestError('Received an empty response from the assistant.', {
+      technicalMessage: 'Empty chat response payload',
+      code: 'EMPTY_RESPONSE',
+    });
+  }
+
+  if (typeof raw === 'string') {
+    const trimmed = raw.trim();
+    if (!trimmed) {
+      throw new ApiRequestError('Received an empty response from the assistant.', {
+        technicalMessage: 'Blank text chat response payload',
+        code: 'EMPTY_RESPONSE',
+      });
+    }
+    if (/^\s*<!doctype|^\s*<html/i.test(trimmed)) {
+      throw new ApiRequestError('Received a malformed response from the assistant.', {
+        technicalMessage: 'Unexpected HTML payload returned for chat JSON request',
+        code: 'MALFORMED_RESPONSE',
+      });
+    }
     return {
-      answer: typeof raw === 'string' ? raw : '',
+      answer: trimmed,
       sources: [],
       suggestedQuestions: [],
       status: 'success',
+      sessionId: null,
     };
   }
 
+  if (typeof raw !== 'object' || Array.isArray(raw)) {
+    throw new ApiRequestError('Received a malformed response from the assistant.', {
+      technicalMessage: 'Chat response payload must be a JSON object',
+      code: 'MALFORMED_RESPONSE',
+    });
+  }
+
+  const rawAnswer =
+    raw.answer ?? raw.response ?? raw.reply ?? raw.message ?? raw.content;
   const answer =
-    raw.answer ?? raw.response ?? raw.reply ?? raw.message ?? raw.content ?? '';
+    typeof rawAnswer === 'string' || typeof rawAnswer === 'number'
+      ? String(rawAnswer).trim()
+      : '';
+
+  if (!answer) {
+    throw new ApiRequestError('Received an empty response from the assistant.', {
+      technicalMessage: 'Missing or blank answer field in chat response',
+      code: 'EMPTY_RESPONSE',
+    });
+  }
 
   const rawSources = raw.sources ?? raw.citations ?? raw.references ?? [];
   const sources = Array.isArray(rawSources)
@@ -40,7 +79,7 @@ export function normalizeChatResponse(raw) {
     : [];
 
   return {
-    answer: String(answer),
+    answer,
     sources,
     suggestedQuestions,
     status: raw.status || 'success',
@@ -50,19 +89,21 @@ export function normalizeChatResponse(raw) {
 
 /**
  * Sends a text message to the FastAPI text chat endpoint.
- * Never falls back silently to mock answers when backend is unreachable.
+ * Never falls back silently to mock answers when backend is unreachable,
+ * never retries automatically (avoiding duplicate turns), and never forwards
+ * unsupported client file attachment metadata.
  */
 export async function sendChatMessage(
-  { message, sessionId, language, attachment = null },
+  { message, sessionId, language, signal },
   configOverrides = {}
 ) {
-  const { chatEndpoint } = resolveApiConfig(configOverrides);
+  const { signal: overrideSignal, ...restOverrides } = configOverrides || {};
+  const { chatEndpoint } = resolveApiConfig(restOverrides);
 
   const payload = {
     message,
     session_id: sessionId,
     language,
-    ...(attachment ? { attachment } : {}),
   };
 
   const data = await apiRequest(
@@ -70,8 +111,9 @@ export async function sendChatMessage(
     {
       method: 'POST',
       body: payload,
+      signal: signal || overrideSignal,
     },
-    configOverrides
+    restOverrides
   );
 
   return normalizeChatResponse(data);

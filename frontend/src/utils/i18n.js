@@ -56,6 +56,17 @@ const TRANSLATIONS = {
     retry: 'Retry',
     apiUnavailableError:
       'Unable to connect to AUra Assistant. The AI service is currently unavailable. Please try again later.',
+    errorTimeout:
+      'The response is taking longer than expected. Please try again.',
+    errorServer:
+      "We're experiencing a temporary service issue. Please try again shortly.",
+    errorRateLimit:
+      'Too many requests right now. Please wait a moment and try again.',
+    errorNetwork:
+      'Unable to connect. Please check your internet connection.',
+    errorInvalidResponse:
+      'We received an incomplete response. Please try again.',
+    attachmentUnavailable: 'Document uploads are currently unavailable.',
     copied: 'Copied',
     shared: 'Shared',
     helpfulSaved: 'Feedback noted',
@@ -80,6 +91,17 @@ const TRANSLATIONS = {
     retry: 'पुनः प्रयास करें',
     apiUnavailableError:
       'AUra Assistant से कनेक्ट नहीं हो सका। AI सेवा अभी उपलब्ध नहीं है। कृपया बाद में पुनः प्रयास करें।',
+    errorTimeout:
+      'उत्तर आने में अपेक्षा से अधिक समय लग रहा है। कृपया पुनः प्रयास करें।',
+    errorServer:
+      'सेवा में अस्थायी समस्या आ रही है। कृपया थोड़ी देर बाद पुनः प्रयास करें।',
+    errorRateLimit:
+      'अभी बहुत अधिक अनुरोध प्राप्त हो रहे हैं। कृपया कुछ क्षण प्रतीक्षा करें और पुनः प्रयास करें।',
+    errorNetwork:
+      'कनेक्ट नहीं हो सका। कृपया अपना इंटरनेट कनेक्शन जांचें।',
+    errorInvalidResponse:
+      'अधूरा या अमान्य उत्तर प्राप्त हुआ। कृपया पुनः प्रयास करें।',
+    attachmentUnavailable: 'Document uploads are currently unavailable.',
     copied: 'कॉपी हो गया',
     shared: 'शेयर किया गया',
     helpfulSaved: 'प्रतिक्रिया सहेजी गई',
@@ -104,6 +126,17 @@ const TRANSLATIONS = {
     retry: 'Retry',
     apiUnavailableError:
       'Unable to connect to AUra Assistant. The AI service is currently unavailable. Please try again later.',
+    errorTimeout:
+      'Response aane mein expected se zyada time lag raha hai. Please try again.',
+    errorServer:
+      'Abhi temporary service issue aa raha hai. Please thodi der baad try karein.',
+    errorRateLimit:
+      'Abhi kaafi requests aa rahi hain. Please thoda wait karke try karein.',
+    errorNetwork:
+      'Connect nahi ho paa raha hai. Please apna internet connection check karein.',
+    errorInvalidResponse:
+      'Adhoora ya invalid response mila. Please dubara try karein.',
+    attachmentUnavailable: 'Document uploads are currently unavailable.',
     copied: 'Copied',
     shared: 'Shared',
     helpfulSaved: 'Feedback noted',
