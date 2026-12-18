@@ -57,13 +57,13 @@ def select_urls_to_process(
     return selected, len(allowed_urls), len(allowed_urls) - len(selected)
 
 
-def compute_pdf_budget(cfg: IngestConfig, urls_scanned: int) -> int:
+def compute_pdf_budget(cfg: IngestConfig, queued_html_urls: int) -> int:
     """Return maximum number of PDFs to vectorize in this run."""
     if not cfg.ingest_linked_pdfs:
         return 0
     if cfg.max_urls is None:
         return MAX_LINKED_PDFS_PER_RUN
-    return max(0, min(MAX_LINKED_PDFS_PER_RUN, cfg.max_urls - urls_scanned))
+    return max(0, min(MAX_LINKED_PDFS_PER_RUN, cfg.max_urls - queued_html_urls))
 
 
 def collect_candidate_pdf_urls(

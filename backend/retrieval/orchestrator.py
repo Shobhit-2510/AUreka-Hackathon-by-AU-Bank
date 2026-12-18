@@ -1,5 +1,6 @@
 from collections import OrderedDict
 from collections.abc import Callable
+import re
 from uuid import uuid4
 
 from langchain_core.chat_history import BaseChatMessageHistory, InMemoryChatMessageHistory
@@ -45,12 +46,19 @@ class InMemorySessionStore:
         )
 
 
-def _contextualize_query(query: str, history: list[BaseMessage]) -> str:
-    """Lightweight follow-up expansion using previous user question when history exists.
+_FOLLOW_UP_RE = re.compile(
+    r"\b(it|its|they|their|them|this|that|these|those|same|above|previous|more|also|else|"
+    r"iska|iske|iski|uske|uska|uski|unke|unki|aur|bhi)\b",
+    re.IGNORECASE,
+)
 
-    Plug in an LLM query rewriter / Hinglish translator here in a later phase.
-    """
-    if not history or len(query.split()) > 10:
+
+def _contextualize_query(query: str, history: list[BaseMessage]) -> str:
+    """Expand short referential follow-ups using the previous user turn without polluting topic switches."""
+    words = query.split()
+    if not history or len(words) > 10:
+        return query
+    if len(words) > 3 and not _FOLLOW_UP_RE.search(query):
         return query
     for msg in reversed(history):
         if msg.type == "human" and str(msg.content).strip():

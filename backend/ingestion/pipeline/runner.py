@@ -20,10 +20,10 @@ def _run_pdf_task(
     splitter,
     state,
     run_now: datetime,
-    urls_scanned: int,
+    queued_html_urls: int,
 ) -> int:
     """Task 2: probe PDF page counts, skip >max_pdf_pages, sort ascending, and index PDFs."""
-    budget = url_planner.compute_pdf_budget(cfg, urls_scanned)
+    budget = url_planner.compute_pdf_budget(cfg, queued_html_urls)
     if budget <= 0:
         return 0
 
@@ -159,7 +159,7 @@ def run_ingestion(
         )
 
     urls_scanned += _run_pdf_task(
-        cfg, vectorized_links, pdf_links, robots_parser, splitter, state, run_now, urls_scanned
+        cfg, vectorized_links, pdf_links, robots_parser, splitter, state, run_now, len(urls_to_process)
     )
 
     summary = IngestRunSummary(

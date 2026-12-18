@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from ingestion.config import DEFAULT_PDF_LINKS_FILE, DEFAULT_RESET_INDEX
+from ingestion.config import DEFAULT_PDF_LINKS_FILE, DEFAULT_RESET_INDEX, STALE_HTTP_REASONS
 from ingestion.tracking.json_store import read_json_dict, save_json_atomic
 
 
@@ -94,9 +94,12 @@ def record_pdf_probe(
         return
 
     if reason:
-        entry["status"] = "failed"
-        entry["vectorized"] = False
         entry["reason"] = reason
+        if entry.get("vectorized") and reason not in STALE_HTTP_REASONS:
+            entry["status"] = "vectorized"
+        else:
+            entry["status"] = "failed"
+            entry["vectorized"] = False
         return
 
     entry["reason"] = None
@@ -132,9 +135,15 @@ def sync_pdf_batch_results(
 
         if url in skipped:
             reason = skipped[url]
-            entry["status"] = "skipped_too_long" if "exceeds max pages" in reason else "failed"
-            entry["vectorized"] = False
             entry["reason"] = reason
+            if "exceeds max pages" in reason:
+                entry["status"] = "skipped_too_long"
+                entry["vectorized"] = False
+            elif entry.get("vectorized") and reason not in STALE_HTTP_REASONS:
+                entry["status"] = "vectorized"
+            else:
+                entry["status"] = "failed"
+                entry["vectorized"] = False
             continue
 
         if url in unchanged_set:

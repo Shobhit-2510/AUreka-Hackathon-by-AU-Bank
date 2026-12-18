@@ -42,7 +42,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.13'
+          python-version: '3.11'
           cache: 'pip'
           cache-dependency-path: 'backend/requirements.txt'
 
@@ -54,10 +54,15 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-hf-EmbeddingNandi-
 
+      - name: Install system PDF/OpenGL libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgl1
+
       - name: Install backend dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -r backend/requirements.txt
+          pip install --no-cache-dir -r backend/requirements.txt
 
       - name: Validate OpenSearch secrets
         env:
@@ -76,7 +81,11 @@ jobs:
           OPENSEARCH_USERNAME: ${{ secrets.OPENSEARCH_USERNAME }}
           OPENSEARCH_PASSWORD: ${{ secrets.OPENSEARCH_PASSWORD }}
           VECTORIZED_LINKS_FILE: /backend/ingestion/data/vectorized_links.json
+          PDF_LINKS_FILE: /backend/ingestion/data/pdf_links.json
+          INGEST_HTML: 'true'
+          INGEST_LINKED_PDFS: 'true'
           INGEST_URL_BATCH_SIZE: '10'
+          INGEST_PDF_BATCH_SIZE: '10'
           INGEST_FETCH_CONCURRENCY: '5'
           INGEST_REFRESH_SITEMAPS: ${{ github.event_name == 'schedule' && 'true' || inputs.refresh_sitemaps }}
           INGEST_DELTA_REFRESH: ${{ github.event_name == 'schedule' && 'true' || inputs.delta_refresh }}
@@ -91,6 +100,11 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add backend/ingestion/data/vectorized_links.json backend/ingestion/data/sitemaps
+          for f in backend/ingestion/data/pdf_links.json backend/ingestion/data/crawl_history.json; do
+            if [ -f "$f" ]; then
+              git add "$f"
+            fi
+          done
           if ! git diff --cached --quiet; then
             git checkout -B chore/auto-ingest
             git commit -m "chore(ingestion): auto 24h vector index refresh [skip ci]"

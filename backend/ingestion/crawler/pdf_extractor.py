@@ -8,9 +8,12 @@ from ingestion.crawler.metadata import compute_content_sha256
 
 try:
     import pymupdf
+except ImportError:  # pragma: no cover - optional when pymupdf is absent
+    pymupdf = None
+
+try:
     import pymupdf4llm
 except ImportError:  # pragma: no cover - optional fallback when pymupdf4llm is absent
-    pymupdf = None
     pymupdf4llm = None
 
 
@@ -56,6 +59,18 @@ def inspect_pdf_bytes(raw_bytes: bytes) -> tuple[int | None, str | None]:
         return None, f"PDF parse error ({exc})"
 
 
+def _extract_pdf_text(doc: "pymupdf.Document") -> str:
+    """Extract Markdown via pymupdf4llm, falling back to plain PyMuPDF text on error or empty output."""
+    if pymupdf4llm is not None:
+        try:
+            text = pymupdf4llm.to_markdown(doc).strip()
+            if text:
+                return text
+        except Exception:
+            pass
+    return "\n\n".join(page.get_text("text") for page in doc).strip()
+
+
 def extract_pdf_from_bytes(
     raw_bytes: bytes,
     source_url: str,
@@ -64,15 +79,15 @@ def extract_pdf_from_bytes(
     max_pages: int = MAX_PDF_PAGES,
 ) -> tuple[Document | None, str | None]:
     """Extract layout-aware Markdown text and tables from raw PDF bytes within max_pages."""
-    if pymupdf is None or pymupdf4llm is None:
-        return None, "pymupdf4llm unavailable for PDF ingestion"
+    if pymupdf is None:
+        return None, "pymupdf unavailable for PDF ingestion"
 
     try:
         with pymupdf.open(stream=raw_bytes, filetype="pdf") as doc:
             page_count = int(doc.page_count)
             if page_count > max_pages:
                 return None, f"PDF exceeds max pages ({page_count} > {max_pages})"
-            text = pymupdf4llm.to_markdown(doc).strip()
+            text = _extract_pdf_text(doc)
     except Exception as exc:
         return None, f"PDF parse error ({exc})"
 
@@ -99,8 +114,8 @@ def extract_pdf_from_response(
     max_pages: int = MAX_PDF_PAGES,
 ) -> tuple[Document | None, str | None]:
     """Validate response size and parse a downloaded PDF payload into a Markdown Document."""
-    if pymupdf is None or pymupdf4llm is None:
-        return None, "pymupdf4llm unavailable for PDF ingestion"
+    if pymupdf is None:
+        return None, "pymupdf unavailable for PDF ingestion"
     raw_bytes, err = read_pdf_response_bytes(response)
     if raw_bytes is None:
         return None, err

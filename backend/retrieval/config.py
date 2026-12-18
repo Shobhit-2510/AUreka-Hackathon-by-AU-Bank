@@ -45,7 +45,7 @@ class RetrievalConfig(BaseSettings):
 
     llm_model: CleanStr = Field(default="gemini/gemini-2.5-flash", alias="LLM_MODEL")
     llm_temperature: CleanFloat = Field(default=0.1, ge=0.0, le=1.0, alias="LLM_TEMPERATURE")
-    llm_max_tokens: CleanInt = Field(default=1024, ge=64, alias="LLM_MAX_TOKENS")
+    llm_max_tokens: CleanInt = Field(default=2048, ge=64, alias="LLM_MAX_TOKENS")
     llm_timeout: CleanInt = Field(default=15, ge=1, alias="LLM_TIMEOUT")
 
     retrieval_k: CleanInt = Field(default=15, ge=1, alias="RETRIEVAL_K")

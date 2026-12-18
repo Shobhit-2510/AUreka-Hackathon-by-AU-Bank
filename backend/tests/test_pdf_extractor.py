@@ -72,6 +72,42 @@ def test_pdf_extracts_tables_compatible_with_table_chunker_and_skips_over_max_pa
     assert too_long_err == "PDF exceeds max pages (3 > 2)"
 
 
+def test_pdf_extractor_falls_back_when_pymupdf4llm_fails_or_is_empty(monkeypatch):
+    with pymupdf.open() as pdf_doc:
+        page = pdf_doc.new_page()
+        page.insert_textbox((72, 72, 500, 700), "AU Bank MITC Fee Schedule\n" * 8)
+        pdf_bytes = pdf_doc.tobytes()
+
+    monkeypatch.setattr(
+        pdf_extractor.pymupdf4llm,
+        "to_markdown",
+        lambda *_a, **_kw: (_ for _ in ()).throw(OSError("libGL.so.1 missing")),
+    )
+    doc, err = pdf_extractor.extract_pdf_from_bytes(
+        pdf_bytes, "https://www.au.bank.in/mitc.pdf", "https://www.au.bank.in/mitc.pdf"
+    )
+    assert err is None
+    assert doc is not None
+    assert "AU Bank MITC Fee Schedule" in doc.page_content
+
+    monkeypatch.setattr(pdf_extractor.pymupdf4llm, "to_markdown", lambda *_a, **_kw: "   ")
+    doc_empty, err_empty = pdf_extractor.extract_pdf_from_bytes(
+        pdf_bytes, "https://www.au.bank.in/mitc.pdf", "https://www.au.bank.in/mitc.pdf"
+    )
+    assert err_empty is None
+    assert doc_empty is not None
+    assert "AU Bank MITC Fee Schedule" in doc_empty.page_content
+
+
+def test_pdf_extractor_reports_unavailable_when_pymupdf_missing(monkeypatch):
+    monkeypatch.setattr(pdf_extractor, "pymupdf", None)
+    doc, err = pdf_extractor.extract_pdf_from_bytes(
+        b"%PDF-1.4", "https://www.au.bank.in/mitc.pdf", "https://www.au.bank.in/mitc.pdf"
+    )
+    assert doc is None
+    assert err == "pymupdf unavailable for PDF ingestion"
+
+
 def test_probe_public_pdf_caches_only_within_max_pages(monkeypatch, tmp_path):
     with pymupdf.open() as pdf_doc:
         for i in range(3):

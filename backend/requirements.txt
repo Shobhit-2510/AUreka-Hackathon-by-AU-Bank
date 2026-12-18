@@ -14,5 +14,7 @@ pydantic-settings
 fastapi
 uvicorn[standard]
 datasketch
-pymupdf
-pymupdf4llm
+pymupdf>=1.25.0
+pymupdf4llm>=0.0.17
+opencv-python-headless
+rapidocr-onnxruntime

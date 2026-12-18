@@ -170,3 +170,38 @@ def test_stale_failure_and_conflict_alerts(tmp_path, monkeypatch):
     assert alerter.dispatch_alerts(cfg.alert_webhook_url, status["alerts"]) is True
     assert len(posted) == 1
     assert posted[0][0] == "https://hooks.example.test/alert"
+
+
+def test_download_sitemaps_preserves_existing_file_on_invalid_xml(tmp_path, monkeypatch):
+    valid_xml = b"""<?xml version="1.0" encoding="UTF-8"?>
+    <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+      <url><loc>https://www.au.bank.in/savings</loc></url>
+    </urlset>"""
+    sitemap_path = tmp_path / "sitemap.xml"
+    sitemap_path.write_bytes(valid_xml)
+
+    class FakeSession:
+        def __init__(self):
+            self.headers = {}
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+        def get(self, url, timeout=20):
+            resp = MagicMock()
+            resp.content = b"<html><body>Just a moment...</body></html>"
+            resp.raise_for_status = lambda: None
+            return resp
+
+    monkeypatch.setattr(sitemap, "SITEMAPS", {"sitemap.xml": "https://au.bank.in/sitemap.xml"})
+    monkeypatch.setattr(sitemap.requests, "Session", FakeSession)
+
+    saved = sitemap.download_sitemaps(output_dir=tmp_path)
+    assert saved == []
+    assert sitemap_path.read_bytes() == valid_xml
+    assert sitemap.load_sitemap_entries(("sitemap.xml",), sitemaps_dir=tmp_path) == {
+        "https://www.au.bank.in/savings": None
+    }

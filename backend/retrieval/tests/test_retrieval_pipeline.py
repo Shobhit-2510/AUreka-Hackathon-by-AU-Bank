@@ -341,3 +341,159 @@ async def test_litellm_json_fence_stripping_and_language_coercion(monkeypatch) -
     assert suggestions == ["Charges?"]
     assert cannot_answer is False
 
+
+def test_create_app_loads_cors_origins_from_dotenv(tmp_path: Path, monkeypatch) -> None:
+    import retrieval.api as api_mod
+
+    env_file = tmp_path / ".env"
+    env_file.write_text('CORS_ORIGINS=https://aura.example.com # prod\n', encoding="utf-8")
+    monkeypatch.setattr(api_mod, "ENV_FILE", env_file)
+    monkeypatch.delenv("CORS_ORIGINS", raising=False)
+
+    app = api_mod.create_app(warmup=False)
+    with TestClient(app) as client:
+        resp = client.options(
+            "/health",
+            headers={
+                "Origin": "https://aura.example.com",
+                "Access-Control-Request-Method": "GET",
+            },
+        )
+        assert resp.headers.get("access-control-allow-origin") == "https://aura.example.com"
+
+
+@pytest.mark.asyncio
+async def test_generator_handles_single_line_fence_and_truncated_json_fallback(monkeypatch) -> None:
+    doc = Document(
+        page_content="Rs 10,000 AMB.",
+        metadata={"source": "https://www.au.bank.in/savings", "title": "Savings"},
+    )
+    generator = GroundedGenerator(_make_config())
+
+    single_line_resp = MagicMock()
+    single_line_resp.choices = [
+        MagicMock(
+            message=MagicMock(
+                content='```json {"answer": "Rs 10,000.", "cited_evidence_ids": ["E1"], "suggested_questions": ["More?"], "cannot_answer": false}```'
+            )
+        )
+    ]
+
+    async def fake_single_line(**kwargs):
+        return single_line_resp
+
+    monkeypatch.setattr("retrieval.generator.litellm.acompletion", fake_single_line)
+    answer, sources, _, cannot_answer = await generator.agenerate(
+        query="AMB?", language="English", history=[], docs=[doc]
+    )
+    assert answer == "Rs 10,000."
+    assert cannot_answer is False
+    assert sources[0].url == "https://www.au.bank.in/savings"
+
+    truncated_resp = MagicMock()
+    truncated_resp.choices = [MagicMock(message=MagicMock(content='{"answer": "Truncated'))]
+
+    async def fake_truncated(**kwargs):
+        return truncated_resp
+
+    monkeypatch.setattr("retrieval.generator.litellm.acompletion", fake_truncated)
+    fb_answer, fb_sources, fb_sugg, fb_abstain = await generator.agenerate(
+        query="AMB?", language="English", history=[], docs=[doc]
+    )
+    assert fb_abstain is True
+    assert "AU Bank" in fb_answer
+    assert fb_sources[0].url == "https://www.au.bank.in/"
+    assert len(fb_sugg) >= 1
+
+
+@pytest.mark.asyncio
+async def test_orchestrator_skips_contextualization_on_standalone_topic_switch() -> None:
+    cfg = _make_config()
+    doc = Document(
+        page_content="AU FD rates start at 7%.",
+        metadata={"source": "https://www.au.bank.in/fd", "title": "AU FD"},
+    )
+    seen_queries: list[str] = []
+
+    class _FakeHybrid(HybridRetriever):
+        async def aretrieve(self, query: str) -> list[Document]:
+            seen_queries.append(query)
+            return [doc]
+
+    async def fake_completion(*, messages, cfg):
+        return GroundedAnswer(
+            answer="AU FD rates start at 7%.",
+            cited_evidence_ids=["E1"],
+            suggested_questions=["Tenure options?"],
+            cannot_answer=False,
+        )
+
+    orchestrator = RagOrchestrator(
+        cfg,
+        retriever=_FakeHybrid(cfg),
+        generator=GroundedGenerator(cfg, completion_fn=fake_completion),
+    )
+    await orchestrator.handle_chat(ChatRequest(message="Tell me about home loans", session_id="s1"))
+    await orchestrator.handle_chat(ChatRequest(message="What is FD interest rate?", session_id="s1"))
+    assert seen_queries[1] == "What is FD interest rate?"
+
+
+def test_non_blocking_warmup_reports_warming_up_and_returns_503_until_ready(monkeypatch) -> None:
+    import threading
+    import time
+    import retrieval.api as api_mod
+
+    cfg = _make_config()
+    doc = Document(
+        page_content="BSBDA has zero minimum balance.",
+        metadata={"source": "https://www.au.bank.in/bsbda", "title": "BSBDA"},
+    )
+    release_startup = threading.Event()
+
+    class _SlowRetriever(HybridRetriever):
+        def initialize(self) -> None:
+            release_startup.wait(timeout=5)
+            self._retriever = _StubRetriever(docs=[doc])
+
+        def ping(self) -> bool:
+            return self._retriever is not None
+
+    async def fake_completion(*, messages, cfg):
+        return GroundedAnswer(
+            answer="Zero balance.",
+            cited_evidence_ids=["E1"],
+            suggested_questions=["Documents?"],
+            cannot_answer=False,
+        )
+
+    orchestrator = RagOrchestrator(
+        cfg,
+        retriever=_SlowRetriever(cfg),
+        generator=GroundedGenerator(cfg, completion_fn=fake_completion),
+    )
+    monkeypatch.setenv("NON_BLOCKING_WARMUP", "true")
+    app = api_mod.create_app(cfg, orchestrator=orchestrator, warmup=True)
+
+    with TestClient(app) as client:
+        health_during = client.get("/health")
+        assert health_during.status_code == 200
+        assert health_during.json()["status"] == "warming_up"
+        assert health_during.json()["retriever_ready"] is False
+
+        chat_during = client.post("/api/chat", json={"message": "BSBDA?", "language": "English"})
+        assert chat_during.status_code == 503
+
+        release_startup.set()
+        for _ in range(50):
+            if client.get("/health").json()["retriever_ready"]:
+                break
+            time.sleep(0.02)
+
+        health_ready = client.get("/health")
+        assert health_ready.json()["status"] == "ok"
+        assert health_ready.json()["retriever_ready"] is True
+
+        chat_ready = client.post("/api/chat", json={"message": "BSBDA?", "language": "English"})
+        assert chat_ready.status_code == 200
+        assert chat_ready.json()["answer"] == "Zero balance."
+

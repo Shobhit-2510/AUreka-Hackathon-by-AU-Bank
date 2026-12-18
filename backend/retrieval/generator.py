@@ -1,9 +1,11 @@
 from collections.abc import Awaitable, Callable
+import re
 from urllib.parse import urlparse
 
 from langchain_core.documents import Document
 from langchain_core.messages import BaseMessage
 import litellm
+from pydantic import ValidationError
 from tenacity import retry, stop_after_attempt, wait_exponential
 
 from .config import ALLOWED_DOMAIN, OFFICIAL_BANK_URL, RetrievalConfig
@@ -136,6 +138,21 @@ def _to_chat_messages(
 
 CompletionFn = Callable[..., Awaitable[GroundedAnswer]]
 
+_FENCE_RE = re.compile(r"^```(?:[a-zA-Z0-9_-]+)?\s*(.*?)\s*```$", re.DOTALL)
+
+
+def _extract_json_payload(raw_content: str) -> str:
+    """Strip single/multi-line Markdown code fences and surrounding prose around a JSON object."""
+    cleaned = raw_content.strip()
+    if match := _FENCE_RE.match(cleaned):
+        cleaned = match.group(1).strip()
+    if not (cleaned.startswith("{") and cleaned.endswith("}")):
+        start = cleaned.find("{")
+        end = cleaned.rfind("}")
+        if start != -1 and end > start:
+            cleaned = cleaned[start : end + 1]
+    return cleaned
+
 
 class GroundedGenerator:
     """Grounded answer generator using LiteLLM structured outputs and citation verification."""
@@ -157,11 +174,7 @@ class GroundedGenerator:
             timeout=self.cfg.llm_timeout,
             response_format=GroundedAnswer,
         )
-        raw_content = (response.choices[0].message.content or "{}").strip()
-        if raw_content.startswith("```"):
-            lines = raw_content.splitlines()
-            if len(lines) >= 3:
-                raw_content = "\n".join(lines[1:-1]).strip()
+        raw_content = _extract_json_payload(response.choices[0].message.content or "{}")
         return GroundedAnswer.model_validate_json(raw_content)
 
     async def agenerate(
@@ -183,18 +196,31 @@ class GroundedGenerator:
 
         evidence_text, evidence_map = format_evidence_blocks(docs)
         messages = _to_chat_messages(query, language, history, evidence_text)
-        draft = await self._call_llm(messages)
+        try:
+            draft = await self._call_llm(messages)
+        except ValidationError:
+            return (
+                ABSTAIN_MESSAGES[language],
+                [OFFICIAL_SUPPORT_CITATION],
+                DEFAULT_SUGGESTIONS[language],
+                True,
+            )
+
+        answer_text = draft.answer.strip()
+        cannot_answer = draft.cannot_answer or not answer_text
+        if not answer_text:
+            answer_text = ABSTAIN_MESSAGES[language]
 
         citations = resolve_citations(
             draft.cited_evidence_ids,
             evidence_map,
-            cannot_answer=draft.cannot_answer,
+            cannot_answer=cannot_answer,
         )
-        if draft.cannot_answer and not citations:
+        if cannot_answer and not citations:
             citations = [OFFICIAL_SUPPORT_CITATION]
 
         suggestions = [q.strip() for q in draft.suggested_questions if q and q.strip()][:3]
         if not suggestions:
             suggestions = DEFAULT_SUGGESTIONS[language]
 
-        return draft.answer.strip(), citations, suggestions, draft.cannot_answer
+        return answer_text, citations, suggestions, cannot_answer

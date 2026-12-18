@@ -291,3 +291,116 @@ def test_embed_html_false_discovers_pdfs_without_embedding_any_html(monkeypatch,
     assert saved_pdfs[pdf_url]["page_count"] == 4
     assert saved_pdfs[pdf_url]["source_urls"] == [new_html]
 
+
+def test_pdf_state_preserves_vectorized_status_on_transient_errors(tmp_path):
+    from ingestion.tracking import pdf_state
+
+    pdf_file = tmp_path / "pdf_links.json"
+    url_transient = "https://www.au.bank.in/docs/a.pdf"
+    url_gone = "https://www.au.bank.in/docs/b.pdf"
+    pdf_links = {
+        url_transient: {
+            "page_count": 3,
+            "vectorized": True,
+            "status": "vectorized",
+            "source_urls": [],
+            "content_sha256": "abc",
+        },
+        url_gone: {
+            "page_count": 2,
+            "vectorized": True,
+            "status": "vectorized",
+            "source_urls": [],
+            "content_sha256": "def",
+        },
+    }
+
+    pdf_state.record_pdf_probe(
+        pdf_links,
+        url_transient,
+        page_count=None,
+        max_pdf_pages=200,
+        checked_at="2026-12-18T12:00:00+00:00",
+        reason="HTTP 403",
+    )
+    assert pdf_links[url_transient]["vectorized"] is True
+    assert pdf_links[url_transient]["status"] == "vectorized"
+    assert pdf_links[url_transient]["reason"] == "HTTP 403"
+
+    pdf_state.sync_pdf_batch_results(
+        pdf_links,
+        {},
+        batch_urls=[url_transient, url_gone],
+        skipped={url_transient: "HTTP 403", url_gone: "HTTP 404"},
+        unchanged_urls=[],
+        duplicate_urls=[],
+        changed_docs=[],
+        checked_at="2026-12-18T12:05:00+00:00",
+        persist_file=pdf_file,
+    )
+    assert pdf_links[url_transient]["vectorized"] is True
+    assert pdf_links[url_transient]["status"] == "vectorized"
+    assert pdf_links[url_gone]["vectorized"] is False
+    assert pdf_links[url_gone]["status"] == "failed"
+
+
+def test_max_urls_does_not_starve_pdf_budget_when_no_html_queued(monkeypatch, tmp_path):
+    record_file = tmp_path / "vectorized_links.json"
+    now_iso = datetime.now().astimezone().isoformat()
+    html_urls = [f"https://www.au.bank.in/page-{i}" for i in range(5)]
+    json_store.save_json_atomic(
+        record_file,
+        {
+            u: {
+                "vectorized_at": now_iso,
+                "last_checked_at": now_iso,
+                "is_active": True,
+                "chunks": 1,
+                "characters": 200,
+                "title": "Page",
+                "content_sha256": f"hash-{i}",
+                "pdf_links_scanned_at": now_iso,
+            }
+            for i, u in enumerate(html_urls)
+        },
+    )
+
+    pdf_url = "https://www.au.bank.in/docs/fresh.pdf"
+    cfg = make_test_config(
+        record_file,
+        ingest_html=True,
+        ingest_linked_pdfs=True,
+        max_urls=2,
+        pdf_batch_size=2,
+    )
+    json_store.save_json_atomic(
+        cfg.pdf_links_file,
+        {pdf_url: {"page_count": None, "vectorized": False, "status": "pending", "source_urls": []}},
+    )
+
+    monkeypatch.setattr(sitemap, "load_sitemap_entries", lambda: {u: None for u in html_urls})
+    monkeypatch.setattr(policy, "load_robots_parser", lambda *_a, **_kw: None)
+
+    pdf_bytes = _make_pdf_bytes(2, "BudgetPDF")
+    monkeypatch.setattr(
+        fetcher,
+        "probe_public_pdf",
+        lambda url, *_a, cache_path=None, **_kw: (
+            (cache_path.write_bytes(pdf_bytes) if cache_path is not None else None),
+            (2, None),
+        )[1],
+    )
+    monkeypatch.setattr(opensearch_store, "create_embeddings", lambda: object())
+    monkeypatch.setattr(opensearch_store, "prepare_vectorstore", lambda *_a, **_kw: object())
+
+    indexed: list[str] = []
+    monkeypatch.setattr(
+        uploader,
+        "index_chunks",
+        lambda vs, chunks, _emb, _cfg, **_kw: indexed.extend(c.metadata["source"] for c in chunks) or vs,
+    )
+
+    summary = runner.run_ingestion(cfg)
+    assert summary.urls_updated == 1
+    assert set(indexed) == {pdf_url}
+
