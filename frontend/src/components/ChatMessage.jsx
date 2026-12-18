@@ -3,7 +3,6 @@ import {
   AlertCircle,
   CheckCheck,
   Copy,
-  Paperclip,
   RotateCcw,
   Share2,
   ThumbsDown,
@@ -49,13 +48,6 @@ export default function ChatMessage({
             <span>{message.content}</span>
           </div>
 
-          {message.attachment?.name && (
-            <div className="aura-user-bubble__attachment">
-              <Paperclip size={11} />
-              <span>{message.attachment.name}</span>
-            </div>
-          )}
-
           <div className="aura-user-bubble__meta">
             <span>{formatTime(message.timestamp)}</span>
             <span className="aura-user-bubble__ticks" aria-label="Sent">
@@ -94,11 +86,6 @@ export default function ChatMessage({
                     <RotateCcw size={14} />
                     <span>{copy.retry}</span>
                   </button>
-                )}
-                {message.technicalDetail && (
-                  <span className="aura-error-box__hint">
-                    ({message.technicalDetail})
-                  </span>
                 )}
               </div>
             </div>

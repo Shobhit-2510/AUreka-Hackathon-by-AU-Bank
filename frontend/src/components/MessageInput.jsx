@@ -6,7 +6,7 @@ import React, {
   useRef,
   useState,
 } from 'react';
-import { Loader2, Mic, MicOff, Paperclip, Send, X } from 'lucide-react';
+import { Loader2, Mic, MicOff, Paperclip, Send } from 'lucide-react';
 
 function mergeDictatedText(prefix, transcript) {
   const spoken = String(transcript || '');
@@ -18,10 +18,20 @@ function mergeDictatedText(prefix, transcript) {
   return `${prefix} ${spoken}`;
 }
 
+function hasTransferFiles(dataTransfer) {
+  if (!dataTransfer) return false;
+  if (dataTransfer.files && dataTransfer.files.length > 0) return true;
+  const items = Array.from(dataTransfer.items || []);
+  if (items.some((item) => item?.kind === 'file')) return true;
+  const types = Array.from(dataTransfer.types || []);
+  return types.includes('Files');
+}
+
 /**
  * Bottom-fixed Message Input Composer.
- * Supports Enter to send, Shift+Enter for newline, optional file attachment,
- * ordinary Web Speech API dictation via the microphone button, and loading state.
+ * Supports Enter to send, Shift+Enter for newline, ordinary Web Speech API dictation
+ * via the microphone button, and loading state. Document uploads remain disabled while
+ * backend document ingestion is unsupported.
  */
 const MessageInput = forwardRef(function MessageInput(
   {
@@ -39,20 +49,20 @@ const MessageInput = forwardRef(function MessageInput(
   const [internalText, setInternalText] = useState('');
   const text = isControlled ? value : internalText;
 
-  const [attachment, setAttachment] = useState(null);
+  const [attachmentNotice, setAttachmentNotice] = useState('');
   const [isDictating, setIsDictating] = useState(false);
 
   const composerRef = useRef(null);
   const textareaRef = useRef(null);
-  const fileInputRef = useRef(null);
   const micButtonRef = useRef(null);
   const sendButtonRef = useRef(null);
   const recognitionRef = useRef(null);
+  const noticeTimerRef = useRef(null);
 
   const latestTextRef = useRef(text);
   const prevTextRef = useRef(text);
-  const attachmentRef = useRef(attachment);
   const submitLockRef = useRef(false);
+  const submitSeqRef = useRef(0);
   const dictationPrefixRef = useRef('');
   const dictationFocusedRef = useRef(false);
   const pendingCaretEndRef = useRef(false);
@@ -66,8 +76,26 @@ const MessageInput = forwardRef(function MessageInput(
   }, [text]);
 
   useEffect(() => {
-    attachmentRef.current = attachment;
-  }, [attachment]);
+    return () => {
+      if (noticeTimerRef.current) {
+        clearTimeout(noticeTimerRef.current);
+      }
+    };
+  }, []);
+
+  const attachmentUnavailableMessage =
+    copy?.attachmentUnavailable || 'Document uploads are currently unavailable.';
+
+  const notifyAttachmentUnavailable = useCallback(() => {
+    if (noticeTimerRef.current) {
+      clearTimeout(noticeTimerRef.current);
+    }
+    setAttachmentNotice(attachmentUnavailableMessage);
+    noticeTimerRef.current = setTimeout(() => {
+      setAttachmentNotice('');
+      noticeTimerRef.current = null;
+    }, 4500);
+  }, [attachmentUnavailableMessage]);
 
   const updateText = useCallback(
     (nextText) => {
@@ -179,6 +207,13 @@ const MessageInput = forwardRef(function MessageInput(
   }, []);
 
   useEffect(() => {
+    if (!isLoading) {
+      submitSeqRef.current += 1;
+      submitLockRef.current = false;
+    }
+  }, [isLoading]);
+
+  useEffect(() => {
     return () => {
       stopRecognition({ abort: true });
     };
@@ -190,29 +225,33 @@ const MessageInput = forwardRef(function MessageInput(
     const trimmed = latestTextRef.current.trim();
     if (!trimmed || isLoading || submitLockRef.current) return false;
 
+    const currentSubmitSeq = ++submitSeqRef.current;
     submitLockRef.current = true;
     stopRecognition({ abort: true });
 
-    const currentAttachment = attachmentRef.current;
     updateText('');
-    setAttachment(null);
-    attachmentRef.current = null;
     if (textareaRef.current) {
       textareaRef.current.style.height = 'auto';
     }
 
     try {
-      const maybePromise = onSendMessage(trimmed, currentAttachment);
+      const maybePromise = onSendMessage(trimmed);
       Promise.resolve(maybePromise).then(
         () => {
-          submitLockRef.current = false;
+          if (submitSeqRef.current === currentSubmitSeq) {
+            submitLockRef.current = false;
+          }
         },
         () => {
-          submitLockRef.current = false;
+          if (submitSeqRef.current === currentSubmitSeq) {
+            submitLockRef.current = false;
+          }
         }
       );
     } catch (error) {
-      submitLockRef.current = false;
+      if (submitSeqRef.current === currentSubmitSeq) {
+        submitLockRef.current = false;
+      }
       throw error;
     }
     return true;
@@ -348,16 +387,24 @@ const MessageInput = forwardRef(function MessageInput(
     };
   }, [focusMessageInput, isLoading]);
 
-  const handleFileChange = (event) => {
-    const file = event.target.files?.[0];
-    if (file) {
-      setAttachment({
-        name: file.name,
-        size: file.size,
-        type: file.type,
-      });
+  const handleComposerDragOver = (event) => {
+    if (!hasTransferFiles(event.dataTransfer)) return;
+    event.preventDefault();
+    if (event.dataTransfer) {
+      event.dataTransfer.dropEffect = 'none';
     }
-    event.target.value = '';
+  };
+
+  const handleComposerDrop = (event) => {
+    if (!hasTransferFiles(event.dataTransfer)) return;
+    event.preventDefault();
+    notifyAttachmentUnavailable();
+  };
+
+  const handleComposerPaste = (event) => {
+    if (!hasTransferFiles(event.clipboardData)) return;
+    event.preventDefault();
+    notifyAttachmentUnavailable();
   };
 
   const startDictation = useCallback(() => {
@@ -498,19 +545,16 @@ const MessageInput = forwardRef(function MessageInput(
   );
 
   return (
-    <div className="aura-composer" ref={composerRef}>
-      {attachment && (
-        <div className="aura-composer__attachment-chip">
-          <Paperclip size={12} />
-          <span>{attachment.name}</span>
-          <button
-            type="button"
-            className="aura-composer__attachment-remove"
-            onClick={() => setAttachment(null)}
-            aria-label="Remove attached file"
-          >
-            <X size={13} />
-          </button>
+    <div
+      className="aura-composer"
+      ref={composerRef}
+      onDragOver={handleComposerDragOver}
+      onDrop={handleComposerDrop}
+      onPaste={handleComposerPaste}
+    >
+      {attachmentNotice && (
+        <div className="aura-composer__notice" role="status">
+          <span>{attachmentNotice}</span>
         </div>
       )}
 
@@ -528,23 +572,22 @@ const MessageInput = forwardRef(function MessageInput(
         />
 
         <div className="aura-composer__actions">
-          <input
-            ref={fileInputRef}
-            type="file"
-            hidden
-            onChange={handleFileChange}
-            accept=".pdf,.png,.jpg,.jpeg,.txt"
-          />
-          <button
-            type="button"
-            className="aura-composer__icon-btn"
-            onClick={() => fileInputRef.current?.click()}
-            aria-label="Attach document"
-            title="Attach document (optional)"
-            disabled={isLoading}
+          <span
+            className="aura-composer__attach-wrap"
+            title={attachmentUnavailableMessage}
+            onClick={notifyAttachmentUnavailable}
           >
-            <Paperclip size={18} />
-          </button>
+            <button
+              type="button"
+              className="aura-composer__icon-btn aura-composer__icon-btn--disabled"
+              aria-label={attachmentUnavailableMessage}
+              aria-disabled="true"
+              title={attachmentUnavailableMessage}
+              disabled
+            >
+              <Paperclip size={18} />
+            </button>
+          </span>
 
           <button
             ref={micButtonRef}
