@@ -1,0 +1,4 @@
+﻿language,sample_size,strict_correctness_pct,completeness_pct,citation_accuracy_pct,unsupported_claim_rate_pct,status
+English,5,20.0,33.33,71.43,28.57,AUTOMATED_PROVISIONAL
+Hindi,0,,,,,NOT_MEASURABLE
+Hinglish,0,,,,,NOT_MEASURABLE

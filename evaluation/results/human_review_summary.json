@@ -1,0 +1,125 @@
+{
+  "updated_at": "2026-12-18T04:47:01+00:00",
+  "total_cases": 500,
+  "automatically_validated_cases": 247,
+  "corrected_cases": 51,
+  "human_approved_cases": 0,
+  "rejected_cases": 0,
+  "correction_requested_cases": 0,
+  "invalidated_cases": 0,
+  "pending_cases": 500,
+  "skipped_cases": 0,
+  "completion_percentage": 0.0,
+  "source_coverage": {
+    "total_approved_sources": 84,
+    "unique_sources_in_review_pool": 73,
+    "pool_source_coverage_pct": 86.9,
+    "unique_sources_human_approved": 0
+  },
+  "category_coverage": {
+    "credit_cards": {
+      "total": 39,
+      "human_approved": 0
+    },
+    "current_and_salary_accounts": {
+      "total": 32,
+      "human_approved": 0
+    },
+    "customer_support_and_grievances": {
+      "total": 34,
+      "human_approved": 0
+    },
+    "debit_cards": {
+      "total": 21,
+      "human_approved": 0
+    },
+    "digital_banking_and_upi": {
+      "total": 20,
+      "human_approved": 0
+    },
+    "eligibility_and_documentation": {
+      "total": 39,
+      "human_approved": 0
+    },
+    "faqs": {
+      "total": 18,
+      "human_approved": 0
+    },
+    "fees_and_schedule_of_charges": {
+      "total": 32,
+      "human_approved": 0
+    },
+    "fixed_and_recurring_deposits": {
+      "total": 38,
+      "human_approved": 0
+    },
+    "insurance_and_investments": {
+      "total": 14,
+      "human_approved": 0
+    },
+    "interest_rates": {
+      "total": 41,
+      "human_approved": 0
+    },
+    "loans": {
+      "total": 32,
+      "human_approved": 0
+    },
+    "nri_banking": {
+      "total": 20,
+      "human_approved": 0
+    },
+    "out_of_scope": {
+      "total": 20,
+      "human_approved": 0
+    },
+    "policies_and_regulatory_disclosures": {
+      "total": 20,
+      "human_approved": 0
+    },
+    "savings_accounts": {
+      "total": 60,
+      "human_approved": 0
+    },
+    "security_and_adversarial": {
+      "total": 20,
+      "human_approved": 0
+    }
+  },
+  "language_coverage": {
+    "en": {
+      "total": 450,
+      "human_approved": 0
+    },
+    "hi": {
+      "total": 25,
+      "human_approved": 0
+    },
+    "hinglish": {
+      "total": 25,
+      "human_approved": 0
+    }
+  },
+  "priority_tier_coverage": {
+    "P1_FINANCIAL_REGULATORY_OR_REPAIRED": {
+      "total": 230,
+      "human_approved": 0
+    },
+    "P2_MULTILINGUAL_SAFETY_OR_NUANCE": {
+      "total": 82,
+      "human_approved": 0
+    },
+    "P3_AUTO_PASS_SPOT_CHECK": {
+      "total": 188,
+      "human_approved": 0
+    }
+  },
+  "split_gate_readiness": {
+    "target_smoke": 50,
+    "target_development": 150,
+    "target_held_out": 300,
+    "target_total": 500,
+    "human_approved_shortfall": 500,
+    "ready_for_full_finalization": false
+  }
+}

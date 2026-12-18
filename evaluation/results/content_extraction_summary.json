@@ -1,0 +1,523 @@
+{
+  "run_mode": "full_100",
+  "generated_at": "2026-12-17T15:52:16+00:00",
+  "execution_duration_seconds": 170.64,
+  "total_input_urls": 100,
+  "successful_downloads": 100,
+  "failed_downloads": 0,
+  "downloads_resumed_from_cache": 100,
+  "successful_html_extractions": 84,
+  "successful_pdf_extractions": 15,
+  "failed_extractions": 1,
+  "total_unique_content_records": 99,
+  "exact_duplicate_count": 0,
+  "potential_near_duplicate_count": 4,
+  "near_duplicate_financial_diff_pairs": 0,
+  "total_extracted_words": 182846,
+  "total_extracted_tables": 394,
+  "total_pdf_pages_processed": 114,
+  "language_distribution": {
+    "en": 96,
+    "hi": 2,
+    "ur": 1
+  },
+  "category_wise_extraction_coverage": {
+    "Credit cards": {
+      "total": 10,
+      "extracted": 10,
+      "failed": 0,
+      "tables": 21,
+      "words": 14957
+    },
+    "Current and salary accounts": {
+      "total": 6,
+      "extracted": 6,
+      "failed": 0,
+      "tables": 1,
+      "words": 5911
+    },
+    "Customer support and grievances": {
+      "total": 6,
+      "extracted": 6,
+      "failed": 0,
+      "tables": 24,
+      "words": 8683
+    },
+    "Debit cards": {
+      "total": 4,
+      "extracted": 4,
+      "failed": 0,
+      "tables": 0,
+      "words": 3628
+    },
+    "Digital banking and UPI": {
+      "total": 6,
+      "extracted": 6,
+      "failed": 0,
+      "tables": 1,
+      "words": 13140
+    },
+    "Eligibility and documentation": {
+      "total": 6,
+      "extracted": 6,
+      "failed": 0,
+      "tables": 1,
+      "words": 5024
+    },
+    "FAQs": {
+      "total": 6,
+      "extracted": 6,
+      "failed": 0,
+      "tables": 0,
+      "words": 1626
+    },
+    "Fees and schedule of charges": {
+      "total": 7,
+      "extracted": 6,
+      "failed": 1,
+      "tables": 318,
+      "words": 69786
+    },
+    "Fixed and recurring deposits": {
+      "total": 8,
+      "extracted": 8,
+      "failed": 0,
+      "tables": 1,
+      "words": 5156
+    },
+    "Insurance and investments": {
+      "total": 4,
+      "extracted": 4,
+      "failed": 0,
+      "tables": 3,
+      "words": 3532
+    },
+    "Interest rates": {
+      "total": 5,
+      "extracted": 5,
+      "failed": 0,
+      "tables": 9,
+      "words": 8350
+    },
+    "Loans": {
+      "total": 12,
+      "extracted": 12,
+      "failed": 0,
+      "tables": 1,
+      "words": 14351
+    },
+    "NRI banking": {
+      "total": 4,
+      "extracted": 4,
+      "failed": 0,
+      "tables": 0,
+      "words": 4773
+    },
+    "Policies and regulatory disclosures": {
+      "total": 6,
+      "extracted": 6,
+      "failed": 0,
+      "tables": 13,
+      "words": 9272
+    },
+    "Savings accounts": {
+      "total": 10,
+      "extracted": 10,
+      "failed": 0,
+      "tables": 1,
+      "words": 14657
+    }
+  },
+  "evaluation_criteria_coverage": {
+    "ambiguous_multi_turn": 30,
+    "complex_banking": 76,
+    "customer_support_escalation": 30,
+    "eligibility_documentation": 64,
+    "freshness_conflict": 59,
+    "interest_rates_charges": 75,
+    "multi_document_retrieval": 50,
+    "multilingual": 55,
+    "product_comparison": 72,
+    "regulatory_policy": 15,
+    "simple_factual": 99
+  },
+  "pass_count": 84,
+  "needs_review_count": 15,
+  "failed_count": 1,
+  "extraction_success_rate": 0.99,
+  "website_access_restrictions": [],
+  "repeated_boilerplate_lines": [
+    {
+      "line": "© Copyright AU Small Finance Bank Limited",
+      "document_count": 84,
+      "document_ratio": 0.8485
+    },
+    {
+      "line": "Disclaimer Privacy Policy",
+      "document_count": 84,
+      "document_ratio": 0.8485
+    },
+    {
+      "line": "Registered with DICGC",
+      "document_count": 84,
+      "document_ratio": 0.8485
+    },
+    {
+      "line": "Download AU 0101 - Digital Banking app",
+      "document_count": 84,
+      "document_ratio": 0.8485
+    },
+    {
+      "line": "PCI DSS Security Compliant",
+      "document_count": 84,
+      "document_ratio": 0.8485
+    },
+    {
+      "line": "- Personal assistance",
+      "document_count": 45,
+      "document_ratio": 0.4545
+    },
+    {
+      "line": "Get support",
+      "document_count": 45,
+      "document_ratio": 0.4545
+    },
+    {
+      "line": "Our ample touchpoints ensure all our customers are conveniently served.",
+      "document_count": 44,
+      "document_ratio": 0.4444
+    },
+    {
+      "line": "Visit branches without the wait",
+      "document_count": 44,
+      "document_ratio": 0.4444
+    },
+    {
+      "line": "Manage and track all your transactions on the AU 0101 App.",
+      "document_count": 44,
+      "document_ratio": 0.4444
+    },
+    {
+      "line": "Sustained growth",
+      "document_count": 44,
+      "document_ratio": 0.4444
+    },
+    {
+      "line": "Fees & charges",
+      "document_count": 44,
+      "document_ratio": 0.4444
+    },
+    {
+      "line": "Get a bit more",
+      "document_count": 44,
+      "document_ratio": 0.4444
+    },
+    {
+      "line": "Expanding by every quarter, with a balance sheet of over ₹1 lakh crore.",
+      "document_count": 44,
+      "document_ratio": 0.4444
+    },
+    {
+      "line": "Download the app",
+      "document_count": 44,
+      "document_ratio": 0.4444
+    }
+  ],
+  "known_limitations": [
+    "Interactive JS calculator pages (e.g., EMI/SIP calculators) execute calculations client-side; static HTML text excludes dynamic runtime formulas without Playwright.",
+    "Non-English PDFs (Hindi/Urdu MITC & Schedule of Charges) depend on embedded Unicode fonts; scanned or custom-encoded PDFs without local Tesseract OCR are flagged rather than guessed.",
+    "Domain www.aubank.in sitemap/robots may present Cloudflare 403 WAF responses; crawler respectfully uses validated https://www.au.bank.in/ destinations without attempting WAF bypass."
+  ],
+  "selected_urls_audit": {
+    "total_rows": 100,
+    "unique_url_ids": 100,
+    "unique_source_urls": 100,
+    "unique_final_urls": 100,
+    "all_ids_unique": true,
+    "all_final_urls_unique": true,
+    "all_domains_approved": true,
+    "html_count": 84,
+    "pdf_count": 16,
+    "category_count": 15,
+    "has_rates_and_charges_docs": false,
+    "has_eligibility_and_policy_docs": false,
+    "flagged_for_review_count": 11,
+    "flagged_urls": [
+      {
+        "url_id": "AURA_URL_028",
+        "final_url": "https://www.au.bank.in/pdf/credit-card/Credit-Card-MITC-Hindi.pdf",
+        "primary_category": "Credit cards",
+        "content_type": "application/pdf",
+        "flags": [
+          "non_english_document"
+        ],
+        "reason": "Non-English document (valuable for multilingual testing; verify font/script extraction)."
+      },
+      {
+        "url_id": "AURA_URL_033",
+        "final_url": "https://www.au.bank.in/blogs/au-bank-credit-cards-features-eligibility-charges-benefits",
+        "primary_category": "Credit cards",
+        "content_type": "text/html",
+        "flags": [
+          "blog_article_editorial"
+        ],
+        "reason": "Blog/editorial URL; verify authoritative facts against official product/SOC pages."
+      },
+      {
+        "url_id": "AURA_URL_034",
+        "final_url": "https://www.au.bank.in/personal-banking/credit-cards/xpress-loan/xpress-loan-emi-calculator",
+        "primary_category": "Credit cards",
+        "content_type": "text/html",
+        "flags": [
+          "interactive_calculator_page"
+        ],
+        "reason": "Calculator page may rely on client-side JS widgets with limited static banking text."
+      },
+      {
+        "url_id": "AURA_URL_039",
+        "final_url": "https://www.au.bank.in/personal-banking/consumer-finance-loan/annual-percentage-rate-calculator",
+        "primary_category": "Loans",
+        "content_type": "text/html",
+        "flags": [
+          "interactive_calculator_page"
+        ],
+        "reason": "Calculator page may rely on client-side JS widgets with limited static banking text."
+      },
+      {
+        "url_id": "AURA_URL_040",
+        "final_url": "https://www.au.bank.in/personal-banking/emi-calculator/personal-loan-calculator",
+        "primary_category": "Loans",
+        "content_type": "text/html",
+        "flags": [
+          "interactive_calculator_page"
+        ],
+        "reason": "Calculator page may rely on client-side JS widgets with limited static banking text."
+      },
+      {
+        "url_id": "AURA_URL_052",
+        "final_url": "https://www.au.bank.in/personal-banking/interest-calculator/fd-calculator",
+        "primary_category": "Interest rates",
+        "content_type": "text/html",
+        "flags": [
+          "interactive_calculator_page"
+        ],
+        "reason": "Calculator page may rely on client-side JS widgets with limited static banking text."
+      },
+      {
+        "url_id": "AURA_URL_058",
+        "final_url": "https://www.au.bank.in/content-fragmnets/pdf/service-fees/fincare/loansandfinance/charges-fees-Rural-Small-Business-Loans.pdf",
+        "primary_category": "Fees and schedule of charges",
+        "content_type": "application/pdf",
+        "flags": [
+          "legacy_merged_brand_fincare"
+        ],
+        "reason": "References erstwhile Fincare brand; check for outdated terms or conflicts with current AU Bank disclosures."
+      },
+      {
+        "url_id": "AURA_URL_059",
+        "final_url": "https://www.au.bank.in/content-fragmnets/pdf/service-fees/fincare/savings-account/charges-fees-101-Priority-Savings-Account.pdf",
+        "primary_category": "Fees and schedule of charges",
+        "content_type": "application/pdf",
+        "flags": [
+          "legacy_merged_brand_fincare"
+        ],
+        "reason": "References erstwhile Fincare brand; check for outdated terms or conflicts with current AU Bank disclosures."
+      },
+      {
+        "url_id": "AURA_URL_060",
+        "final_url": "https://www.au.bank.in/fincare-service-fee",
+        "primary_category": "Fees and schedule of charges",
+        "content_type": "text/html",
+        "flags": [
+          "legacy_merged_brand_fincare"
+        ],
+        "reason": "References erstwhile Fincare brand; check for outdated terms or conflicts with current AU Bank disclosures."
+      },
+      {
+        "url_id": "AURA_URL_061",
+        "final_url": "https://www.au.bank.in/content-fragmnets/pdf/service-fees/savings-account/Consolidated-SOC-Hindi.pdf",
+        "primary_category": "Fees and schedule of charges",
+        "content_type": "application/pdf",
+        "flags": [
+          "non_english_document"
+        ],
+        "reason": "Non-English document (valuable for multilingual testing; verify font/script extraction)."
+      },
+      {
+        "url_id": "AURA_URL_062",
+        "final_url": "https://www.au.bank.in/content-fragmnets/pdf/service-fees/savings-account/Consolidated-SOC-Urdu.pdf",
+        "primary_category": "Fees and schedule of charges",
+        "content_type": "application/pdf",
+        "flags": [
+          "non_english_document"
+        ],
+        "reason": "Non-English document (valuable for multilingual testing; verify font/script extraction)."
+      }
+    ]
+  },
+  "urls_requiring_manual_review": [
+    {
+      "url_id": "AURA_URL_023",
+      "final_url": "https://www.au.bank.in/support/contact-us/retail/term-deposits/green-fd",
+      "primary_category": "Fixed and recurring deposits",
+      "content_type": "html",
+      "flags": [
+        "near_duplicate_same_financials"
+      ],
+      "reasons": "Near-duplicate page with high shingle overlap."
+    },
+    {
+      "url_id": "AURA_URL_028",
+      "final_url": "https://www.au.bank.in/pdf/credit-card/Credit-Card-MITC-Hindi.pdf",
+      "primary_category": "Credit cards",
+      "content_type": "pdf",
+      "flags": [
+        "non_english_document",
+        "font_mapping_issue"
+      ],
+      "reasons": "Font encoding anomalies detected (cid=0, replacement_chars=355, raw_nul=1, ext_latin_glyphs=643).; Non-English document; verify script rendering and multilingual benchmark alignment."
+    },
+    {
+      "url_id": "AURA_URL_033",
+      "final_url": "https://www.au.bank.in/blogs/au-bank-credit-cards-features-eligibility-charges-benefits",
+      "primary_category": "Credit cards",
+      "content_type": "html",
+      "flags": [
+        "blog_article_editorial"
+      ],
+      "reasons": "Editorial blog page; confirm cited facts align with product/SOC pages."
+    },
+    {
+      "url_id": "AURA_URL_034",
+      "final_url": "https://www.au.bank.in/personal-banking/credit-cards/xpress-loan/xpress-loan-emi-calculator",
+      "primary_category": "Credit cards",
+      "content_type": "html",
+      "flags": [
+        "interactive_calculator_page"
+      ],
+      "reasons": "Interactive JS calculator page; static text may omit computed schedules."
+    },
+    {
+      "url_id": "AURA_URL_039",
+      "final_url": "https://www.au.bank.in/personal-banking/consumer-finance-loan/annual-percentage-rate-calculator",
+      "primary_category": "Loans",
+      "content_type": "html",
+      "flags": [
+        "interactive_calculator_page"
+      ],
+      "reasons": "Interactive JS calculator page; static text may omit computed schedules."
+    },
+    {
+      "url_id": "AURA_URL_040",
+      "final_url": "https://www.au.bank.in/personal-banking/emi-calculator/personal-loan-calculator",
+      "primary_category": "Loans",
+      "content_type": "html",
+      "flags": [
+        "interactive_calculator_page"
+      ],
+      "reasons": "Interactive JS calculator page; static text may omit computed schedules."
+    },
+    {
+      "url_id": "AURA_URL_042",
+      "final_url": "https://www.au.bank.in/personal-banking/vehicle-loan/commercial-vehicle-loan",
+      "primary_category": "Loans",
+      "content_type": "html",
+      "flags": [
+        "near_duplicate_same_financials"
+      ],
+      "reasons": "Near-duplicate page with high shingle overlap."
+    },
+    {
+      "url_id": "AURA_URL_050",
+      "final_url": "https://www.au.bank.in/personal-banking/vehicle-loan/tractor-loan",
+      "primary_category": "Loans",
+      "content_type": "html",
+      "flags": [
+        "near_duplicate_same_financials"
+      ],
+      "reasons": "Near-duplicate page with high shingle overlap."
+    },
+    {
+      "url_id": "AURA_URL_052",
+      "final_url": "https://www.au.bank.in/personal-banking/interest-calculator/fd-calculator",
+      "primary_category": "Interest rates",
+      "content_type": "html",
+      "flags": [
+        "interactive_calculator_page",
+        "low_financial_token_retention"
+      ],
+      "reasons": "Financial token retention 64% below 70%.; Interactive JS calculator page; static text may omit computed schedules."
+    },
+    {
+      "url_id": "AURA_URL_059",
+      "final_url": "https://www.au.bank.in/content-fragmnets/pdf/service-fees/fincare/savings-account/charges-fees-101-Priority-Savings-Account.pdf",
+      "primary_category": "Fees and schedule of charges",
+      "content_type": "pdf",
+      "flags": [
+        "legacy_merged_brand_fincare"
+      ],
+      "reasons": "Legacy merged brand (Fincare) page; check currency against current AU Bank policy."
+    },
+    {
+      "url_id": "AURA_URL_060",
+      "final_url": "https://www.au.bank.in/fincare-service-fee",
+      "primary_category": "Fees and schedule of charges",
+      "content_type": "html",
+      "flags": [
+        "legacy_merged_brand_fincare"
+      ],
+      "reasons": "Legacy merged brand (Fincare) page; check currency against current AU Bank policy."
+    },
+    {
+      "url_id": "AURA_URL_061",
+      "final_url": "https://www.au.bank.in/content-fragmnets/pdf/service-fees/savings-account/Consolidated-SOC-Hindi.pdf",
+      "primary_category": "Fees and schedule of charges",
+      "content_type": "pdf",
+      "flags": [
+        "non_english_document",
+        "font_mapping_issue"
+      ],
+      "reasons": "Font encoding anomalies detected (cid=0, replacement_chars=2012, raw_nul=33, ext_latin_glyphs=1618).; Non-English document; verify script rendering and multilingual benchmark alignment."
+    },
+    {
+      "url_id": "AURA_URL_062",
+      "final_url": "https://www.au.bank.in/content-fragmnets/pdf/service-fees/savings-account/Consolidated-SOC-Urdu.pdf",
+      "primary_category": "Fees and schedule of charges",
+      "content_type": "pdf",
+      "flags": [
+        "non_english_document",
+        "font_mapping_issue"
+      ],
+      "reasons": "Font encoding anomalies detected (cid=0, replacement_chars=5552, raw_nul=0, ext_latin_glyphs=220).; Non-English document; verify script rendering and multilingual benchmark alignment."
+    },
+    {
+      "url_id": "AURA_URL_078",
+      "final_url": "https://www.au.bank.in/support/contact-us/business/credit-card/apply-for-credit-card",
+      "primary_category": "Customer support and grievances",
+      "content_type": "html",
+      "flags": [
+        "near_duplicate_same_financials"
+      ],
+      "reasons": "Near-duplicate page with high shingle overlap."
+    },
+    {
+      "url_id": "AURA_URL_080",
+      "final_url": "https://www.au.bank.in/support/contact-us/business/collections/credit-card-mdr-changes",
+      "primary_category": "Customer support and grievances",
+      "content_type": "html",
+      "flags": [
+        "near_duplicate_same_financials"
+      ],
+      "reasons": "Near-duplicate page with high shingle overlap."
+    }
+  ],
+  "output_files": {
+    "page_content_jsonl": "C:\\Users\\HI\\Desktop\\AUreka-Hackathon-by-AU-Bank\\evaluation\\data\\processed\\page_content.jsonl",
+    "metadata_jsonl": "C:\\Users\\HI\\Desktop\\AUreka-Hackathon-by-AU-Bank\\evaluation\\data\\processed\\metadata.jsonl",
+    "duplicate_content_csv": "C:\\Users\\HI\\Desktop\\AUreka-Hackathon-by-AU-Bank\\evaluation\\data\\processed\\duplicate_content.csv",
+    "failed_extractions_csv": "C:\\Users\\HI\\Desktop\\AUreka-Hackathon-by-AU-Bank\\evaluation\\data\\processed\\failed_extractions.csv",
+    "content_quality_csv": "C:\\Users\\HI\\Desktop\\AUreka-Hackathon-by-AU-Bank\\evaluation\\data\\processed\\content_quality.csv",
+    "download_manifest_json": "C:\\Users\\HI\\Desktop\\AUreka-Hackathon-by-AU-Bank\\evaluation\\data\\raw\\download_manifest.json",
+    "summary_json": "C:\\Users\\HI\\Desktop\\AUreka-Hackathon-by-AU-Bank\\evaluation\\results\\content_extraction_summary.json"
+  }
+}

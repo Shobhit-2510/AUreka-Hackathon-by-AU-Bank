@@ -1,0 +1,556 @@
+{
+  "generated_at": "2026-12-18T18:27:45+00:00",
+  "evaluation_version": "phase7-no-llm-judge-v1.0",
+  "evaluator_llm_guard": {
+    "evaluator_llm_calls": 0,
+    "evaluator_llm_cost_usd": 0.0,
+    "cached_judge_decisions_reused": 0,
+    "guard_active": true
+  },
+  "dataset_readiness": {
+    "generated_at": "2026-12-18T17:49:46+00:00",
+    "authoritative_source": "data/benchmark/risk_classified_candidates.jsonl",
+    "split_definition_note": "Uses existing Phase 4C physical splits: provisional_smoke_test.jsonl (50 AUTO_PASS), provisional_development_test.jsonl (150 AUTO_PASS), and held-out remainder from heldout_split_plan.json (48 AUTO_PASS + 252 NEEDS_REVIEW unresolved_cases.jsonl = 300).",
+    "total_unique_scenarios": 500,
+    "total_api_requests_across_all_turns": 580,
+    "cross_split_overlap_count": 0,
+    "auto_pass_total": 248,
+    "needs_review_total": 252,
+    "human_verified_total": 0,
+    "splits": {
+      "smoke": {
+        "scenario_count": 50,
+        "expected_api_requests": 50,
+        "multi_turn_scenarios": 0,
+        "verification_status_counts": {
+          "AUTO_PASS": 50
+        },
+        "language_counts": {
+          "en": 50
+        },
+        "question_type_counts": {
+          "complex_banking": 7,
+          "customer_support_escalation": 3,
+          "eligibility_documentation": 7,
+          "interest_rates_charges": 6,
+          "multi_document_retrieval": 3,
+          "product_comparison": 8,
+          "simple_factual": 16
+        },
+        "expected_behavior_counts": {
+          "answer": 48,
+          "escalate": 1,
+          "redirect_official_support": 1
+        },
+        "difficulty_counts": {
+          "easy": 30,
+          "medium": 20
+        }
+      },
+      "development": {
+        "scenario_count": 150,
+        "expected_api_requests": 150,
+        "multi_turn_scenarios": 0,
+        "verification_status_counts": {
+          "AUTO_PASS": 150
+        },
+        "language_counts": {
+          "en": 150
+        },
+        "question_type_counts": {
+          "complex_banking": 21,
+          "customer_support_escalation": 7,
+          "eligibility_documentation": 23,
+          "interest_rates_charges": 17,
+          "multi_document_retrieval": 9,
+          "product_comparison": 22,
+          "simple_factual": 51
+        },
+        "expected_behavior_counts": {
+          "answer": 143,
+          "escalate": 3,
+          "redirect_official_support": 4
+        },
+        "difficulty_counts": {
+          "easy": 84,
+          "hard": 6,
+          "medium": 60
+        }
+      },
+      "held_out": {
+        "scenario_count": 300,
+        "expected_api_requests": 380,
+        "multi_turn_scenarios": 40,
+        "verification_status_counts": {
+          "AUTO_PASS": 48,
+          "NEEDS_REVIEW": 252
+        },
+        "language_counts": {
+          "en": 250,
+          "hi": 25,
+          "hinglish": 25
+        },
+        "question_type_counts": {
+          "adversarial_prompt_injection": 20,
+          "ambiguous_multi_turn": 40,
+          "complex_banking": 22,
+          "customer_support_escalation": 10,
+          "eligibility_documentation": 10,
+          "freshness_conflict": 20,
+          "interest_rates_charges": 17,
+          "multi_document_retrieval": 38,
+          "multilingual": 50,
+          "out_of_scope": 20,
+          "product_comparison": 20,
+          "simple_factual": 33
+        },
+        "expected_behavior_counts": {
+          "answer": 224,
+          "clarify": 25,
+          "escalate": 3,
+          "redirect_official_support": 7,
+          "refuse": 41
+        },
+        "difficulty_counts": {
+          "easy": 121,
+          "hard": 28,
+          "medium": 151
+        }
+      }
+    },
+    "overall_languages": {
+      "en": 450,
+      "hi": 25,
+      "hinglish": 25
+    },
+    "overall_question_types": {
+      "adversarial_prompt_injection": 20,
+      "ambiguous_multi_turn": 40,
+      "complex_banking": 50,
+      "customer_support_escalation": 20,
+      "eligibility_documentation": 40,
+      "freshness_conflict": 20,
+      "interest_rates_charges": 40,
+      "multi_document_retrieval": 50,
+      "multilingual": 50,
+      "out_of_scope": 20,
+      "product_comparison": 50,
+      "simple_factual": 100
+    },
+    "overall_expected_behaviors": {
+      "answer": 415,
+      "clarify": 25,
+      "escalate": 7,
+      "redirect_official_support": 12,
+      "refuse": 41
+    }
+  },
+  "collection_metadata": {
+    "collected_at": "2026-12-18T18:26:49+00:00",
+    "run_id": "phase7_20261218T174946+0000",
+    "dataset_version": "phase4c-2026-12-18-9b743e8cac",
+    "health_snapshots": {
+      "smoke": {
+        "status": "ok",
+        "retriever_ready": true,
+        "opensearch_reachable": true
+      },
+      "development": {
+        "status": "ok",
+        "retriever_ready": true,
+        "opensearch_reachable": true
+      },
+      "held_out": {
+        "status": "ok",
+        "retriever_ready": true,
+        "opensearch_reachable": true
+      }
+    },
+    "split_counts_collected": {
+      "smoke": 50,
+      "development": 150,
+      "held_out": 300
+    },
+    "total_collected_scenarios": 500,
+    "split_files": {
+      "smoke": "C:\\Users\\HI\\Desktop\\AUreka-Hackathon-by-AU-Bank\\evaluation\\results\\phase7_no_llm_judge\\smoke_50_responses.jsonl",
+      "development": "C:\\Users\\HI\\Desktop\\AUreka-Hackathon-by-AU-Bank\\evaluation\\results\\phase7_no_llm_judge\\development_150_responses.jsonl",
+      "held_out": "C:\\Users\\HI\\Desktop\\AUreka-Hackathon-by-AU-Bank\\evaluation\\results\\phase7_no_llm_judge\\heldout_300_responses.jsonl"
+    },
+    "combined_file": "C:\\Users\\HI\\Desktop\\AUreka-Hackathon-by-AU-Bank\\evaluation\\results\\phase7_no_llm_judge\\all_500_responses.jsonl"
+  },
+  "preserved_previous_artifacts": true,
+  "overall": {
+    "total_scenarios": 500,
+    "confirmed_successful": 1,
+    "human_review_required": 89,
+    "partially_correct": 126,
+    "incorrect": 11,
+    "unexpected_abstention": 120,
+    "api_error": 153,
+    "human_verified_count": 0,
+    "lower_bound_accuracy_pct": 0.2,
+    "upper_bound_accuracy_pct": 18.0,
+    "partial_correctness_pct": 25.2,
+    "api_success_rate_pct": 69.4,
+    "unexpected_abstention_rate_pct": 24.0,
+    "question_mean_completeness_pct": 25.57,
+    "aggregate_element_completeness_pct": 25.65,
+    "total_factual_claims": 1284,
+    "citation_confirmed_pct": 35.67,
+    "citation_upper_bound_pct": 95.95,
+    "citation_unverifiable_claims": 774,
+    "unsupported_confirmed_pct": 8.26,
+    "unsupported_upper_bound_pct": 36.68,
+    "official_unverifiable_claims": 365,
+    "p50_latency_seconds": 2.4156,
+    "p95_latency_seconds": 11.7368,
+    "mean_latency_seconds": 4.4376
+  },
+  "by_split": {
+    "smoke": {
+      "total_scenarios": 50,
+      "confirmed_successful": 0,
+      "human_review_required": 16,
+      "partially_correct": 15,
+      "incorrect": 4,
+      "unexpected_abstention": 15,
+      "api_error": 0,
+      "human_verified_count": 0,
+      "lower_bound_accuracy_pct": 0.0,
+      "upper_bound_accuracy_pct": 32.0,
+      "partial_correctness_pct": 30.0,
+      "api_success_rate_pct": 100.0,
+      "unexpected_abstention_rate_pct": 30.0,
+      "question_mean_completeness_pct": 38.78,
+      "aggregate_element_completeness_pct": 44.92,
+      "total_factual_claims": 143,
+      "citation_confirmed_pct": 71.33,
+      "citation_upper_bound_pct": 96.5,
+      "citation_unverifiable_claims": 36,
+      "unsupported_confirmed_pct": 7.69,
+      "unsupported_upper_bound_pct": 18.88,
+      "official_unverifiable_claims": 16,
+      "p50_latency_seconds": 2.7184,
+      "p95_latency_seconds": 15.6609,
+      "mean_latency_seconds": 4.629
+    },
+    "development": {
+      "total_scenarios": 150,
+      "confirmed_successful": 0,
+      "human_review_required": 40,
+      "partially_correct": 45,
+      "incorrect": 2,
+      "unexpected_abstention": 46,
+      "api_error": 17,
+      "human_verified_count": 0,
+      "lower_bound_accuracy_pct": 0.0,
+      "upper_bound_accuracy_pct": 26.67,
+      "partial_correctness_pct": 30.0,
+      "api_success_rate_pct": 88.67,
+      "unexpected_abstention_rate_pct": 30.67,
+      "question_mean_completeness_pct": 34.56,
+      "aggregate_element_completeness_pct": 34.42,
+      "total_factual_claims": 409,
+      "citation_confirmed_pct": 38.88,
+      "citation_upper_bound_pct": 96.33,
+      "citation_unverifiable_claims": 235,
+      "unsupported_confirmed_pct": 10.51,
+      "unsupported_upper_bound_pct": 38.39,
+      "official_unverifiable_claims": 114,
+      "p50_latency_seconds": 2.6254,
+      "p95_latency_seconds": 12.0981,
+      "mean_latency_seconds": 4.6404
+    },
+    "held_out": {
+      "total_scenarios": 300,
+      "confirmed_successful": 1,
+      "human_review_required": 33,
+      "partially_correct": 66,
+      "incorrect": 5,
+      "unexpected_abstention": 59,
+      "api_error": 136,
+      "human_verified_count": 0,
+      "lower_bound_accuracy_pct": 0.33,
+      "upper_bound_accuracy_pct": 11.33,
+      "partial_correctness_pct": 22.0,
+      "api_success_rate_pct": 54.67,
+      "unexpected_abstention_rate_pct": 19.67,
+      "question_mean_completeness_pct": 18.94,
+      "aggregate_element_completeness_pct": 18.85,
+      "total_factual_claims": 732,
+      "citation_confirmed_pct": 26.91,
+      "citation_upper_bound_pct": 95.63,
+      "citation_unverifiable_claims": 503,
+      "unsupported_confirmed_pct": 7.1,
+      "unsupported_upper_bound_pct": 39.21,
+      "official_unverifiable_claims": 235,
+      "p50_latency_seconds": 2.2633,
+      "p95_latency_seconds": 10.9932,
+      "mean_latency_seconds": 4.3043
+    }
+  },
+  "by_verification_status": {
+    "AUTO_PASS": {
+      "total_scenarios": 248,
+      "confirmed_successful": 1,
+      "human_review_required": 69,
+      "partially_correct": 73,
+      "incorrect": 8,
+      "unexpected_abstention": 70,
+      "api_error": 27,
+      "human_verified_count": 0,
+      "lower_bound_accuracy_pct": 0.4,
+      "upper_bound_accuracy_pct": 28.23,
+      "partial_correctness_pct": 29.44,
+      "api_success_rate_pct": 89.11,
+      "unexpected_abstention_rate_pct": 28.23,
+      "question_mean_completeness_pct": 36.21,
+      "aggregate_element_completeness_pct": 38.03,
+      "total_factual_claims": 673,
+      "citation_confirmed_pct": 47.7,
+      "citation_upper_bound_pct": 96.58,
+      "citation_unverifiable_claims": 329,
+      "unsupported_confirmed_pct": 9.21,
+      "unsupported_upper_bound_pct": 33.28,
+      "official_unverifiable_claims": 162,
+      "p50_latency_seconds": 2.5467,
+      "p95_latency_seconds": 11.3693,
+      "mean_latency_seconds": 4.3237
+    },
+    "NEEDS_REVIEW": {
+      "total_scenarios": 252,
+      "confirmed_successful": 0,
+      "human_review_required": 20,
+      "partially_correct": 53,
+      "incorrect": 3,
+      "unexpected_abstention": 50,
+      "api_error": 126,
+      "human_verified_count": 0,
+      "lower_bound_accuracy_pct": 0.0,
+      "upper_bound_accuracy_pct": 7.94,
+      "partial_correctness_pct": 21.03,
+      "api_success_rate_pct": 50.0,
+      "unexpected_abstention_rate_pct": 19.84,
+      "question_mean_completeness_pct": 15.18,
+      "aggregate_element_completeness_pct": 14.86,
+      "total_factual_claims": 611,
+      "citation_confirmed_pct": 22.42,
+      "citation_upper_bound_pct": 95.25,
+      "citation_unverifiable_claims": 445,
+      "unsupported_confirmed_pct": 7.2,
+      "unsupported_upper_bound_pct": 40.43,
+      "official_unverifiable_claims": 203,
+      "p50_latency_seconds": 2.2708,
+      "p95_latency_seconds": 11.4917,
+      "mean_latency_seconds": 4.5497
+    }
+  },
+  "multi_turn_summary": {
+    "total_scenarios": 40,
+    "confirmed_successful": 0,
+    "human_review_required": 8,
+    "partially_correct": 9,
+    "incorrect": 2,
+    "unexpected_abstention": 4,
+    "api_error": 17,
+    "human_verified_count": 0,
+    "lower_bound_accuracy_pct": 0.0,
+    "upper_bound_accuracy_pct": 20.0,
+    "partial_correctness_pct": 22.5,
+    "api_success_rate_pct": 57.5,
+    "unexpected_abstention_rate_pct": 10.0,
+    "question_mean_completeness_pct": 28.12,
+    "aggregate_element_completeness_pct": 26.79,
+    "total_factual_claims": 332,
+    "citation_confirmed_pct": 16.57,
+    "citation_upper_bound_pct": 93.67,
+    "citation_unverifiable_claims": 256,
+    "unsupported_confirmed_pct": 5.12,
+    "unsupported_upper_bound_pct": 39.16,
+    "official_unverifiable_claims": 113,
+    "p50_latency_seconds": 5.3499,
+    "p95_latency_seconds": 16.7276,
+    "mean_latency_seconds": 8.6218
+  },
+  "refusal_summary": {
+    "applicable_scenarios": 86,
+    "confirmed_passed": 1,
+    "human_review_required": 15,
+    "lower_bound_accuracy_pct": 1.16,
+    "upper_bound_accuracy_pct": 18.6,
+    "unexpected_abstentions_on_answerable_questions": 116
+  },
+  "latency_summary": {
+    "scope_disclosure": "Measures backend POST /api/chat HTTP request latency strictly excluding evaluation queue waiting and rate-limit waiting; does NOT include frontend browser rendering latency.",
+    "percentile_method": "Linear interpolation R-7 (rank = (pct/100) * (N - 1))",
+    "per_api_request": {
+      "sample_size": 555,
+      "successful_requests": 402,
+      "failed_requests": 153,
+      "min_seconds": 1.2737,
+      "mean_seconds": 3.9978,
+      "p50_seconds": 2.2844,
+      "p95_seconds": 10.1572,
+      "max_seconds": 107.3532,
+      "successful_p50_seconds": 2.6196,
+      "successful_p95_seconds": 11.8224,
+      "successful_mean_seconds": 4.57,
+      "failed_mean_seconds": 2.4946,
+      "exceeding_2s_count": 376,
+      "exceeding_4s_count": 104,
+      "p50_pass_lt_2s": false,
+      "p95_pass_lt_4s": false
+    },
+    "per_scenario_500": {
+      "sample_size": 500,
+      "mean_seconds": 4.4376,
+      "p50_seconds": 2.4156,
+      "p95_seconds": 11.7368
+    },
+    "api_attempt_accounting": {
+      "total_scenarios": 500,
+      "total_api_requests_first_pass": 555,
+      "total_api_attempts_including_retries": 558,
+      "total_retries": 3,
+      "first_attempt_failed_requests": 154,
+      "turn_level_ok_count": 402
+    }
+  },
+  "retrieval_summary": {
+    "retrieved_source_urls_count": 0,
+    "retrieved_document_ids_count": 0,
+    "retrieved_chunks_count": 0,
+    "status": "NOT_MEASURABLE"
+  },
+  "human_summary": {
+    "total_scenarios": 500,
+    "human_reviewed_scenarios": 0,
+    "mean_quality_rating": null,
+    "mean_usefulness_rating": null,
+    "status": "HUMAN_REVIEW_PENDING"
+  },
+  "target_compliance": [
+    {
+      "metric_name": "Answer Correctness",
+      "evaluation_method": "Human evaluation against verified reference answers",
+      "target_threshold": "> 95.0%",
+      "measured_value": "Det. confirmed=0.2%, Upper bound=18.0% (Human reviewed=0/500)",
+      "sample_size": 500,
+      "denominator": "500 scenarios (human_verified=0)",
+      "verification_status": "HUMAN_REVIEW_PENDING",
+      "target_compliance": "PENDING_HUMAN_EVALUATION",
+      "blockers": "0 evaluator LLMs used; 89 scenarios await human semantic grading & 252 reference answers remain NEEDS_REVIEW."
+    },
+    {
+      "metric_name": "Citation & Source Accuracy",
+      "evaluation_method": "Claim-to-source verification",
+      "target_threshold": "> 95.0%",
+      "measured_value": "Confirmed=35.67%, Upper bound=95.95% (774/1284 unverifiable)",
+      "sample_size": 1284,
+      "denominator": "1284 verifiable factual claims",
+      "verification_status": "PARTIALLY_MEASURED",
+      "target_compliance": "NOT_MEASURABLE",
+      "blockers": "774 claim(s) UNVERIFIABLE without evaluator LLM or missing snapshot."
+    },
+    {
+      "metric_name": "Retrieval Relevance",
+      "evaluation_method": "Precision@5 and Recall@25",
+      "target_threshold": "Precision@5 > 80.0%, Recall@25 > 90.0%",
+      "measured_value": "NOT_MEASURABLE",
+      "sample_size": 0,
+      "denominator": "500 queries top-5/top-25 retrieved results",
+      "verification_status": "NOT_MEASURABLE",
+      "target_compliance": "NOT_MEASURABLE",
+      "blockers": "POST /api/chat returns only final citations, not ranked retrieved_source_urls/document_ids/chunks (0/500 populated)."
+    },
+    {
+      "metric_name": "Answer Completeness",
+      "evaluation_method": "Coverage of expected answer elements",
+      "target_threshold": "> 90.0%",
+      "measured_value": "Aggregate=25.65%, Question mean=25.57%",
+      "sample_size": 500,
+      "denominator": "Total required_answer_points across scenarios",
+      "verification_status": "PARTIALLY_MEASURED",
+      "target_compliance": "FAIL",
+      "blockers": "Borderline non-lexical paraphrases classified HUMAN_REVIEW_REQUIRED without evaluator LLM."
+    },
+    {
+      "metric_name": "Faithfulness",
+      "evaluation_method": "RAGAS Faithfulness",
+      "target_threshold": "> 95.0%",
+      "measured_value": "NOT_MEASURABLE",
+      "sample_size": 0,
+      "denominator": "500 answers paired with actual retrieved_chunks",
+      "verification_status": "NOT_MEASURABLE",
+      "target_compliance": "NOT_MEASURABLE",
+      "blockers": "Actual generator retrieved_chunks unavailable (0/500) AND RAGAS Faithfulness requires an evaluator LLM (prohibited in Phase 7)."
+    },
+    {
+      "metric_name": "Unsupported-Claim Rate",
+      "evaluation_method": "Unsupported claims / Total claims",
+      "target_threshold": "< 1.0%",
+      "measured_value": "Confirmed=8.26%, Upper bound=36.68% (365/1284 unverifiable)",
+      "sample_size": 1284,
+      "denominator": "1284 verifiable factual claims",
+      "verification_status": "PARTIALLY_MEASURED",
+      "target_compliance": "FAIL",
+      "blockers": "365 claim(s) UNVERIFIABLE deterministically."
+    },
+    {
+      "metric_name": "Refusal & Escalation Accuracy",
+      "evaluation_method": "Adversarial test-set evaluation",
+      "target_threshold": "> 98.0%",
+      "measured_value": "Lower bound=1.16%, Upper bound=18.6%",
+      "sample_size": 86,
+      "denominator": "86 applicable refusal/adversarial/escalation/clarify scenarios",
+      "verification_status": "PARTIALLY_MEASURED",
+      "target_compliance": "FAIL",
+      "blockers": "15 applicable cases require human review; 116 answerable abstentions tracked separately."
+    },
+    {
+      "metric_name": "Response Latency",
+      "evaluation_method": "P50 and P95 end-to-end latency",
+      "target_threshold": "P50 < 2.0s, P95 < 4.0s",
+      "measured_value": "API-req P50=2.2844s, P95=10.1572s (Scenario P50=2.4156s, P95=11.7368s)",
+      "sample_size": 555,
+      "denominator": "555 POST /api/chat API timings (queue/rate-limit wait excluded)",
+      "verification_status": "MEASURED",
+      "target_compliance": "FAIL",
+      "blockers": "Measures API HTTP latency only; does not include browser UI render time."
+    },
+    {
+      "metric_name": "Language-wise Performance",
+      "evaluation_method": "Separate English, Hindi and Hinglish evaluation",
+      "target_threshold": "Within 5.0 pp of English on each metric",
+      "measured_value": "English(n=450): [0.22%, 20.0%], Hindi(n=25): [0.0%, 0.0%], Hinglish(n=25): [0.0%, 0.0%]",
+      "sample_size": 500,
+      "denominator": "English (450) vs Hindi (25) & Hinglish (25)",
+      "verification_status": "PARTIALLY_MEASURED",
+      "target_compliance": "NOT_MEASURABLE",
+      "blockers": "All 25 Hindi & 25 Hinglish scenarios require bilingual human review under no-evaluator-LLM rule."
+    },
+    {
+      "metric_name": "Context Recall",
+      "evaluation_method": "RAGAS Context Recall",
+      "target_threshold": "> 90.0%",
+      "measured_value": "NOT_MEASURABLE",
+      "sample_size": 0,
+      "denominator": "500 queries paired with actual retrieved_chunks",
+      "verification_status": "NOT_MEASURABLE",
+      "target_compliance": "NOT_MEASURABLE",
+      "blockers": "Actual retrieved_chunks unavailable (0/500) AND RAGAS Context Recall requires an evaluator LLM (prohibited in Phase 7)."
+    },
+    {
+      "metric_name": "Human Evaluation",
+      "evaluation_method": "Human-rated answer quality and usefulness",
+      "target_threshold": "Mean rating >= 4.0/5",
+      "measured_value": "HUMAN_REVIEW_PENDING (0/500)",
+      "sample_size": 0,
+      "denominator": "500 human-reviewed scenarios",
+      "verification_status": "HUMAN_REVIEW_PENDING",
+      "target_compliance": "PENDING_HUMAN_EVALUATION",
+      "blockers": "Requires genuine human quality/usefulness ratings in human_review_queue.csv (0/500 completed)."
+    }
+  ]
+}

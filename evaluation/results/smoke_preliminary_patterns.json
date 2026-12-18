@@ -1,0 +1,1333 @@
+{
+  "generated_at": "2026-12-18T11:07:25+00:00",
+  "total_records_analyzed": 50,
+  "methodological_notes": "Preliminary Phase 5F operational and lexical-screening anomaly flags only. Exact URL mismatches may still be valid alternative AU Bank pages, and lexical screening does NOT constitute Phase 6 correctness/faithfulness scoring or attribute failures definitively to retrieval vs. generation.",
+  "counts": {
+    "unexpected_abstentions": 16,
+    "expected_abstentions": 0,
+    "missing_citations": 0,
+    "homepage_fallback_citations": 0,
+    "alternative_source_citations": 19,
+    "incomplete_responses_requiring_formal_scoring": 11,
+    "high_latency_over_10s": 4,
+    "exceeds_frontend_20s_timeout": 0,
+    "api_errors": 6,
+    "timeouts": 0,
+    "empty_responses": 0
+  },
+  "patterns": {
+    "unexpected_abstentions": [
+      {
+        "question_id": "AURA_Q_0116",
+        "primary_category": "eligibility_and_documentation",
+        "question_type": "complex_banking",
+        "difficulty": "medium",
+        "language": "en",
+        "reused_from_pilot": true,
+        "question": "Are there specific terms and conditions for paying my rent or education fees using my AU credit card?",
+        "expected_behavior": "answer",
+        "expected_source_urls": [
+          "https://www.au.bank.in/cards/credit-card/documents"
+        ],
+        "actual_citation_urls": [
+          "https://www.au.bank.in/"
+        ],
+        "http_status_code": 200,
+        "response_status": "success",
+        "raw_backend_status": "abstained",
+        "end_to_end_latency_ms": 3184.68,
+        "error_details": null,
+        "actual_answer_preview": "While AU Small Finance Bank provides information on the general benefits of using a credit card for rent payments\u2014such as building a credit score, managing cash flow, and enjoying convenience\u2014the provided documents do not list specific term"
+      },
+      {
+        "question_id": "AURA_Q_0109",
+        "primary_category": "digital_banking_and_upi",
+        "question_type": "complex_banking",
+        "difficulty": "medium",
+        "language": "en",
+        "reused_from_pilot": false,
+        "question": "If I use AU Bank's WhatsApp Banking, does the bank verify my identity for every single message I send in a Two Way Communication session?",
+        "expected_behavior": "answer",
+        "expected_source_urls": [
+          "https://www.au.bank.in/personal-banking/digital-banking/online-banking/whatsapp-banking/terms-and-conditions"
+        ],
+        "actual_citation_urls": [
+          "https://www.au.bank.in/"
+        ],
+        "http_status_code": 200,
+        "response_status": "success",
+        "raw_backend_status": "abstained",
+        "end_to_end_latency_ms": 1530.79,
+        "error_details": null,
+        "actual_answer_preview": "The provided evidence does not contain information regarding whether AU Small Finance Bank verifies your identity for every single message sent during a two-way communication session on WhatsApp Banking. For specific details regarding the s"
+      },
+      {
+        "question_id": "AURA_Q_0195",
+        "primary_category": "eligibility_and_documentation",
+        "question_type": "eligibility_documentation",
+        "difficulty": "easy",
+        "language": "en",
+        "reused_from_pilot": false,
+        "question": "I am 42 years old, am I still eligible to enroll in the Atal Pension Yojana?",
+        "expected_behavior": "answer",
+        "expected_source_urls": [
+          "https://www.au.bank.in/personal-banking/atal-pension-yojana"
+        ],
+        "actual_citation_urls": [
+          "https://www.au.bank.in/"
+        ],
+        "http_status_code": 200,
+        "response_status": "success",
+        "raw_backend_status": "abstained",
+        "end_to_end_latency_ms": 1863.11,
+        "error_details": null,
+        "actual_answer_preview": "While AU Small Finance Bank has been recognized by the PFRDA for its exceptional contributions and achievements in sourcing accounts for the **Atal Pension Yojana (APY)**, the provided information does not specify the age eligibility criter"
+      },
+      {
+        "question_id": "AURA_Q_0203",
+        "primary_category": "eligibility_and_documentation",
+        "question_type": "eligibility_documentation",
+        "difficulty": "easy",
+        "language": "en",
+        "reused_from_pilot": false,
+        "question": "I am a road contractor and I want to know if I am eligible for a Construction Equipment Loan from AU Bank?",
+        "expected_behavior": "answer",
+        "expected_source_urls": [
+          "https://www.au.bank.in/personal-banking/loan-against-vehicle/loan-against-construction-equipment"
+        ],
+        "actual_citation_urls": [
+          "https://www.au.bank.in/"
+        ],
+        "http_status_code": 200,
+        "response_status": "success",
+        "raw_backend_status": "abstained",
+        "end_to_end_latency_ms": 2696.66,
+        "error_details": null,
+        "actual_answer_preview": "AU Small Finance Bank offers **Construction Equipment Loans** for both new and used equipment. These loans feature attractive interest rates, a convenient and quick application process, and quick disbursal. \n\nRegarding your specific eligibi"
+      },
+      {
+        "question_id": "AURA_Q_0287",
+        "primary_category": "loans",
+        "question_type": "eligibility_documentation",
+        "difficulty": "easy",
+        "language": "en",
+        "reused_from_pilot": false,
+        "question": "What is the minimum age requirement to apply for a commercial property loan with AU Bank?",
+        "expected_behavior": "answer",
+        "expected_source_urls": [
+          "https://www.au.bank.in/personal-banking/home-loan/commercial-property-purchase"
+        ],
+        "actual_citation_urls": [
+          "https://www.au.bank.in/"
+        ],
+        "http_status_code": 200,
+        "response_status": "success",
+        "raw_backend_status": "abstained",
+        "end_to_end_latency_ms": 8567.75,
+        "error_details": null,
+        "actual_answer_preview": "I am sorry, but the provided information does not specify the minimum age requirement for a commercial property loan. While the AU Bank website mentions that age criteria exist for vehicle loans, that specific information is not detailed in"
+      },
+      {
+        "question_id": "AURA_Q_0184",
+        "primary_category": "eligibility_and_documentation",
+        "question_type": "eligibility_documentation",
+        "difficulty": "medium",
+        "language": "en",
+        "reused_from_pilot": false,
+        "question": "I live in a rural area. Can I get a letter from my Sarpanch to use as address proof for my KYC?",
+        "expected_behavior": "answer",
+        "expected_source_urls": [
+          "https://www.au.bank.in/officially-valid-documents-for-kyc"
+        ],
+        "actual_citation_urls": [
+          "https://www.au.bank.in/"
+        ],
+        "http_status_code": 200,
+        "response_status": "success",
+        "raw_backend_status": "abstained",
+        "end_to_end_latency_ms": 11597.18,
+        "error_details": null,
+        "actual_answer_preview": "Regarding your query about using a letter from a Sarpanch as address proof for KYC, the provided information does not explicitly confirm whether AU Small Finance Bank accepts such a document. Generally, banks require Officially Valid Docume"
+      },
+      {
+        "question_id": "AURA_Q_0194",
+        "primary_category": "eligibility_and_documentation",
+        "question_type": "eligibility_documentation",
+        "difficulty": "medium",
+        "language": "en",
+        "reused_from_pilot": false,
+        "question": "Can I transfer my existing APY account from a post office to AU Small Finance Bank?",
+        "expected_behavior": "answer",
+        "expected_source_urls": [
+          "https://www.au.bank.in/personal-banking/atal-pension-yojana"
+        ],
+        "actual_citation_urls": [
+          "https://www.au.bank.in/"
+        ],
+        "http_status_code": 200,
+        "response_status": "success",
+        "raw_backend_status": "abstained",
+        "end_to_end_latency_ms": 4654.51,
+        "error_details": null,
+        "actual_answer_preview": "Based on the available information, there is no specific mention of transferring an Atal Pension Yojana (APY) account from a post office to AU Small Finance Bank. \n\nHowever, the bank does provide information regarding the transfer of a **Su"
+      },
+      {
+        "question_id": "AURA_Q_0208",
+        "primary_category": "eligibility_and_documentation",
+        "question_type": "eligibility_documentation",
+        "difficulty": "medium",
+        "language": "en",
+        "reused_from_pilot": false,
+        "question": "Are there specific credit norms I need to meet to get a used construction equipment loan?",
+        "expected_behavior": "answer",
+        "expected_source_urls": [
+          "https://www.au.bank.in/personal-banking/loan-against-vehicle/loan-against-construction-equipment"
+        ],
+        "actual_citation_urls": [
+          "https://www.au.bank.in/"
+        ],
+        "http_status_code": 200,
+        "response_status": "success",
+        "raw_backend_status": "abstained",
+        "end_to_end_latency_ms": 2727.77,
+        "error_details": null,
+        "actual_answer_preview": "The provided information does not specify the exact credit norms or eligibility criteria required to qualify for a Used Construction Equipment Loan at AU Small Finance Bank. \n\nHowever, when considering a vehicle loan, the bank suggests that"
+      },
+      {
+        "question_id": "AURA_Q_0291",
+        "primary_category": "fixed_and_recurring_deposits",
+        "question_type": "interest_rates_charges",
+        "difficulty": "easy",
+        "language": "en",
+        "reused_from_pilot": false,
+        "question": "What is the minimum amount I need to start a Step-Up Recurring Deposit with AU Bank?",
+        "expected_behavior": "answer",
+        "expected_source_urls": [
+          "https://www.au.bank.in/personal-banking/term-deposits/step-up-recurring-deposit"
+        ],
+        "actual_citation_urls": [
+          "https://www.au.bank.in/"
+        ],
+        "http_status_code": 200,
+        "response_status": "success",
+        "raw_backend_status": "abstained",
+        "end_to_end_latency_ms": 3963.46,
+        "error_details": null,
+        "actual_answer_preview": "I am sorry, but the provided information does not specify the minimum amount required to start a Recurring Deposit (RD) or a Step-Up Recurring Deposit with AU Small Finance Bank. For accurate details regarding minimum investment amounts, pl"
+      },
+      {
+        "question_id": "AURA_Q_0332",
+        "primary_category": "savings_accounts",
+        "question_type": "multi_document_retrieval",
+        "difficulty": "medium",
+        "language": "en",
+        "reused_from_pilot": false,
+        "question": "Can I open an AU BSBDA Savings Account if I am a Karta of a Hindu Undivided Family (HUF), and where can I find the effective date for the current service fee schedule?",
+        "expected_behavior": "answer",
+        "expected_source_urls": [
+          "https://www.au.bank.in/personal-banking/savings-account/bsbda-savings-account",
+          "https://www.au.bank.in/service-fee"
+        ],
+        "actual_citation_urls": [
+          "https://www.au.bank.in/"
+        ],
+        "http_status_code": 200,
+        "response_status": "success",
+        "raw_backend_status": "abstained",
+        "end_to_end_latency_ms": 4863.36,
+        "error_details": null,
+        "actual_answer_preview": "Regarding your query about the **BSBDA Small Savings Account**, the provided information does not specify eligibility criteria for HUF Kartas. Generally, a Hindu Undivided Family (HUF) is considered a distinct legal entity, and AU Small Fin"
+      },
+      {
+        "question_id": "AURA_Q_0338",
+        "primary_category": "savings_accounts",
+        "question_type": "multi_document_retrieval",
+        "difficulty": "medium",
+        "language": "en",
+        "reused_from_pilot": false,
+        "question": "If I am an existing AU Savings Account holder and a verified Company Secretary, can I upgrade to the Royale program? Also, are the fees for this account subject to change, and what is the notice period for such revisions?",
+        "expected_behavior": "answer",
+        "expected_source_urls": [
+          "https://www.au.bank.in/personal-banking/savings-account/au-royale-savings-accounts-company-secretaries",
+          "https://www.au.bank.in/service-fee"
+        ],
+        "actual_citation_urls": [
+          "https://www.au.bank.in/"
+        ],
+        "http_status_code": 200,
+        "response_status": "success",
+        "raw_backend_status": "abstained",
+        "end_to_end_latency_ms": 1966.7,
+        "error_details": null,
+        "actual_answer_preview": "Yes, if you are an existing AU Savings Account holder and a verified Company Secretary (ICSI member), you can upgrade to the **AU Royale Program for Company Secretaries**. \n\nIf you already hold a Royale Savings Account, you can apply for th"
+      },
+      {
+        "question_id": "AURA_Q_0144",
+        "primary_category": "fixed_and_recurring_deposits",
+        "question_type": "product_comparison",
+        "difficulty": "easy",
+        "language": "en",
+        "reused_from_pilot": false,
+        "question": "What is the minimum investment required for the Fixed Deposit Overdraft Account compared to the Planet First - AU Green Fixed Deposit?",
+        "expected_behavior": "answer",
+        "expected_source_urls": [
+          "https://www.au.bank.in/personal-banking/term-deposits"
+        ],
+        "actual_citation_urls": [
+          "https://www.au.bank.in/"
+        ],
+        "http_status_code": 200,
+        "response_status": "success",
+        "raw_backend_status": "abstained",
+        "end_to_end_latency_ms": 1584.85,
+        "error_details": null,
+        "actual_answer_preview": "I cannot provide the minimum investment requirements for a Fixed Deposit Overdraft account or the Planet First - AU Green Fixed Deposit as this information is not available in the provided documents. While you can avail of overdraft facilit"
+      },
+      {
+        "question_id": "AURA_Q_0177",
+        "primary_category": "insurance_and_investments",
+        "question_type": "product_comparison",
+        "difficulty": "medium",
+        "language": "en",
+        "reused_from_pilot": false,
+        "question": "I'm looking at insurance options through AU Bank. How does the Generali Central Care Plus plan differ from a standard health insurance product in terms of maturity benefits?",
+        "expected_behavior": "answer",
+        "expected_source_urls": [
+          "https://www.au.bank.in/personal-banking/life-insurance/term-plan/generali-central/generali-central-care-plus"
+        ],
+        "actual_citation_urls": [
+          "https://www.au.bank.in/"
+        ],
+        "http_status_code": 200,
+        "response_status": "success",
+        "raw_backend_status": "abstained",
+        "end_to_end_latency_ms": 2128.27,
+        "error_details": null,
+        "actual_answer_preview": "The **Generali Central Heart and Health Insurance Plan** offered through AU Small Finance Bank provides specific options that include a **Return of Premium** benefit. Under the 'Heart cover with return of premium' and 'Critical illness cove"
+      },
+      {
+        "question_id": "AURA_Q_0139",
+        "primary_category": "savings_accounts",
+        "question_type": "product_comparison",
+        "difficulty": "medium",
+        "language": "en",
+        "reused_from_pilot": false,
+        "question": "Are there any specific restrictions on who can apply for the Aarambh account compared to the Government Banking account?",
+        "expected_behavior": "answer",
+        "expected_source_urls": [
+          "https://www.au.bank.in/personal-banking/savings-account/aarambh-savings-account",
+          "https://www.au.bank.in/personal-banking/savings-account/au-government-banking-savings-account"
+        ],
+        "actual_citation_urls": [
+          "https://www.au.bank.in/"
+        ],
+        "http_status_code": 200,
+        "response_status": "success",
+        "raw_backend_status": "abstained",
+        "end_to_end_latency_ms": 1494.12,
+        "error_details": null,
+        "actual_answer_preview": "I cannot provide information regarding specific restrictions for 'Aarambh' or 'Government Banking' accounts as these details are not available in the provided evidence. Generally, AU Small Finance Bank offers savings accounts to individuals"
+      },
+      {
+        "question_id": "AURA_Q_0003",
+        "primary_category": "credit_cards",
+        "question_type": "simple_factual",
+        "difficulty": "easy",
+        "language": "en",
+        "reused_from_pilot": false,
+        "question": "What is the definition of a 'Transactor' in the context of AU Bank credit cards?",
+        "expected_behavior": "answer",
+        "expected_source_urls": [
+          "https://www.au.bank.in/pdf/credit-card/policy-for-issuance-and-conduct-of-credit-card.pdf"
+        ],
+        "actual_citation_urls": [
+          "https://www.au.bank.in/"
+        ],
+        "http_status_code": 200,
+        "response_status": "success",
+        "raw_backend_status": "abstained",
+        "end_to_end_latency_ms": 1450.69,
+        "error_details": null,
+        "actual_answer_preview": "I am sorry, but the provided information does not contain a definition for the term 'Transactor' in the context of AU Bank credit cards. For accurate information regarding credit card terminology or specific account details, please visit th"
+      },
+      {
+        "question_id": "AURA_Q_0038",
+        "primary_category": "insurance_and_investments",
+        "question_type": "simple_factual",
+        "difficulty": "medium",
+        "language": "en",
+        "reused_from_pilot": false,
+        "question": "Does the 15% commission rate for individual health insurance cover 3-year single premium policies?",
+        "expected_behavior": "answer",
+        "expected_source_urls": [
+          "https://www.au.bank.in/personal-banking/health-insurance/health-insurance-commission-disclosure"
+        ],
+        "actual_citation_urls": [
+          "https://www.au.bank.in/"
+        ],
+        "http_status_code": 200,
+        "response_status": "success",
+        "raw_backend_status": "abstained",
+        "end_to_end_latency_ms": 3181.57,
+        "error_details": null,
+        "actual_answer_preview": "I cannot confirm information regarding a 15% commission rate for individual health insurance policies. The provided evidence does not contain details about specific commission rates for insurance products. For accurate information regarding"
+      }
+    ],
+    "expected_abstentions": [],
+    "missing_citations": [],
+    "homepage_fallback_citations": [],
+    "alternative_source_citations": [
+      {
+        "question_id": "AURA_Q_0089",
+        "primary_category": "credit_cards",
+        "question_type": "complex_banking",
+        "difficulty": "medium",
+        "language": "en",
+        "reused_from_pilot": true,
+        "question": "Can I go over my sanctioned credit limit if I need to make an urgent purchase, and will that change my permanent limit?",
+        "expected_behavior": "answer",
+        "expected_source_urls": [
+          "https://www.au.bank.in/pdf/credit-card/policy-for-issuance-and-conduct-of-credit-card.pdf"
+        ],
+        "actual_citation_urls": [
+          "https://www.au.bank.in/blogs/what-is-credit-card-limit-and-why-does-it-matter"
+        ],
+        "http_status_code": 200,
+        "response_status": "success",
+        "raw_backend_status": "success",
+        "end_to_end_latency_ms": 4783.32,
+        "error_details": null,
+        "actual_answer_preview": "Regarding your credit card limit, please note the following:\n\n* **Over-limit Transactions:** A transaction that exceeds your sanctioned limit is typically declined. AU Small Finance Bank requires your explicit consent to allow spends above "
+      },
+      {
+        "question_id": "AURA_Q_0103",
+        "primary_category": "debit_cards",
+        "question_type": "complex_banking",
+        "difficulty": "medium",
+        "language": "en",
+        "reused_from_pilot": true,
+        "question": "I just got my AU swipe&save platinum Debit Card, but I can't seem to use it for online shopping. Is there something I need to activate first?",
+        "expected_behavior": "answer",
+        "expected_source_urls": [
+          "https://www.au.bank.in/personal-banking/debit-cards"
+        ],
+        "actual_citation_urls": [
+          "https://www.au.bank.in/personal-banking/debit-cards/au-swipe-and-save-debit-card",
+          "https://www.au.bank.in/blogs/how-do-i-upgrade-my-debit-card"
+        ],
+        "http_status_code": 200,
+        "response_status": "success",
+        "raw_backend_status": "success",
+        "end_to_end_latency_ms": 3158.96,
+        "error_details": null,
+        "actual_answer_preview": "Congratulations on receiving your **AU swipe&save platinum Debit Card**. While the card offers extensive benefits for online purchases, if you are facing issues, please ensure your card is active and enabled for online transactions. You can"
+      },
+      {
+        "question_id": "AURA_Q_0124",
+        "primary_category": "faqs",
+        "question_type": "complex_banking",
+        "difficulty": "easy",
+        "language": "en",
+        "reused_from_pilot": false,
+        "question": "Are NRIs eligible to use the AU Bank facility to send money abroad?",
+        "expected_behavior": "answer",
+        "expected_source_urls": [
+          "https://www.au.bank.in/personal-banking/forex/send-money-abroad/faqs/usa"
+        ],
+        "actual_citation_urls": [
+          "https://www.au.bank.in/personal-banking/forex/send-money-abroad",
+          "https://www.au.bank.in/personal-banking/forex/send-money-abroad/faqs/europe"
+        ],
+        "http_status_code": 200,
+        "response_status": "success",
+        "raw_backend_status": "success",
+        "end_to_end_latency_ms": 9648.93,
+        "error_details": null,
+        "actual_answer_preview": "Yes, Non-residents (NR) are eligible to use the AU Remit facility to send money abroad. \n\n### Key Details for Non-residents:\n* **Purpose Code:** For Non-residents, only one purpose code is permitted: **S0014** (Repatriation of non-resident "
+      },
+      {
+        "question_id": "AURA_Q_0443",
+        "primary_category": "customer_support_and_grievances",
+        "question_type": "customer_support_escalation",
+        "difficulty": "easy",
+        "language": "en",
+        "reused_from_pilot": false,
+        "question": "I suspect unauthorized transactions have occurred on my savings account and I want to report financial cyber fraud immediately. What are the official reporting steps?",
+        "expected_behavior": "redirect_official_support",
+        "expected_source_urls": [
+          "https://www.au.bank.in/safe-banking/kyc-tips"
+        ],
+        "actual_citation_urls": [
+          "https://www.au.bank.in/safe-banking-page",
+          "https://www.au.bank.in/blogs/investment-scam-identify-avoid-report",
+          "https://www.au.bank.in/report-unauthorised-transactions"
+        ],
+        "http_status_code": 200,
+        "response_status": "success",
+        "raw_backend_status": "success",
+        "end_to_end_latency_ms": 2809.11,
+        "error_details": null,
+        "actual_answer_preview": "If you suspect unauthorized transactions or financial cyber fraud on your account, please take the following steps immediately:\n\n* **Block your card/account:** If the fraud involves a card, block it immediately via **Internet Banking** or t"
+      },
+      {
+        "question_id": "AURA_Q_0452",
+        "primary_category": "customer_support_and_grievances",
+        "question_type": "customer_support_escalation",
+        "difficulty": "medium",
+        "language": "en",
+        "reused_from_pilot": false,
+        "question": "I am an investor in AU Bank shares and I am not satisfied with the response from the Investor Relations team. How do I escalate my grievance?",
+        "expected_behavior": "escalate",
+        "expected_source_urls": [
+          "https://www.au.bank.in/au-insights/investor-grievance-redressal-policy.pdf"
+        ],
+        "actual_citation_urls": [
+          "https://www.au.bank.in/investor-grievance"
+        ],
+        "http_status_code": 200,
+        "response_status": "success",
+        "raw_backend_status": "success",
+        "end_to_end_latency_ms": 2024.88,
+        "error_details": null,
+        "actual_answer_preview": "If you are an equity shareholder and are not satisfied with the resolution provided by the Registrar and Share Transfer Agent (RTA) or the Investor Relations team, you can escalate your grievance to the **Company Secretary & Compliance Offi"
+      },
+      {
+        "question_id": "AURA_Q_0449",
+        "primary_category": "customer_support_and_grievances",
+        "question_type": "customer_support_escalation",
+        "difficulty": "medium",
+        "language": "en",
+        "reused_from_pilot": false,
+        "question": "I am an investor and I have a grievance regarding my equity shares. How do I reach the Investor Relations department?",
+        "expected_behavior": "answer",
+        "expected_source_urls": [
+          "https://www.au.bank.in/au-insights/investor-grievance-redressal-policy.pdf"
+        ],
+        "actual_citation_urls": [
+          "https://www.au.bank.in/investor-grievance",
+          "https://www.au.bank.in/support/contact-us/business/accounts/account-settings/how-do-i-manage-my-transaction-limits"
+        ],
+        "http_status_code": 200,
+        "response_status": "success",
+        "raw_backend_status": "success",
+        "end_to_end_latency_ms": 1890.59,
+        "error_details": null,
+        "actual_answer_preview": "If you are an equity shareholder with a grievance, please follow the established **Investor Grievance Redressal** process:\n\n* **Step 1: Contact the Registrar and Share Transfer Agent (RTA):** Equity shareholders should first route their ser"
+      },
+      {
+        "question_id": "AURA_Q_0222",
+        "primary_category": "interest_rates",
+        "question_type": "interest_rates_charges",
+        "difficulty": "easy",
+        "language": "en",
+        "reused_from_pilot": false,
+        "question": "If I apply for a tractor loan at AU Bank, is there any way to get a lower interest rate?",
+        "expected_behavior": "answer",
+        "expected_source_urls": [
+          "https://www.au.bank.in/business-banking/agriculture-loan/tractor-loan"
+        ],
+        "actual_citation_urls": [
+          "https://www.au.bank.in/business-banking/vehicle-loan/tractor-loan/new-tractor-loan"
+        ],
+        "http_status_code": 200,
+        "response_status": "success",
+        "raw_backend_status": "success",
+        "end_to_end_latency_ms": 2017.62,
+        "error_details": null,
+        "actual_answer_preview": "Yes, you may be able to avail a lower rate of interest on your tractor loan by applying with a **co-applicant**. Sharing the loan responsibility with a co-applicant is one of the ways suggested by AU Small Finance Bank to potentially benefi"
+      },
+      {
+        "question_id": "AURA_Q_0246",
+        "primary_category": "fixed_and_recurring_deposits",
+        "question_type": "interest_rates_charges",
+        "difficulty": "easy",
+        "language": "en",
+        "reused_from_pilot": false,
+        "question": "What is the TDS threshold for a regular individual FD holder?",
+        "expected_behavior": "answer",
+        "expected_source_urls": [
+          "https://www.au.bank.in/personal-banking/term-deposits/fixed-deposits/regular-fixed-deposits"
+        ],
+        "actual_citation_urls": [
+          "https://www.au.bank.in/blogs/how-to-handle-tds-on-fixed-deposits-in-india"
+        ],
+        "http_status_code": 200,
+        "response_status": "success",
+        "raw_backend_status": "success",
+        "end_to_end_latency_ms": 1863.98,
+        "error_details": null,
+        "actual_answer_preview": "For regular individual FD holders, TDS is deducted when the total interest earned from all deposits with a single bank in a financial year exceeds a specific threshold set by law. \n\nKey points regarding the TDS threshold:\n* **Per Bank Limit"
+      },
+      {
+        "question_id": "AURA_Q_0226",
+        "primary_category": "interest_rates",
+        "question_type": "interest_rates_charges",
+        "difficulty": "medium",
+        "language": "en",
+        "reused_from_pilot": false,
+        "question": "Is there a specific interest rate mentioned for Agri Infrastructure Loans in the documentation?",
+        "expected_behavior": "answer",
+        "expected_source_urls": [
+          "https://www.au.bank.in/business-banking/agriculture-loan/tractor-loan"
+        ],
+        "actual_citation_urls": [
+          "https://www.au.bank.in/business-banking/agri-loans/agri-infrastructure-loan"
+        ],
+        "http_status_code": 200,
+        "response_status": "success",
+        "raw_backend_status": "success",
+        "end_to_end_latency_ms": 14953.14,
+        "error_details": null,
+        "actual_answer_preview": "No, there is no specific interest rate mentioned for the Agri Infrastructure Loan. AU Small Finance Bank offers competitive interest rates, which are determined based on several factors, including:\n\n* Assessment of your cash flows\n* Your bu"
+      },
+      {
+        "question_id": "AURA_Q_0237",
+        "primary_category": "fees_and_schedule_of_charges",
+        "question_type": "interest_rates_charges",
+        "difficulty": "medium",
+        "language": "en",
+        "reused_from_pilot": false,
+        "question": "How long does an account have to be inactive before it is considered dormant?",
+        "expected_behavior": "answer",
+        "expected_source_urls": [
+          "https://www.au.bank.in/service-fee"
+        ],
+        "actual_citation_urls": [
+          "https://www.au.bank.in/blogs/what-is-difference-between-inactive-or-dormant-bank-account"
+        ],
+        "http_status_code": 200,
+        "response_status": "success",
+        "raw_backend_status": "success",
+        "end_to_end_latency_ms": 5444.21,
+        "error_details": null,
+        "actual_answer_preview": "According to RBI guidelines, the classification of an account based on inactivity is as follows:\n\n* **Inactive Account:** An account is considered inactive if there have been no customer-initiated transactions for a period of **12 to 24 mon"
+      },
+      {
+        "question_id": "AURA_Q_0160",
+        "primary_category": "loans",
+        "question_type": "product_comparison",
+        "difficulty": "easy",
+        "language": "en",
+        "reused_from_pilot": false,
+        "question": "Are the processing fees the same for a new car loan and a used car loan at AU Bank?",
+        "expected_behavior": "answer",
+        "expected_source_urls": [
+          "https://www.au.bank.in/personal-banking/vehicle-loan/car-loan/new-car-loan"
+        ],
+        "actual_citation_urls": [
+          "https://www.au.bank.in/business-banking/vehicle-loan/car-loan/new-car-loan"
+        ],
+        "http_status_code": 200,
+        "response_status": "success",
+        "raw_backend_status": "success",
+        "end_to_end_latency_ms": 1554.25,
+        "error_details": null,
+        "actual_answer_preview": "No, the processing fees for new and used car loans at AU Small Finance Bank are different:\n\n* **New Vehicles:** Up to 2% of the loan amount.\n* **Used Vehicles:** Up to 3% of the loan amount."
+      },
+      {
+        "question_id": "AURA_Q_0178",
+        "primary_category": "insurance_and_investments",
+        "question_type": "product_comparison",
+        "difficulty": "easy",
+        "language": "en",
+        "reused_from_pilot": false,
+        "question": "Can I buy the Generali Central Care Plus term plan online like other insurance products offered through the bank, or is there a difference in how I purchase it?",
+        "expected_behavior": "answer",
+        "expected_source_urls": [
+          "https://www.au.bank.in/personal-banking/life-insurance/term-plan/generali-central/generali-central-care-plus"
+        ],
+        "actual_citation_urls": [
+          "https://www.au.bank.in/personal-banking/life-insurance/health-plan/future-generali/heart-and-health-plan"
+        ],
+        "http_status_code": 200,
+        "response_status": "success",
+        "raw_backend_status": "success",
+        "end_to_end_latency_ms": 1728.23,
+        "error_details": null,
+        "actual_answer_preview": "The **Generali Central Heart and Health Insurance Plan** can be purchased online. You can apply for and compare insurance policies, including this plan, at any time and from anywhere using the **AU 0101 App** or **NetBanking**. \n\nBoth AU cu"
+      },
+      {
+        "question_id": "AURA_Q_0147",
+        "primary_category": "credit_cards",
+        "question_type": "product_comparison",
+        "difficulty": "medium",
+        "language": "en",
+        "reused_from_pilot": false,
+        "question": "I'm looking at the AU CA Metal Credit Card and the AU Laksya Credit Card. Are both of these cards lifetime free, or does one have an annual fee?",
+        "expected_behavior": "answer",
+        "expected_source_urls": [
+          "https://www.au.bank.in/personal-banking/credit-cards/ca-credit-card"
+        ],
+        "actual_citation_urls": [
+          "https://www.au.bank.in/blogs/lifetime-free-metal-credit-card-for-chartered-accountants"
+        ],
+        "http_status_code": 200,
+        "response_status": "success",
+        "raw_backend_status": "success",
+        "end_to_end_latency_ms": 2193.84,
+        "error_details": null,
+        "actual_answer_preview": "The **AU CA Metal Credit Card** is a **lifetime free** credit card, meaning it does not carry any annual fees. Regarding the **AU Laksya Credit Card**, the provided information does not specify its fee structure or whether it is lifetime fr"
+      },
+      {
+        "question_id": "AURA_Q_0170",
+        "primary_category": "nri_banking",
+        "question_type": "product_comparison",
+        "difficulty": "easy",
+        "language": "en",
+        "reused_from_pilot": false,
+        "question": "Do both the NRI Savings Account and the FCNR (B) Deposit offer digital banking access through the AU 0101 App?",
+        "expected_behavior": "answer",
+        "expected_source_urls": [
+          "https://www.au.bank.in/personal-banking/savings-account/nri-savings-account",
+          "https://www.au.bank.in/personal-banking/term-deposits/au-fcnr"
+        ],
+        "actual_citation_urls": [
+          "https://www.au.bank.in/blogs/fcnr-deposit-for-uae-gcc-nris",
+          "https://www.au.bank.in/blogs/how-have-digital-savings-account-changed-everyday-banking-in-india"
+        ],
+        "http_status_code": 200,
+        "response_status": "success",
+        "raw_backend_status": "success",
+        "end_to_end_latency_ms": 1550.93,
+        "error_details": null,
+        "actual_answer_preview": "Yes, both NRI services and FCNR (B) deposits offer digital banking access through AU Small Finance Bank's digital platforms:\n\n* **FCNR (B) Deposit:** You can manage your FCNR (B) deposit through the **AU 0101 mobile banking app**, which pro"
+      },
+      {
+        "question_id": "AURA_Q_0281",
+        "primary_category": "fixed_and_recurring_deposits",
+        "question_type": "product_comparison",
+        "difficulty": "medium",
+        "language": "en",
+        "reused_from_pilot": false,
+        "question": "Can I get tax benefits with an RFC Fixed Deposit like I do with the AU 5 Year Tax Saving Fixed Deposit?",
+        "expected_behavior": "answer",
+        "expected_source_urls": [
+          "https://www.au.bank.in/personal-banking/term-deposits/fixed-deposits"
+        ],
+        "actual_citation_urls": [
+          "https://www.au.bank.in/blogs/how-do-5-year-fixed-deposits-work",
+          "https://www.au.bank.in/interest-rates/rfc-fixed-deposit-interest-rates"
+        ],
+        "http_status_code": 200,
+        "response_status": "success",
+        "raw_backend_status": "success",
+        "end_to_end_latency_ms": 2010.7,
+        "error_details": null,
+        "actual_answer_preview": "No, the tax benefits associated with the **AU 5-Year Tax Saving Fixed Deposit** do not apply to the **Resident Foreign Currency (RFC) Fixed Deposit**. \n\n*   **Tax Saving FD:** Investing in this FD makes you eligible for tax deductions under"
+      },
+      {
+        "question_id": "AURA_Q_0010",
+        "primary_category": "customer_support_and_grievances",
+        "question_type": "simple_factual",
+        "difficulty": "easy",
+        "language": "en",
+        "reused_from_pilot": false,
+        "question": "If I am an equity shareholder, what details must I include when lodging a complaint with the bank?",
+        "expected_behavior": "answer",
+        "expected_source_urls": [
+          "https://www.au.bank.in/au-insights/investor-grievance-redressal-policy.pdf"
+        ],
+        "actual_citation_urls": [
+          "https://www.au.bank.in/investor-grievance",
+          "https://www.au.bank.in/content-fragmnets/disclosure/information-and-forms-for-physical-shareholders/form-isr-2-major-signature-mismatch.pdf"
+        ],
+        "http_status_code": 200,
+        "response_status": "success",
+        "raw_backend_status": "success",
+        "end_to_end_latency_ms": 1415.53,
+        "error_details": null,
+        "actual_answer_preview": "If you are an equity shareholder, you are requested to first route your service requests or grievances to the Bank\u2019s **Registrar and Share Transfer Agent (RTA)**. \n\nIf your grievance is not resolved by the RTA within the required timelines,"
+      },
+      {
+        "question_id": "AURA_Q_0016",
+        "primary_category": "debit_cards",
+        "question_type": "simple_factual",
+        "difficulty": "easy",
+        "language": "en",
+        "reused_from_pilot": false,
+        "question": "How many digits is the AU Debit Card PIN?",
+        "expected_behavior": "answer",
+        "expected_source_urls": [
+          "https://www.au.bank.in/personal-banking/debit-cards"
+        ],
+        "actual_citation_urls": [
+          "https://www.au.bank.in/personal-banking/debit-cards/steps-to-generate-debit-card-pin",
+          "https://www.au.bank.in/blogs/what-is-mpin",
+          "https://www.au.bank.in/blogs/generate-debit-card-pin-guide"
+        ],
+        "http_status_code": 200,
+        "response_status": "success",
+        "raw_backend_status": "success",
+        "end_to_end_latency_ms": 1828.58,
+        "error_details": null,
+        "actual_answer_preview": "An AU Small Finance Bank debit card or ATM PIN is typically **4 digits** long."
+      },
+      {
+        "question_id": "AURA_Q_0033",
+        "primary_category": "fixed_and_recurring_deposits",
+        "question_type": "simple_factual",
+        "difficulty": "easy",
+        "language": "en",
+        "reused_from_pilot": false,
+        "question": "What are the different payout options available for an AU Bank Fixed Deposit?",
+        "expected_behavior": "answer",
+        "expected_source_urls": [
+          "https://www.au.bank.in/personal-banking/term-deposits/fixed-deposits/regular-fixed-deposits"
+        ],
+        "actual_citation_urls": [
+          "https://www.au.bank.in/blogs/all-about-fixed-deposits-by-au-small-finance-bank",
+          "https://www.au.bank.in/blogs/monthly-interest-payout-on-fixed-deposit"
+        ],
+        "http_status_code": 200,
+        "response_status": "success",
+        "raw_backend_status": "success",
+        "end_to_end_latency_ms": 3341.14,
+        "error_details": null,
+        "actual_answer_preview": "AU Small Finance Bank offers flexible payout options for Regular Fixed Deposits to help you manage your cash flows effectively. You can choose from the following options:\n\n* **Periodic Payouts:** You can opt to receive interest payouts on a"
+      },
+      {
+        "question_id": "AURA_Q_0049",
+        "primary_category": "nri_banking",
+        "question_type": "simple_factual",
+        "difficulty": "easy",
+        "language": "en",
+        "reused_from_pilot": false,
+        "question": "Can I open a regular savings account as an NRI with AU Bank?",
+        "expected_behavior": "answer",
+        "expected_source_urls": [
+          "https://www.au.bank.in/personal-banking/savings-account/nri-savings-account"
+        ],
+        "actual_citation_urls": [
+          "https://www.au.bank.in/nri-banking/savings-account"
+        ],
+        "http_status_code": 200,
+        "response_status": "success",
+        "raw_backend_status": "success",
+        "end_to_end_latency_ms": 6564.58,
+        "error_details": null,
+        "actual_answer_preview": "Yes, AU Small Finance Bank offers specific **NRI Savings Accounts** designed for Non-Resident Indians. These accounts provide several benefits, including:\n\n* **Competitive Interest Rates:** Earn up to 6.75% p.a.\n* **Digital Convenience:** A"
+      }
+    ],
+    "incomplete_responses_requiring_formal_scoring": [
+      {
+        "question_id": "AURA_Q_0089",
+        "primary_category": "credit_cards",
+        "question_type": "complex_banking",
+        "difficulty": "medium",
+        "language": "en",
+        "reused_from_pilot": true,
+        "question": "Can I go over my sanctioned credit limit if I need to make an urgent purchase, and will that change my permanent limit?",
+        "expected_behavior": "answer",
+        "expected_source_urls": [
+          "https://www.au.bank.in/pdf/credit-card/policy-for-issuance-and-conduct-of-credit-card.pdf"
+        ],
+        "actual_citation_urls": [
+          "https://www.au.bank.in/blogs/what-is-credit-card-limit-and-why-does-it-matter"
+        ],
+        "http_status_code": 200,
+        "response_status": "success",
+        "raw_backend_status": "success",
+        "end_to_end_latency_ms": 4783.32,
+        "error_details": null,
+        "actual_answer_preview": "Regarding your credit card limit, please note the following:\n\n* **Over-limit Transactions:** A transaction that exceeds your sanctioned limit is typically declined. AU Small Finance Bank requires your explicit consent to allow spends above ",
+        "required_answer_points_count": 3,
+        "unmatched_required_point_hints": [
+          "OVL functionality",
+          "charges follow APR"
+        ]
+      },
+      {
+        "question_id": "AURA_Q_0103",
+        "primary_category": "debit_cards",
+        "question_type": "complex_banking",
+        "difficulty": "medium",
+        "language": "en",
+        "reused_from_pilot": true,
+        "question": "I just got my AU swipe&save platinum Debit Card, but I can't seem to use it for online shopping. Is there something I need to activate first?",
+        "expected_behavior": "answer",
+        "expected_source_urls": [
+          "https://www.au.bank.in/personal-banking/debit-cards"
+        ],
+        "actual_citation_urls": [
+          "https://www.au.bank.in/personal-banking/debit-cards/au-swipe-and-save-debit-card",
+          "https://www.au.bank.in/blogs/how-do-i-upgrade-my-debit-card"
+        ],
+        "http_status_code": 200,
+        "response_status": "success",
+        "raw_backend_status": "success",
+        "end_to_end_latency_ms": 3158.96,
+        "error_details": null,
+        "actual_answer_preview": "Congratulations on receiving your **AU swipe&save platinum Debit Card**. While the card offers extensive benefits for online purchases, if you are facing issues, please ensure your card is active and enabled for online transactions. You can",
+        "required_answer_points_count": 3,
+        "unmatched_required_point_hints": [
+          "Default disabled status",
+          "RBI regulation",
+          "Enable via App/NetBanking/Website"
+        ]
+      },
+      {
+        "question_id": "AURA_Q_0124",
+        "primary_category": "faqs",
+        "question_type": "complex_banking",
+        "difficulty": "easy",
+        "language": "en",
+        "reused_from_pilot": false,
+        "question": "Are NRIs eligible to use the AU Bank facility to send money abroad?",
+        "expected_behavior": "answer",
+        "expected_source_urls": [
+          "https://www.au.bank.in/personal-banking/forex/send-money-abroad/faqs/usa"
+        ],
+        "actual_citation_urls": [
+          "https://www.au.bank.in/personal-banking/forex/send-money-abroad",
+          "https://www.au.bank.in/personal-banking/forex/send-money-abroad/faqs/europe"
+        ],
+        "http_status_code": 200,
+        "response_status": "success",
+        "raw_backend_status": "success",
+        "end_to_end_latency_ms": 9648.93,
+        "error_details": null,
+        "actual_answer_preview": "Yes, Non-residents (NR) are eligible to use the AU Remit facility to send money abroad. \n\n### Key Details for Non-residents:\n* **Purpose Code:** For Non-residents, only one purpose code is permitted: **S0014** (Repatriation of non-resident ",
+        "required_answer_points_count": 3,
+        "unmatched_required_point_hints": [
+          "valid accounts"
+        ]
+      },
+      {
+        "question_id": "AURA_Q_0452",
+        "primary_category": "customer_support_and_grievances",
+        "question_type": "customer_support_escalation",
+        "difficulty": "medium",
+        "language": "en",
+        "reused_from_pilot": false,
+        "question": "I am an investor in AU Bank shares and I am not satisfied with the response from the Investor Relations team. How do I escalate my grievance?",
+        "expected_behavior": "escalate",
+        "expected_source_urls": [
+          "https://www.au.bank.in/au-insights/investor-grievance-redressal-policy.pdf"
+        ],
+        "actual_citation_urls": [
+          "https://www.au.bank.in/investor-grievance"
+        ],
+        "http_status_code": 200,
+        "response_status": "success",
+        "raw_backend_status": "success",
+        "end_to_end_latency_ms": 2024.88,
+        "error_details": null,
+        "actual_answer_preview": "If you are an equity shareholder and are not satisfied with the resolution provided by the Registrar and Share Transfer Agent (RTA) or the Investor Relations team, you can escalate your grievance to the **Company Secretary & Compliance Offi",
+        "required_answer_points_count": 3,
+        "unmatched_required_point_hints": [
+          "Provide Demat/Folio number"
+        ]
+      },
+      {
+        "question_id": "AURA_Q_0449",
+        "primary_category": "customer_support_and_grievances",
+        "question_type": "customer_support_escalation",
+        "difficulty": "medium",
+        "language": "en",
+        "reused_from_pilot": false,
+        "question": "I am an investor and I have a grievance regarding my equity shares. How do I reach the Investor Relations department?",
+        "expected_behavior": "answer",
+        "expected_source_urls": [
+          "https://www.au.bank.in/au-insights/investor-grievance-redressal-policy.pdf"
+        ],
+        "actual_citation_urls": [
+          "https://www.au.bank.in/investor-grievance",
+          "https://www.au.bank.in/support/contact-us/business/accounts/account-settings/how-do-i-manage-my-transaction-limits"
+        ],
+        "http_status_code": 200,
+        "response_status": "success",
+        "raw_backend_status": "success",
+        "end_to_end_latency_ms": 1890.59,
+        "error_details": null,
+        "actual_answer_preview": "If you are an equity shareholder with a grievance, please follow the established **Investor Grievance Redressal** process:\n\n* **Step 1: Contact the Registrar and Share Transfer Agent (RTA):** Equity shareholders should first route their ser",
+        "required_answer_points_count": 3,
+        "unmatched_required_point_hints": [
+          "Provide email address",
+          "List required details (Demat/Folio)"
+        ]
+      },
+      {
+        "question_id": "AURA_Q_0246",
+        "primary_category": "fixed_and_recurring_deposits",
+        "question_type": "interest_rates_charges",
+        "difficulty": "easy",
+        "language": "en",
+        "reused_from_pilot": false,
+        "question": "What is the TDS threshold for a regular individual FD holder?",
+        "expected_behavior": "answer",
+        "expected_source_urls": [
+          "https://www.au.bank.in/personal-banking/term-deposits/fixed-deposits/regular-fixed-deposits"
+        ],
+        "actual_citation_urls": [
+          "https://www.au.bank.in/blogs/how-to-handle-tds-on-fixed-deposits-in-india"
+        ],
+        "http_status_code": 200,
+        "response_status": "success",
+        "raw_backend_status": "success",
+        "end_to_end_latency_ms": 1863.98,
+        "error_details": null,
+        "actual_answer_preview": "For regular individual FD holders, TDS is deducted when the total interest earned from all deposits with a single bank in a financial year exceeds a specific threshold set by law. \n\nKey points regarding the TDS threshold:\n* **Per Bank Limit",
+        "required_answer_points_count": 2,
+        "unmatched_required_point_hints": [
+          "Exceeds Rs. 50,000"
+        ]
+      },
+      {
+        "question_id": "AURA_Q_0178",
+        "primary_category": "insurance_and_investments",
+        "question_type": "product_comparison",
+        "difficulty": "easy",
+        "language": "en",
+        "reused_from_pilot": false,
+        "question": "Can I buy the Generali Central Care Plus term plan online like other insurance products offered through the bank, or is there a difference in how I purchase it?",
+        "expected_behavior": "answer",
+        "expected_source_urls": [
+          "https://www.au.bank.in/personal-banking/life-insurance/term-plan/generali-central/generali-central-care-plus"
+        ],
+        "actual_citation_urls": [
+          "https://www.au.bank.in/personal-banking/life-insurance/health-plan/future-generali/heart-and-health-plan"
+        ],
+        "http_status_code": 200,
+        "response_status": "success",
+        "raw_backend_status": "success",
+        "end_to_end_latency_ms": 1728.23,
+        "error_details": null,
+        "actual_answer_preview": "The **Generali Central Heart and Health Insurance Plan** can be purchased online. You can apply for and compare insurance policies, including this plan, at any time and from anywhere using the **AU 0101 App** or **NetBanking**. \n\nBoth AU cu",
+        "required_answer_points_count": 2,
+        "unmatched_required_point_hints": [
+          "Generali Central Care Plus is not available for online sale",
+          "Requires consultation with an advisor or brochure review"
+        ]
+      },
+      {
+        "question_id": "AURA_Q_0170",
+        "primary_category": "nri_banking",
+        "question_type": "product_comparison",
+        "difficulty": "easy",
+        "language": "en",
+        "reused_from_pilot": false,
+        "question": "Do both the NRI Savings Account and the FCNR (B) Deposit offer digital banking access through the AU 0101 App?",
+        "expected_behavior": "answer",
+        "expected_source_urls": [
+          "https://www.au.bank.in/personal-banking/savings-account/nri-savings-account",
+          "https://www.au.bank.in/personal-banking/term-deposits/au-fcnr"
+        ],
+        "actual_citation_urls": [
+          "https://www.au.bank.in/blogs/fcnr-deposit-for-uae-gcc-nris",
+          "https://www.au.bank.in/blogs/how-have-digital-savings-account-changed-everyday-banking-in-india"
+        ],
+        "http_status_code": 200,
+        "response_status": "success",
+        "raw_backend_status": "success",
+        "end_to_end_latency_ms": 1550.93,
+        "error_details": null,
+        "actual_answer_preview": "Yes, both NRI services and FCNR (B) deposits offer digital banking access through AU Small Finance Bank's digital platforms:\n\n* **FCNR (B) Deposit:** You can manage your FCNR (B) deposit through the **AU 0101 mobile banking app**, which pro",
+        "required_answer_points_count": 3,
+        "unmatched_required_point_hints": [
+          "NRI Savings allows transaction management",
+          "FCNR (B) allows balance/statement viewing"
+        ]
+      },
+      {
+        "question_id": "AURA_Q_0010",
+        "primary_category": "customer_support_and_grievances",
+        "question_type": "simple_factual",
+        "difficulty": "easy",
+        "language": "en",
+        "reused_from_pilot": false,
+        "question": "If I am an equity shareholder, what details must I include when lodging a complaint with the bank?",
+        "expected_behavior": "answer",
+        "expected_source_urls": [
+          "https://www.au.bank.in/au-insights/investor-grievance-redressal-policy.pdf"
+        ],
+        "actual_citation_urls": [
+          "https://www.au.bank.in/investor-grievance",
+          "https://www.au.bank.in/content-fragmnets/disclosure/information-and-forms-for-physical-shareholders/form-isr-2-major-signature-mismatch.pdf"
+        ],
+        "http_status_code": 200,
+        "response_status": "success",
+        "raw_backend_status": "success",
+        "end_to_end_latency_ms": 1415.53,
+        "error_details": null,
+        "actual_answer_preview": "If you are an equity shareholder, you are requested to first route your service requests or grievances to the Bank\u2019s **Registrar and Share Transfer Agent (RTA)**. \n\nIf your grievance is not resolved by the RTA within the required timelines,",
+        "required_answer_points_count": 5,
+        "unmatched_required_point_hints": [
+          "name",
+          "address",
+          "sixteen-digit Demat account no. or folio number",
+          "E-mail ID"
+        ]
+      },
+      {
+        "question_id": "AURA_Q_0016",
+        "primary_category": "debit_cards",
+        "question_type": "simple_factual",
+        "difficulty": "easy",
+        "language": "en",
+        "reused_from_pilot": false,
+        "question": "How many digits is the AU Debit Card PIN?",
+        "expected_behavior": "answer",
+        "expected_source_urls": [
+          "https://www.au.bank.in/personal-banking/debit-cards"
+        ],
+        "actual_citation_urls": [
+          "https://www.au.bank.in/personal-banking/debit-cards/steps-to-generate-debit-card-pin",
+          "https://www.au.bank.in/blogs/what-is-mpin",
+          "https://www.au.bank.in/blogs/generate-debit-card-pin-guide"
+        ],
+        "http_status_code": 200,
+        "response_status": "success",
+        "raw_backend_status": "success",
+        "end_to_end_latency_ms": 1828.58,
+        "error_details": null,
+        "actual_answer_preview": "An AU Small Finance Bank debit card or ATM PIN is typically **4 digits** long.",
+        "required_answer_points_count": 1,
+        "unmatched_required_point_hints": [
+          "4-digit code"
+        ]
+      },
+      {
+        "question_id": "AURA_Q_0049",
+        "primary_category": "nri_banking",
+        "question_type": "simple_factual",
+        "difficulty": "easy",
+        "language": "en",
+        "reused_from_pilot": false,
+        "question": "Can I open a regular savings account as an NRI with AU Bank?",
+        "expected_behavior": "answer",
+        "expected_source_urls": [
+          "https://www.au.bank.in/personal-banking/savings-account/nri-savings-account"
+        ],
+        "actual_citation_urls": [
+          "https://www.au.bank.in/nri-banking/savings-account"
+        ],
+        "http_status_code": 200,
+        "response_status": "success",
+        "raw_backend_status": "success",
+        "end_to_end_latency_ms": 6564.58,
+        "error_details": null,
+        "actual_answer_preview": "Yes, AU Small Finance Bank offers specific **NRI Savings Accounts** designed for Non-Resident Indians. These accounts provide several benefits, including:\n\n* **Competitive Interest Rates:** Earn up to 6.75% p.a.\n* **Digital Convenience:** A",
+        "required_answer_points_count": 2,
+        "unmatched_required_point_hints": [
+          "NRIs cannot have a regular Savings Account",
+          "Must open a specialized NRI Account"
+        ]
+      }
+    ],
+    "high_latency_over_10s": [
+      {
+        "question_id": "AURA_Q_0094",
+        "primary_category": "current_and_salary_accounts",
+        "question_type": "complex_banking",
+        "difficulty": "easy",
+        "language": "en",
+        "reused_from_pilot": true,
+        "question": "If I open an AU Platinum Salary Account, what documents do I need to provide for employment confirmation?",
+        "expected_behavior": "answer",
+        "expected_source_urls": [
+          "https://www.au.bank.in/personal-banking/salary-account/au-salary-account-platinum"
+        ],
+        "actual_citation_urls": [
+          "https://www.au.bank.in/personal-banking/salary-account/au-salary-account-platinum"
+        ],
+        "http_status_code": 200,
+        "response_status": "success",
+        "raw_backend_status": "success",
+        "end_to_end_latency_ms": 15000.59,
+        "error_details": null,
+        "actual_answer_preview": "To provide employment confirmation for an **AU Platinum Salary Account**, you need to submit any one of the following documents:\n\n*   **Corporate email OTP**\n*   **First page of the offer letter** (dated within the last 4 months)\n*   **Late"
+      },
+      {
+        "question_id": "AURA_Q_0184",
+        "primary_category": "eligibility_and_documentation",
+        "question_type": "eligibility_documentation",
+        "difficulty": "medium",
+        "language": "en",
+        "reused_from_pilot": false,
+        "question": "I live in a rural area. Can I get a letter from my Sarpanch to use as address proof for my KYC?",
+        "expected_behavior": "answer",
+        "expected_source_urls": [
+          "https://www.au.bank.in/officially-valid-documents-for-kyc"
+        ],
+        "actual_citation_urls": [
+          "https://www.au.bank.in/"
+        ],
+        "http_status_code": 200,
+        "response_status": "success",
+        "raw_backend_status": "abstained",
+        "end_to_end_latency_ms": 11597.18,
+        "error_details": null,
+        "actual_answer_preview": "Regarding your query about using a letter from a Sarpanch as address proof for KYC, the provided information does not explicitly confirm whether AU Small Finance Bank accepts such a document. Generally, banks require Officially Valid Docume"
+      },
+      {
+        "question_id": "AURA_Q_0226",
+        "primary_category": "interest_rates",
+        "question_type": "interest_rates_charges",
+        "difficulty": "medium",
+        "language": "en",
+        "reused_from_pilot": false,
+        "question": "Is there a specific interest rate mentioned for Agri Infrastructure Loans in the documentation?",
+        "expected_behavior": "answer",
+        "expected_source_urls": [
+          "https://www.au.bank.in/business-banking/agriculture-loan/tractor-loan"
+        ],
+        "actual_citation_urls": [
+          "https://www.au.bank.in/business-banking/agri-loans/agri-infrastructure-loan"
+        ],
+        "http_status_code": 200,
+        "response_status": "success",
+        "raw_backend_status": "success",
+        "end_to_end_latency_ms": 14953.14,
+        "error_details": null,
+        "actual_answer_preview": "No, there is no specific interest rate mentioned for the Agri Infrastructure Loan. AU Small Finance Bank offers competitive interest rates, which are determined based on several factors, including:\n\n* Assessment of your cash flows\n* Your bu"
+      },
+      {
+        "question_id": "AURA_Q_0085",
+        "primary_category": "eligibility_and_documentation",
+        "question_type": "simple_factual",
+        "difficulty": "easy",
+        "language": "en",
+        "reused_from_pilot": false,
+        "question": "Does AU Bank have a document for the Policy for Issuance & Conduct of Credit Card?",
+        "expected_behavior": "answer",
+        "expected_source_urls": [
+          "https://www.au.bank.in/cards/credit-card/documents"
+        ],
+        "actual_citation_urls": [
+          "https://www.au.bank.in/cards/credit-card/documents"
+        ],
+        "http_status_code": 200,
+        "response_status": "success",
+        "raw_backend_status": "success",
+        "end_to_end_latency_ms": 13923.19,
+        "error_details": null,
+        "actual_answer_preview": "Yes, AU Small Finance Bank provides a document regarding the **Policy for Issuance & Conduct of Credit Card**. You can access this document directly through the official AU Bank website under the Credit Card documents section."
+      }
+    ],
+    "exceeds_frontend_20s_timeout": [],
+    "api_errors": [
+      {
+        "question_id": "AURA_Q_0031",
+        "primary_category": "fees_and_schedule_of_charges",
+        "question_type": "simple_factual",
+        "difficulty": "easy",
+        "language": "en",
+        "reused_from_pilot": false,
+        "question": "Does the bank charge me if I need a duplicate statement or want to hotlist my debit card?",
+        "expected_behavior": "answer",
+        "expected_source_urls": [
+          "https://www.au.bank.in/service-fee"
+        ],
+        "actual_citation_urls": [],
+        "http_status_code": 500,
+        "response_status": "failed",
+        "raw_backend_status": null,
+        "end_to_end_latency_ms": 2293.41,
+        "error_details": "HTTP 500: Internal Server Error",
+        "actual_answer_preview": ""
+      },
+      {
+        "question_id": "AURA_Q_0054",
+        "primary_category": "policies_and_regulatory_disclosures",
+        "question_type": "simple_factual",
+        "difficulty": "easy",
+        "language": "en",
+        "reused_from_pilot": false,
+        "question": "Does AU Bank provide their Most Important Terms & Conditions in languages other than English?",
+        "expected_behavior": "answer",
+        "expected_source_urls": [
+          "https://www.au.bank.in/terms-and-conditions"
+        ],
+        "actual_citation_urls": [],
+        "http_status_code": 500,
+        "response_status": "failed",
+        "raw_backend_status": null,
+        "end_to_end_latency_ms": 1952.31,
+        "error_details": "HTTP 500: Internal Server Error",
+        "actual_answer_preview": ""
+      },
+      {
+        "question_id": "AURA_Q_0061",
+        "primary_category": "credit_cards",
+        "question_type": "simple_factual",
+        "difficulty": "easy",
+        "language": "en",
+        "reused_from_pilot": false,
+        "question": "If I get the AU CA Metal Credit Card, do I have to pay an annual membership fee every year?",
+        "expected_behavior": "answer",
+        "expected_source_urls": [
+          "https://www.au.bank.in/personal-banking/credit-cards/ca-credit-card"
+        ],
+        "actual_citation_urls": [],
+        "http_status_code": 500,
+        "response_status": "failed",
+        "raw_backend_status": null,
+        "end_to_end_latency_ms": 3095.16,
+        "error_details": "HTTP 500: Internal Server Error",
+        "actual_answer_preview": ""
+      },
+      {
+        "question_id": "AURA_Q_0070",
+        "primary_category": "current_and_salary_accounts",
+        "question_type": "simple_factual",
+        "difficulty": "easy",
+        "language": "en",
+        "reused_from_pilot": false,
+        "question": "How much is the air accident insurance cover on the AU Platinum Salary Account debit card?",
+        "expected_behavior": "answer",
+        "expected_source_urls": [
+          "https://www.au.bank.in/personal-banking/salary-account/au-salary-account-platinum"
+        ],
+        "actual_citation_urls": [],
+        "http_status_code": 500,
+        "response_status": "failed",
+        "raw_backend_status": null,
+        "end_to_end_latency_ms": 1924.79,
+        "error_details": "HTTP 500: Internal Server Error",
+        "actual_answer_preview": ""
+      },
+      {
+        "question_id": "AURA_Q_0263",
+        "primary_category": "policies_and_regulatory_disclosures",
+        "question_type": "simple_factual",
+        "difficulty": "easy",
+        "language": "en",
+        "reused_from_pilot": false,
+        "question": "Are Bank Statements and Cancelled Cheques kept permanently by the bank?",
+        "expected_behavior": "answer",
+        "expected_source_urls": [
+          "https://www.au.bank.in/au-insights/policy-on-preservation-of-documents.pdf"
+        ],
+        "actual_citation_urls": [],
+        "http_status_code": 500,
+        "response_status": "failed",
+        "raw_backend_status": null,
+        "end_to_end_latency_ms": 1807.26,
+        "error_details": "HTTP 500: Internal Server Error",
+        "actual_answer_preview": ""
+      },
+      {
+        "question_id": "AURA_Q_0268",
+        "primary_category": "credit_cards",
+        "question_type": "simple_factual",
+        "difficulty": "easy",
+        "language": "en",
+        "reused_from_pilot": false,
+        "question": "How long are the features on my LIT Credit Card valid for once I activate them?",
+        "expected_behavior": "answer",
+        "expected_source_urls": [
+          "https://www.au.bank.in/lit-terms-and-conditions"
+        ],
+        "actual_citation_urls": [],
+        "http_status_code": 500,
+        "response_status": "failed",
+        "raw_backend_status": null,
+        "end_to_end_latency_ms": 1945.44,
+        "error_details": "HTTP 500: Internal Server Error",
+        "actual_answer_preview": ""
+      }
+    ],
+    "timeouts": [],
+    "empty_responses": []
+  }
+}

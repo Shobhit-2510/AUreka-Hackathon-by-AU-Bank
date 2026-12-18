@@ -1,0 +1,36 @@
+{
+  "scope_disclosure": "Measures backend POST /api/chat HTTP request latency strictly excluding evaluation queue waiting and rate-limit waiting; does NOT include frontend browser rendering latency.",
+  "percentile_method": "Linear interpolation R-7 (rank = (pct/100) * (N - 1))",
+  "per_api_request": {
+    "sample_size": 555,
+    "successful_requests": 402,
+    "failed_requests": 153,
+    "min_seconds": 1.2737,
+    "mean_seconds": 3.9978,
+    "p50_seconds": 2.2844,
+    "p95_seconds": 10.1572,
+    "max_seconds": 107.3532,
+    "successful_p50_seconds": 2.6196,
+    "successful_p95_seconds": 11.8224,
+    "successful_mean_seconds": 4.57,
+    "failed_mean_seconds": 2.4946,
+    "exceeding_2s_count": 376,
+    "exceeding_4s_count": 104,
+    "p50_pass_lt_2s": false,
+    "p95_pass_lt_4s": false
+  },
+  "per_scenario_500": {
+    "sample_size": 500,
+    "mean_seconds": 4.4376,
+    "p50_seconds": 2.4156,
+    "p95_seconds": 11.7368
+  },
+  "api_attempt_accounting": {
+    "total_scenarios": 500,
+    "total_api_requests_first_pass": 555,
+    "total_api_attempts_including_retries": 558,
+    "total_retries": 3,
+    "first_attempt_failed_requests": 154,
+    "turn_level_ok_count": 402
+  }
+}

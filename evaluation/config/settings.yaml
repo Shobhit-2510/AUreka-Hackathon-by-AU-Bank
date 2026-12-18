@@ -1,0 +1,153 @@
+# AUra Evaluation Phase 1 Configuration
+
+primary_site: "https://www.aubank.in/"
+
+candidate_endpoints:
+  robots:
+    - "https://www.aubank.in/robots.txt"
+    - "https://www.au.bank.in/robots.txt"
+  sitemaps:
+    - "https://www.aubank.in/sitemap.xml"
+
+approved_domains:
+  - "aubank.in"
+  - "www.aubank.in"
+  - "au.bank.in"
+  - "www.au.bank.in"
+
+hub_pdf_discovery:
+  enabled: true
+  max_hub_pages: 20
+  max_pdfs_per_hub: 35
+  seed_hub_urls:
+    - "https://www.au.bank.in/service-fee"
+    - "https://www.au.bank.in/fincare-service-fee"
+    - "https://www.au.bank.in/business-banking/trade-schedule-of-charges"
+    - "https://www.au.bank.in/reports/regulatory-disclosures"
+    - "https://www.au.bank.in/investors/secretarial-policies"
+    - "https://www.au.bank.in/privacy-policy"
+    - "https://www.au.bank.in/terms-and-conditions"
+    - "https://www.au.bank.in/interest-rates"
+    - "https://www.au.bank.in/interest-rates/savings-account-interest-rates"
+    - "https://www.au.bank.in/interest-rates/fixed-deposit-interest-rates"
+    - "https://www.au.bank.in/cards/credit-card/documents"
+    - "https://www.au.bank.in/officially-valid-documents-for-kyc"
+    - "https://www.au.bank.in/personal-banking/savings-account"
+    - "https://www.au.bank.in/personal-banking/current-account"
+    - "https://www.au.bank.in/personal-banking/home-loan"
+    - "https://www.au.bank.in/personal-banking/personal-loan"
+    - "https://www.au.bank.in/premium-banking/credit-cards"
+    - "https://www.au.bank.in/personal-banking/digital-banking/au-0101"
+    - "https://www.au.bank.in/support/contact-us"
+    - "https://www.au.bank.in/nri-banking"
+
+http:
+  user_agent: "AUreka-Eval-Bot/1.0 (+https://www.au.bank.in/)"
+  timeout_seconds: 12
+  max_retries: 2
+  backoff_factor: 0.8
+  request_delay_seconds: 0.03
+  max_workers: 10
+  sitemap_retry_attempts: 6
+  max_head_bytes: 98304
+
+validation:
+  allowed_content_types:
+    - "text/html"
+    - "application/xhtml+xml"
+    - "application/pdf"
+  exclude_noindex: true
+  excluded_extensions:
+    - ".jpg"
+    - ".jpeg"
+    - ".png"
+    - ".gif"
+    - ".svg"
+    - ".webp"
+    - ".ico"
+    - ".bmp"
+    - ".mp4"
+    - ".webm"
+    - ".avi"
+    - ".mov"
+    - ".mp3"
+    - ".wav"
+    - ".css"
+    - ".js"
+    - ".mjs"
+    - ".woff"
+    - ".woff2"
+    - ".ttf"
+    - ".eot"
+    - ".zip"
+    - ".rar"
+    - ".7z"
+    - ".exe"
+    - ".dmg"
+  login_auth_path_patterns:
+    - "(?:^|/)logout(?:/|$)"
+    - "(?:^|/)login(?:/|$)"
+    - "(?:^|/)signin(?:/|$)"
+    - "(?:^|/)sign-in(?:/|$)"
+    - "(?:^|/)auth(?:/|$)"
+    - "(?:^|/)oauth(?:/|$)"
+    - "(?:^|/)sso(?:/|$)"
+    - "(?:^|/)forgot-password(?:/|$)"
+    - "(?:^|/)reset-password(?:/|$)"
+    - "(?:^|/)otp(?:/|$)"
+    - "(?:^|/)ib-unblock(?:/|$)"
+  login_auth_domains:
+    - "netbanking.aubank.in"
+    - "cib.aubank.in"
+    - "digital.aubank.in"
+    - "login.aubank.in"
+    - "netbanking.au.bank.in"
+    - "cib.au.bank.in"
+  tracking_query_params:
+    - "utm_source"
+    - "utm_medium"
+    - "utm_campaign"
+    - "utm_term"
+    - "utm_content"
+    - "fbclid"
+    - "gclid"
+    - "mc_cid"
+    - "mc_eid"
+    - "_gl"
+    - "yclid"
+
+categorization:
+  ambiguous_content_inspection: true
+  max_ambiguous_fetches: 80
+  ambiguous_score_threshold: 4.0
+
+selection:
+  target_total: 100
+  max_blog_urls: 10
+  max_campaign_urls: 4
+  preferred_pdf_minimum: 8
+  redistribution_priority:
+    - "Loans"
+    - "Fees and schedule of charges"
+    - "Savings accounts"
+    - "Credit cards"
+    - "Fixed and recurring deposits"
+    - "Interest rates"
+    - "Eligibility and documentation"
+    - "Digital banking and UPI"
+    - "Customer support and grievances"
+    - "FAQs"
+    - "Policies and regulatory disclosures"
+    - "Current and salary accounts"
+    - "Debit cards"
+    - "NRI banking"
+    - "Insurance and investments"
+
+paths:
+  all_urls_csv: "data/urls/all_urls.csv"
+  validated_urls_csv: "data/urls/validated_urls.csv"
+  rejected_urls_csv: "data/urls/rejected_urls.csv"
+  categorized_urls_csv: "data/urls/categorized_urls.csv"
+  selected_urls_csv: "data/urls/selected_100_urls.csv"
+  log_file: "logs/extraction.log"
+  summary_json: "results/url_selection_summary.json"

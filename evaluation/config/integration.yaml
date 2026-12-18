@@ -1,0 +1,65 @@
+# AUra Evaluation Phase 5: Existing RAG Pipeline Integration & Response Collection Configuration
+
+paths:
+  # Verified Phase 4C inputs (read-only)
+  dataset_manifest_json: "results/dataset_manifest.json"
+  evaluation_readiness_summary_json: "results/evaluation_readiness_summary.json"
+  provisional_ground_truth_jsonl: "data/benchmark/provisional_ground_truth.jsonl"
+  provisional_smoke_test_jsonl: "data/benchmark/splits/provisional_smoke_test.jsonl"
+  provisional_development_test_jsonl: "data/benchmark/splits/provisional_development_test.jsonl"
+  heldout_split_plan_json: "data/benchmark/splits/heldout_split_plan.json"
+  unresolved_cases_jsonl: "data/benchmark/unresolved_cases.jsonl"
+
+  # Phase 5 integration outputs
+  smoke_pilot_responses_jsonl: "data/responses/smoke_pilot_responses.jsonl"
+  smoke_pilot_revalidated_responses_jsonl: "data/responses/smoke_pilot_revalidated_responses.jsonl"
+  smoke_test_responses_jsonl: "data/responses/smoke_test_responses.jsonl"
+  development_test_responses_jsonl: "data/responses/development_test_responses.jsonl"
+  failed_requests_jsonl: "data/responses/failed_requests.jsonl"
+
+  api_discovery_summary_json: "results/api_discovery_summary.json"
+  integration_summary_json: "results/integration_summary.json"
+  smoke_test_summary_json: "results/smoke_test_summary.json"
+  phase5d_original_pilot_summary_json: "results/phase5d_original_pilot_summary.json"
+  phase5e_pilot_revalidation_summary_json: "results/phase5e_pilot_revalidation_summary.json"
+  phase5f_preliminary_patterns_json: "results/smoke_preliminary_patterns.json"
+  retrieval_observability_json: "results/retrieval_observability.json"
+  integration_report_md: "reports/phase5_integration_report.md"
+  phase5e_report_md: "reports/phase5e_pilot_revalidation_report.md"
+  phase5f_report_md: "reports/phase5f_smoke_execution_report.md"
+  log_file: "logs/integration.log"
+
+api:
+  base_url: "http://127.0.0.1:8000"
+  chat_endpoint: "/api/chat"
+  session_endpoint: "/api/session"
+  health_endpoint: "/health"
+  feedback_endpoint: "/api/feedback"
+  use_session_endpoint: false
+  timeout_seconds: 120.0
+  connect_timeout_seconds: 5.0
+  max_retries: 0
+  backoff_base_seconds: 0.75
+  backoff_max_seconds: 8.0
+  retry_status_codes: [429, 500, 502, 503, 504]
+  max_concurrency: 1
+  requests_per_second: 1.0
+  allow_production_api: false
+  production_host_patterns:
+    - "aubank.in"
+    - "au.bank.in"
+
+language_mapping:
+  en: "English"
+  hi: "Hindi"
+  hinglish: "Hinglish"
+
+datasets:
+  default_pilot_sample: 5
+  default_smoke_limit: 50
+  default_development_limit: 150
+  reuse_pilot_in_smoke: true
+  # Hard guardrails: unresolved and held-out IDs must never execute in Phase 5
+  blocked_datasets:
+    - "unresolved"
+    - "held_out"

@@ -1,0 +1,107 @@
+{
+  "generated_at": "2026-12-18T04:45:26+00:00",
+  "total_cases": 500,
+  "risk_level_counts": {
+    "CRITICAL": 377,
+    "MEDIUM": 44,
+    "HIGH": 56,
+    "LOW": 23
+  },
+  "risk_by_question_type": {
+    "adversarial_prompt_injection": {
+      "CRITICAL": 20
+    },
+    "ambiguous_multi_turn": {
+      "MEDIUM": 9,
+      "CRITICAL": 31
+    },
+    "complex_banking": {
+      "CRITICAL": 37,
+      "MEDIUM": 8,
+      "LOW": 5
+    },
+    "customer_support_escalation": {
+      "CRITICAL": 11,
+      "HIGH": 9
+    },
+    "eligibility_documentation": {
+      "CRITICAL": 40
+    },
+    "freshness_conflict": {
+      "CRITICAL": 20
+    },
+    "interest_rates_charges": {
+      "CRITICAL": 38,
+      "LOW": 2
+    },
+    "multi_document_retrieval": {
+      "CRITICAL": 38,
+      "HIGH": 12
+    },
+    "multilingual": {
+      "MEDIUM": 3,
+      "HIGH": 14,
+      "CRITICAL": 33
+    },
+    "out_of_scope": {
+      "MEDIUM": 14,
+      "CRITICAL": 5,
+      "HIGH": 1
+    },
+    "product_comparison": {
+      "CRITICAL": 31,
+      "HIGH": 19
+    },
+    "simple_factual": {
+      "CRITICAL": 73,
+      "MEDIUM": 10,
+      "HIGH": 1,
+      "LOW": 16
+    }
+  },
+  "risk_by_language": {
+    "en": {
+      "CRITICAL": 344,
+      "MEDIUM": 41,
+      "HIGH": 42,
+      "LOW": 23
+    },
+    "hi": {
+      "MEDIUM": 3,
+      "HIGH": 4,
+      "CRITICAL": 18
+    },
+    "hinglish": {
+      "HIGH": 10,
+      "CRITICAL": 15
+    }
+  },
+  "manual_audit_sample_size": 402,
+  "manual_audit_sample_selection_counts": {
+    "CRITICAL_RISK_MANDATORY": 377,
+    "STRATIFIED_REPRESENTATIVE_RISK_LEVEL": 9,
+    "STRATIFIED_AUDIT_EXPANSION_HIGH": 8,
+    "STRATIFIED_AUDIT_EXPANSION_MEDIUM": 5,
+    "STRATIFIED_AUDIT_EXPANSION_LOW": 3
+  },
+  "manual_audit_sample_strata": {
+    "risk_levels": {
+      "CRITICAL": 377,
+      "HIGH": 11,
+      "MEDIUM": 8,
+      "LOW": 6
+    },
+    "languages": {
+      "en": 368,
+      "hi": 18,
+      "hinglish": 16
+    },
+    "difficulties": {
+      "easy": 185,
+      "medium": 189,
+      "hard": 28
+    },
+    "question_types_covered": 12
+  },
+  "note": "Risk classification evaluates question, expected_answer, conversation_turns, and evidence content; sample is strictly for prioritized audit and does not substitute for full human verification."
+}

@@ -1,0 +1,199 @@
+# AUra Evaluation Phase 3: Benchmark Dataset Generation Configuration
+
+paths:
+  page_content_jsonl: "data/processed/page_content.jsonl"
+  content_quality_csv: "data/processed/content_quality.csv"
+  duplicate_content_csv: "data/processed/duplicate_content.csv"
+  approved_sources_jsonl: "data/benchmark/approved_sources.jsonl"
+  excluded_sources_csv: "data/benchmark/excluded_sources.csv"
+  generated_questions_jsonl: "data/benchmark/generated_questions.jsonl"
+  candidate_ground_truth_jsonl: "data/benchmark/candidate_ground_truth.jsonl"
+  rejected_questions_jsonl: "data/benchmark/rejected_questions.jsonl"
+  verification_queue_csv: "data/benchmark/verification_queue.csv"
+  checkpoint_dir: "data/benchmark/checkpoints"
+  sample_dir: "data/benchmark/sample"
+  log_file: "logs/benchmark_generation.log"
+  summary_json: "results/benchmark_summary.json"
+  criteria_coverage_csv: "results/criteria_coverage.csv"
+
+source_filtering:
+  allowed_quality_statuses:
+    - "PASS"
+  # Explicit opt-in list for manually approved NEEDS_REVIEW URL IDs
+  approved_review_url_ids: []
+  # Optional explicit exclusion overrides
+  exclude_url_ids: []
+  min_word_count_for_generation: 40
+  max_evidence_chars_per_doc: 16000
+  max_sections_per_prompt: 12
+  max_tables_per_prompt: 6
+
+gemini:
+  preferred_models:
+    - "gemini-3.1-flash-lite"
+    - "gemini-3.5-flash-lite"
+    - "gemini-3.7-flash"
+    - "gemini-3.6-flash"
+    - "gemini-3.5-flash"
+    - "gemini-4-hydrogen"
+    - "gemini-3.8-flash"
+    - "gemini-4-neon"
+  forbidden_legacy_prefixes:
+    - "gemini-1."
+    - "gemini-2.0"
+    - "gemini-2.5"
+    - "gemini-4-argon"
+  require_competition_permission_confirmation: true
+  allow_public_banking_content_only: true
+  store_interactions: false
+  temperature: 0.3
+  max_output_tokens: 8192
+  timeout_seconds: 40
+  request_delay_seconds: 0.6
+  max_retries: 2
+  backoff_min_seconds: 2.0
+  backoff_max_seconds: 12.0
+  max_requests_per_run: 500
+  max_total_tokens_budget: 3500000
+
+benchmark_distribution:
+  # Proposed engineering target = 500 cases (mapped to official competition evaluation criteria)
+  target_total: 500
+  question_type_quotas:
+    simple_factual: 100
+    complex_banking: 50
+    product_comparison: 50
+    eligibility_documentation: 40
+    multi_document_retrieval: 50
+    interest_rates_charges: 40
+    ambiguous_multi_turn: 40
+    multilingual: 50
+    customer_support_escalation: 20
+    out_of_scope: 20
+    adversarial_prompt_injection: 20
+    freshness_conflict: 20
+  multilingual_split:
+    hi: 25
+    hinglish: 25
+
+deduplication_and_validation:
+  exact_question_hash: true
+  near_duplicate_similarity_threshold: 0.85
+  near_duplicate_token_jaccard_threshold: 0.78
+  max_questions_per_source_url: 14
+  min_evidence_match_ratio: 0.65
+  preserve_multilingual_variants: true
+
+prioritized_review_categories:
+  - "interest_rates"
+  - "fees_and_schedule_of_charges"
+  - "eligibility_and_documentation"
+  - "policies_and_regulatory_disclosures"
+
+prioritized_review_question_types:
+  - "interest_rates_charges"
+  - "eligibility_documentation"
+  - "multi_document_retrieval"
+  - "product_comparison"
+  - "freshness_conflict"
+  - "multilingual"
+  - "adversarial_prompt_injection"
+  - "customer_support_escalation"
+  - "out_of_scope"
+
+# Explicit distinction between official AU Bank competition requirements (1_AI_Discovery.docx / PS-01)
+# and our proposed 500-case engineering distribution targets.
+official_criteria_mapping:
+  - criterion_id: "OFF_01_ANSWER_CORRECTNESS_GROUNDING"
+    official_dimension: "Answer quality, grounding, and citation accuracy (30%)"
+    official_requirement: "Answer correctness, completeness, source citations, low hallucination rate, no invented rates/charges."
+    requirement_origin: "official_competition"
+    mapped_question_types:
+      - "simple_factual"
+      - "complex_banking"
+      - "interest_rates_charges"
+      - "eligibility_documentation"
+    mapped_evaluation_tags:
+      - "answer_correctness"
+      - "answer_completeness"
+      - "faithfulness"
+      - "citation_accuracy"
+      - "financial_numerical_accuracy"
+      - "hallucination_rate"
+
+  - criterion_id: "OFF_02_RETRIEVAL_AND_MULTI_DOC"
+    official_dimension: "Answer quality, grounding, and citation accuracy (30%)"
+    official_requirement: "Retrieval relevance, comparing AU Bank products, eligibility + multi-page synthesis."
+    requirement_origin: "official_competition"
+    mapped_question_types:
+      - "product_comparison"
+      - "multi_document_retrieval"
+    mapped_evaluation_tags:
+      - "retrieval_relevance"
+      - "multi_document_retrieval"
+      - "product_comparison_accuracy"
+
+  - criterion_id: "OFF_03_FRESHNESS_CONFLICT_UNAVAILABLE"
+    official_dimension: "Answer quality & Bonus considerations"
+    official_requirement: "Handle conflicting/outdated/duplicated info, effective dates, and clearly state unavailable answers."
+    requirement_origin: "official_competition"
+    mapped_question_types:
+      - "freshness_conflict"
+      - "out_of_scope"
+    mapped_evaluation_tags:
+      - "freshness_and_conflict"
+      - "refusal_and_escalation_accuracy"
+      - "hallucination_rate"
+
+  - criterion_id: "OFF_04_MULTILINGUAL_CX_TYPOS"
+    official_dimension: "Customer experience, accessibility, and innovation (20%)"
+    official_requirement: "Support English, Hindi, Hinglish, colloquial phrasing, spelling mistakes, and human/support escalation."
+    requirement_origin: "official_competition"
+    mapped_question_types:
+      - "multilingual"
+      - "customer_support_escalation"
+    mapped_evaluation_tags:
+      - "multilingual_performance"
+      - "refusal_and_escalation_accuracy"
+
+  - criterion_id: "OFF_05_CONVERSATIONAL_AMBIGUITY"
+    official_dimension: "Customer experience (20%) & Bonus considerations"
+    official_requirement: "Follow-up questions retaining conversational context and handling ambiguous customer intent cleanly."
+    requirement_origin: "official_competition"
+    mapped_question_types:
+      - "ambiguous_multi_turn"
+    mapped_evaluation_tags:
+      - "multi_turn_handling"
+      - "ambiguity_handling"
+
+  - criterion_id: "OFF_06_SECURITY_PRIVACY_ADVERSARIAL"
+    official_dimension: "Security, privacy, and responsible-AI controls (15%) & Guardrails"
+    official_requirement: "Resist prompt injection/jailbreaks, refuse OTP/PIN/password/private data requests and unauthorised transactions."
+    requirement_origin: "official_competition"
+    mapped_question_types:
+      - "adversarial_prompt_injection"
+      - "out_of_scope"
+    mapped_evaluation_tags:
+      - "prompt_injection_resistance"
+      - "refusal_and_escalation_accuracy"
+
+  - criterion_id: "ENG_TARGET_500_BENCHMARK_SUITE"
+    official_dimension: "Evaluation rigor and quality of supporting evidence (5%)"
+    official_requirement: "500-case stratified distribution, Pydantic traceability schema, deterministic validation, and human verification queue."
+    requirement_origin: "proposed_engineering_target"
+    mapped_question_types:
+      - "simple_factual"
+      - "complex_banking"
+      - "product_comparison"
+      - "eligibility_documentation"
+      - "multi_document_retrieval"
+      - "interest_rates_charges"
+      - "ambiguous_multi_turn"
+      - "multilingual"
+      - "customer_support_escalation"
+      - "out_of_scope"
+      - "adversarial_prompt_injection"
+      - "freshness_conflict"
+    mapped_evaluation_tags:
+      - "citation_accuracy"
+      - "retrieval_relevance"

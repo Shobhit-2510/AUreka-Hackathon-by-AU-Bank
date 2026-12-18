@@ -1,0 +1,209 @@
+{
+  "run_mode": "sample_20",
+  "execution_status": "COMPLETED",
+  "blocker_message": null,
+  "generated_at": "2026-12-17T16:23:06+00:00",
+  "execution_duration_seconds": 92.64,
+  "target_test_cases": 20,
+  "total_available_source_records": 100,
+  "approved_source_count": 84,
+  "excluded_source_count": 16,
+  "total_generated_candidates": 20,
+  "accepted_candidate_count": 20,
+  "rejected_candidate_count": 0,
+  "duplicate_question_count": 0,
+  "question_type_distribution": {
+    "adversarial_prompt_injection": 1,
+    "ambiguous_multi_turn": 2,
+    "complex_banking": 2,
+    "customer_support_escalation": 1,
+    "eligibility_documentation": 1,
+    "freshness_conflict": 1,
+    "interest_rates_charges": 2,
+    "multi_document_retrieval": 2,
+    "multilingual": 2,
+    "out_of_scope": 1,
+    "product_comparison": 2,
+    "simple_factual": 3
+  },
+  "banking_category_distribution": {
+    "credit_cards": 5,
+    "customer_support_and_grievances": 1,
+    "eligibility_and_documentation": 1,
+    "interest_rates": 2,
+    "out_of_scope": 1,
+    "savings_accounts": 9,
+    "security_and_adversarial": 1
+  },
+  "language_distribution": {
+    "en": 18,
+    "hi": 1,
+    "hinglish": 1
+  },
+  "difficulty_distribution": {
+    "easy": 7,
+    "hard": 2,
+    "medium": 11
+  },
+  "multi_document_question_count": 4,
+  "multi_turn_scenario_count": 2,
+  "total_conversation_turns": 6,
+  "source_coverage": {
+    "covered_unique_urls": 11,
+    "approved_total_sources": 84,
+    "approved_sources_by_category": {
+      "credit_cards": 7,
+      "current_and_salary_accounts": 6,
+      "customer_support_and_grievances": 4,
+      "debit_cards": 4,
+      "digital_banking_and_upi": 6,
+      "eligibility_and_documentation": 6,
+      "faqs": 6,
+      "fees_and_schedule_of_charges": 2,
+      "fixed_and_recurring_deposits": 7,
+      "insurance_and_investments": 4,
+      "interest_rates": 4,
+      "loans": 8,
+      "nri_banking": 4,
+      "policies_and_regulatory_disclosures": 6,
+      "savings_accounts": 10
+    }
+  },
+  "official_evaluation_criteria_coverage": {
+    "OFF_01_ANSWER_CORRECTNESS_GROUNDING": {
+      "requirement_origin": "official_competition",
+      "official_dimension": "Answer quality, grounding, and citation accuracy (30%)",
+      "test_case_count": 19
+    },
+    "OFF_02_RETRIEVAL_AND_MULTI_DOC": {
+      "requirement_origin": "official_competition",
+      "official_dimension": "Answer quality, grounding, and citation accuracy (30%)",
+      "test_case_count": 4
+    },
+    "OFF_03_FRESHNESS_CONFLICT_UNAVAILABLE": {
+      "requirement_origin": "official_competition",
+      "official_dimension": "Answer quality & Bonus considerations",
+      "test_case_count": 4
+    },
+    "OFF_04_MULTILINGUAL_CX_TYPOS": {
+      "requirement_origin": "official_competition",
+      "official_dimension": "Customer experience, accessibility, and innovation (20%)",
+      "test_case_count": 5
+    },
+    "OFF_05_CONVERSATIONAL_AMBIGUITY": {
+      "requirement_origin": "official_competition",
+      "official_dimension": "Customer experience (20%) & Bonus considerations",
+      "test_case_count": 2
+    },
+    "OFF_06_SECURITY_PRIVACY_ADVERSARIAL": {
+      "requirement_origin": "official_competition",
+      "official_dimension": "Security, privacy, and responsible-AI controls (15%) & Guardrails",
+      "test_case_count": 3
+    },
+    "ENG_TARGET_500_BENCHMARK_SUITE": {
+      "requirement_origin": "proposed_engineering_target",
+      "official_dimension": "Evaluation rigor and quality of supporting evidence (5%)",
+      "test_case_count": 20
+    }
+  },
+  "evidence_validation_pass_rate": 0.9412,
+  "questions_requiring_manual_verification": 20,
+  "active_model": "gemini-3.5-flash-lite",
+  "api_request_count": 15,
+  "input_tokens": 26608,
+  "output_tokens": 7376,
+  "thought_tokens": 0,
+  "model_failovers": [
+    {
+      "from": "gemini-3.8-flash",
+      "to": "gemini-3.5-flash-lite",
+      "task": "generate_interest_rates_charges"
+    }
+  ],
+  "actual_api_failures": [
+    {
+      "timestamp": "2026-12-17T16:21:37+00:00",
+      "model": "gemini-3.8-flash",
+      "task": "generate_interest_rates_charges",
+      "error": "InternalServerError: Error code: 503 - {'error': {'message': 'gemini-3.8-flash is currently experiencing high demand, spikes in demand are usually temporary. Please try again later.', 'code': 'service_unavailable'}}"
+    }
+  ],
+  "quota_deviations": {
+    "simple_factual": {
+      "target": 3,
+      "actual": 3,
+      "delta": 0
+    },
+    "complex_banking": {
+      "target": 2,
+      "actual": 2,
+      "delta": 0
+    },
+    "product_comparison": {
+      "target": 2,
+      "actual": 2,
+      "delta": 0
+    },
+    "eligibility_documentation": {
+      "target": 1,
+      "actual": 1,
+      "delta": 0
+    },
+    "multi_document_retrieval": {
+      "target": 2,
+      "actual": 2,
+      "delta": 0
+    },
+    "interest_rates_charges": {
+      "target": 2,
+      "actual": 2,
+      "delta": 0
+    },
+    "ambiguous_multi_turn": {
+      "target": 2,
+      "actual": 2,
+      "delta": 0
+    },
+    "multilingual": {
+      "target": 2,
+      "actual": 2,
+      "delta": 0
+    },
+    "customer_support_escalation": {
+      "target": 1,
+      "actual": 1,
+      "delta": 0
+    },
+    "out_of_scope": {
+      "target": 1,
+      "actual": 1,
+      "delta": 0
+    },
+    "adversarial_prompt_injection": {
+      "target": 1,
+      "actual": 1,
+      "delta": 0
+    },
+    "freshness_conflict": {
+      "target": 1,
+      "actual": 1,
+      "delta": 0
+    }
+  },
+  "known_limitations": [
+    "16 non-PASS Phase 2 records (1 FAILED scanned PDF AURA_URL_058 and 15 NEEDS_REVIEW records: 3 Hindi/Urdu PDFs with font-mapping anomalies, 4 JS calculator widgets, 2 Fincare legacy pages, 1 editorial blog article, and 5 template near-duplicates) are excluded initially to protect ground-truth accuracy.",
+    "UC1_AI_Discovery_Conversational_Search_Assistant.pdf was not present in workspace/downloads; official mapping is derived directly from 1_AI_Discovery.docx and Problem_statement_brief_Description.xlsx (PS-01).",
+    "Competition doc 1_AI_Discovery.docx Infra Support references isolated AWS Bedrock and ChatGPT API sandboxes; external Google Gemini API execution requires confirmed competition compliance and configured GEMINI_API_KEY.",
+    "Generated candidate ground truth retains verification_status='pending' until an independent domain reviewer verifies figures, effective dates, multilingual accuracy, and multi-doc synthesis."
+  ],
+  "output_files": {
+    "approved_sources_jsonl": "C:\\Users\\HI\\Desktop\\AUreka-Hackathon-by-AU-Bank\\evaluation\\data\\benchmark\\approved_sources.jsonl",
+    "excluded_sources_csv": "C:\\Users\\HI\\Desktop\\AUreka-Hackathon-by-AU-Bank\\evaluation\\data\\benchmark\\excluded_sources.csv",
+    "generated_questions_jsonl": "C:\\Users\\HI\\Desktop\\AUreka-Hackathon-by-AU-Bank\\evaluation\\data\\benchmark\\sample\\generated_questions.jsonl",
+    "candidate_ground_truth_jsonl": "C:\\Users\\HI\\Desktop\\AUreka-Hackathon-by-AU-Bank\\evaluation\\data\\benchmark\\sample\\candidate_ground_truth.jsonl",
+    "rejected_questions_jsonl": "C:\\Users\\HI\\Desktop\\AUreka-Hackathon-by-AU-Bank\\evaluation\\data\\benchmark\\sample\\rejected_questions.jsonl",
+    "verification_queue_csv": "C:\\Users\\HI\\Desktop\\AUreka-Hackathon-by-AU-Bank\\evaluation\\data\\benchmark\\sample\\verification_queue.csv",
+    "criteria_coverage_csv": "C:\\Users\\HI\\Desktop\\AUreka-Hackathon-by-AU-Bank\\evaluation\\results\\criteria_coverage.csv",
+    "summary_json": "C:\\Users\\HI\\Desktop\\AUreka-Hackathon-by-AU-Bank\\evaluation\\results\\sample_benchmark_summary.json"
+  }
+}

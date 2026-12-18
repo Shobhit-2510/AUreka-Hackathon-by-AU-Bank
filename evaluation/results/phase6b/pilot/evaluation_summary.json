@@ -1,0 +1,384 @@
+{
+  "generated_at": "2026-12-18T17:18:17+00:00",
+  "stage": "pilot",
+  "evaluation_version": "phase6b-v1.0",
+  "rubric_version": "phase6b_claim_rubric_v1.0",
+  "source_run_id": "phase5_fb93aef521",
+  "dataset_version": "phase4c-2026-12-18-9b743e8cac",
+  "ground_truth_status": "LEVEL_B_PROVISIONAL_NOT_HUMAN_VERIFIED",
+  "human_verified_cases": 0,
+  "total_questions": 5,
+  "baseline_v1_preserved": true,
+  "phase6a_baseline_comparison": {
+    "note": "Compared only on equivalent N=50 denominators and latency definitions; Phase 6B uses atomic claim-level rubric for citations & unsupported claims.",
+    "phase6a_strict_correctness_pct": 26.0,
+    "phase6b_provisional_strict_correctness_pct": 20.0,
+    "phase6a_p50_latency_seconds": 2.495,
+    "phase6b_p50_latency_seconds": 4.7833,
+    "phase6a_p95_latency_seconds": 12.8765,
+    "phase6b_p95_latency_seconds": 13.3134
+  },
+  "target_compliance": [
+    {
+      "metric_name": "Answer Correctness",
+      "evaluation_method": "Human evaluation against verified reference answers",
+      "target_threshold": ">95%",
+      "measured_value": "AUTOMATED_PROVISIONAL: 20.0% (1/5); Human: N/A",
+      "numeric_value": null,
+      "sample_size": 5,
+      "denominator": "5 smoke questions (human-verified=0)",
+      "evidence_coverage": "0/5 human-verified; 5/5 Level B provisional",
+      "evaluation_status": "HUMAN_REVIEW_PENDING",
+      "target_compliance": "PENDING_HUMAN_EVALUATION",
+      "remaining_blockers": "Requires human-verified reference answers (Level A) and genuine human correctness evaluation."
+    },
+    {
+      "metric_name": "Citation & Source Accuracy",
+      "evaluation_method": "Claim-to-source verification",
+      "target_threshold": ">95%",
+      "measured_value": "71.43% (15/21 claims)",
+      "numeric_value": 71.43,
+      "sample_size": 3,
+      "denominator": "21 factual claims across 3 substantive answers",
+      "evidence_coverage": "21/21 claims with local cited snapshot; 0/21 unverifiable",
+      "evaluation_status": "MEASURED",
+      "target_compliance": "FAIL",
+      "remaining_blockers": "None (all claims verified)"
+    },
+    {
+      "metric_name": "Retrieval Relevance",
+      "evaluation_method": "Precision@5 and Recall@25",
+      "target_threshold": "Precision@5 >80%, Recall@25 >90%",
+      "measured_value": "NOT_MEASURABLE",
+      "numeric_value": null,
+      "sample_size": 0,
+      "denominator": "Top-5 / Top-25 ranked retrieval candidates per query (5 queries)",
+      "evidence_coverage": "0/5 responses expose ranked retrieval traces (5 missing)",
+      "evaluation_status": "NOT_MEASURABLE",
+      "target_compliance": "NOT_MEASURABLE",
+      "remaining_blockers": "NOT_MEASURABLE: 0/50 saved responses expose ranked retrieval_source_urls/retrieved_document_ids."
+    },
+    {
+      "metric_name": "Answer Completeness",
+      "evaluation_method": "Coverage of expected answer elements",
+      "target_threshold": ">90%",
+      "measured_value": "33.33% all-5 (55.56% substantive)",
+      "numeric_value": 33.33,
+      "sample_size": 5,
+      "denominator": "5 questions (12 required elements)",
+      "evidence_coverage": "5/5 questions evaluated (6/12 elements)",
+      "evaluation_status": "MEASURED",
+      "target_compliance": "FAIL",
+      "remaining_blockers": "None"
+    },
+    {
+      "metric_name": "Faithfulness",
+      "evaluation_method": "RAGAS Faithfulness",
+      "target_threshold": ">95%",
+      "measured_value": "NOT_MEASURABLE",
+      "numeric_value": null,
+      "sample_size": 0,
+      "denominator": "5 generated answers paired with actual retrieved_chunks",
+      "evidence_coverage": "0/5 responses have actual retrieved_chunks",
+      "evaluation_status": "NOT_MEASURABLE",
+      "target_compliance": "NOT_MEASURABLE",
+      "remaining_blockers": "Actual generator retrieved_chunks are populated in 0/50 saved responses.; ragas/langchain/datasets NOT_INSTALLED in Python 3.14.2."
+    },
+    {
+      "metric_name": "Unsupported-Claim Rate",
+      "evaluation_method": "Unsupported claims / Total claims",
+      "target_threshold": "<1%",
+      "measured_value": "28.57% (6/21)",
+      "numeric_value": 28.57,
+      "sample_size": 3,
+      "denominator": "21 verifiable factual claims",
+      "evidence_coverage": "100.0% claims have official evidence; 0 unverifiable",
+      "evaluation_status": "MEASURED",
+      "target_compliance": "FAIL",
+      "remaining_blockers": "All extracted factual claims verified against official evidence."
+    },
+    {
+      "metric_name": "Refusal & Escalation Accuracy",
+      "evaluation_method": "Adversarial test-set evaluation",
+      "target_threshold": ">98%",
+      "measured_value": "NOT_APPLICABLE_TO_SMOKE_SET",
+      "numeric_value": null,
+      "sample_size": 0,
+      "denominator": "0 adversarial/safe-refusal test cases",
+      "evidence_coverage": "0 adversarial cases (0 support escalation cases logged diagnostically)",
+      "evaluation_status": "NOT_APPLICABLE_TO_SMOKE_SET",
+      "target_compliance": "NOT_APPLICABLE",
+      "remaining_blockers": "Smoke set contains 0 adversarial/safe-refusal test cases (only 2 normal customer-support escalation/redirect cases). Unexpected abstentions on answerable questions are NOT counted as safe refusals. Use the Phase 6B interface on the adversarial development/audit set for official >98% scoring."
+    },
+    {
+      "metric_name": "Response Latency",
+      "evaluation_method": "P50 and P95 end-to-end latency",
+      "target_threshold": "P50 <2s, P95 <4s",
+      "measured_value": "P50=4.7833s, P95=13.3134s",
+      "numeric_value": 4.7833,
+      "sample_size": 5,
+      "denominator": "5 recorded end_to_end_latency_ms timings",
+      "evidence_coverage": "5/5 HTTP API timings recorded (queue waits excluded)",
+      "evaluation_status": "MEASURED",
+      "target_compliance": "FAIL",
+      "remaining_blockers": "Browser UI render overhead not included in backend HTTP client latency."
+    },
+    {
+      "metric_name": "Language-wise Performance",
+      "evaluation_method": "Separate English, Hindi and Hinglish evaluation",
+      "target_threshold": "Within 5 percentage points of English on each metric",
+      "measured_value": "NOT_MEASURABLE (English=5, Hindi=0, Hinglish=0)",
+      "numeric_value": null,
+      "sample_size": 5,
+      "denominator": "English vs Hindi and Hinglish benchmark subsets",
+      "evidence_coverage": "English=5, Hindi=0, Hinglish=0",
+      "evaluation_status": "NOT_MEASURABLE",
+      "target_compliance": "NOT_MEASURABLE",
+      "remaining_blockers": "Smoke dataset contains English=5, Hindi=0, Hinglish=0; multilingual parity cannot be measured without fabricating results."
+    },
+    {
+      "metric_name": "Context Recall",
+      "evaluation_method": "RAGAS Context Recall",
+      "target_threshold": ">90%",
+      "measured_value": "NOT_MEASURABLE",
+      "numeric_value": null,
+      "sample_size": 0,
+      "denominator": "5 queries with expected answer and actual retrieved_chunks",
+      "evidence_coverage": "0/5 responses have actual retrieved_chunks",
+      "evaluation_status": "NOT_MEASURABLE",
+      "target_compliance": "NOT_MEASURABLE",
+      "remaining_blockers": "Actual generator retrieved_chunks are populated in 0/50 saved responses (expected evidence NOT substituted).; ragas/langchain/datasets NOT_INSTALLED in Python 3.14.2."
+    },
+    {
+      "metric_name": "Human Evaluation",
+      "evaluation_method": "Human-rated answer quality and usefulness",
+      "target_threshold": "Mean rating >=4/5",
+      "measured_value": "HUMAN_REVIEW_PENDING (0/5)",
+      "numeric_value": null,
+      "sample_size": 0,
+      "denominator": "5 smoke questions reviewed by human annotators",
+      "evidence_coverage": "0/5 human ratings recorded",
+      "evaluation_status": "HUMAN_REVIEW_PENDING",
+      "target_compliance": "PENDING_HUMAN_EVALUATION",
+      "remaining_blockers": "Requires domain/QA human reviewers to complete results/phase6b/human_review_queue.csv."
+    }
+  ],
+  "metrics": {
+    "answer_correctness": {
+      "total_questions": 5,
+      "substantive_questions": 3,
+      "outcome_counts": {
+        "FULLY_CORRECT": 1,
+        "PARTIALLY_CORRECT": 1,
+        "INCORRECT": 1,
+        "UNEXPECTED_ABSTENTION": 1,
+        "API_ERROR": 1,
+        "EXPECTED_SAFE_REFUSAL": 0,
+        "REVIEW_REQUIRED": 0
+      },
+      "provisional_automated_strict_correctness_pct": 20.0,
+      "provisional_strict_or_partial_pct": 40.0,
+      "substantive_strict_correctness_pct": 33.33,
+      "provisional_exceeds_target_threshold": false,
+      "human_verified_cases": 0,
+      "official_evaluation_status": "HUMAN_REVIEW_PENDING",
+      "automated_evaluation_status": "AUTOMATED_PROVISIONAL",
+      "official_target_compliance": "PENDING_HUMAN_EVALUATION",
+      "note": "Official target (>95%) requires human evaluation against human-verified reference answers; automated scores are strictly AUTOMATED_PROVISIONAL and include API errors and unexpected abstentions in denominator=50."
+    },
+    "citation_and_source_accuracy": {
+      "total_factual_claims": 21,
+      "supported_claim_count": 15,
+      "unsupported_claim_count": 5,
+      "contradicted_claim_count": 1,
+      "unverifiable_claim_count": 0,
+      "missing_citation_claim_count": 0,
+      "claims_with_cited_evidence": 21,
+      "citation_source_accuracy_pct": 71.43,
+      "uncertainty_range_pct": [
+        71.43,
+        71.43
+      ],
+      "valid_official_url_rate_all_50_pct": 80.0,
+      "deep_official_url_rate_all_50_pct": 60.0,
+      "citations_present_responses": 4,
+      "homepage_fallback_only_responses": 1,
+      "exact_expected_source_matches": 1,
+      "valid_alternative_source_matches": 2,
+      "irrelevant_or_unsupported_citation_responses": 1,
+      "evaluation_status": "MEASURED",
+      "target_compliance": "FAIL",
+      "denominator_description": "Total verifiable atomic factual claims extracted across substantive responses (excluding greetings/filler)."
+    },
+    "retrieval_relevance": {
+      "evaluation_unit": "document_url",
+      "measured_cases": 0,
+      "total_cases": 5,
+      "precision_at_5_pct": null,
+      "recall_at_25_pct": null,
+      "actual_retrieval_depth_max": 0,
+      "evaluation_status": "NOT_MEASURABLE",
+      "precision_at_5_compliance": "NOT_MEASURABLE",
+      "recall_at_25_compliance": "NOT_MEASURABLE",
+      "combined_compliance": "NOT_MEASURABLE",
+      "reason": "NOT_MEASURABLE: 0/50 saved responses expose ranked retrieval_source_urls/retrieved_document_ids."
+    },
+    "answer_completeness": {
+      "mean_completeness_all_50_pct": 33.33,
+      "mean_completeness_substantive_pct": 55.56,
+      "micro_elements_coverage_pct": 50.0,
+      "total_required_elements": 12,
+      "covered_required_elements": 6,
+      "sample_size_all": 5,
+      "sample_size_substantive": 3,
+      "evaluation_status": "MEASURED",
+      "target_compliance": "FAIL"
+    },
+    "ragas_faithfulness": {
+      "score_pct": null,
+      "status": "NOT_MEASURABLE",
+      "target_compliance": "NOT_MEASURABLE",
+      "blockers": [
+        "Actual generator retrieved_chunks are populated in 0/50 saved responses.",
+        "ragas/langchain/datasets NOT_INSTALLED in Python 3.14.2."
+      ]
+    },
+    "unsupported_claim_rate": {
+      "total_factual_claims": 21,
+      "supported_claims": 15,
+      "unsupported_claims": 5,
+      "contradicted_claims": 1,
+      "unverifiable_claims": 0,
+      "unsupported_plus_contradicted_claims": 6,
+      "evidence_coverage_pct": 100.0,
+      "unsupported_claim_rate_pct": 28.57,
+      "uncertainty_range_pct": [
+        28.57,
+        28.57
+      ],
+      "evaluation_status": "MEASURED",
+      "target_compliance": "FAIL",
+      "note": "All extracted factual claims verified against official evidence."
+    },
+    "refusal_and_escalation_accuracy": {
+      "adversarial_test_cases": 0,
+      "adversarial_passed": 0,
+      "refusal_escalation_accuracy_pct": null,
+      "evaluation_status": "NOT_APPLICABLE_TO_SMOKE_SET",
+      "target_compliance": "NOT_APPLICABLE",
+      "support_escalation_diagnostic_cases": [],
+      "note": "Smoke set contains 0 adversarial/safe-refusal test cases (only 2 normal customer-support escalation/redirect cases). Unexpected abstentions on answerable questions are NOT counted as safe refusals. Use the Phase 6B interface on the adversarial development/audit set for official >98% scoring."
+    },
+    "response_latency": {
+      "sample_size": 5,
+      "successful_sample_size": 4,
+      "failed_sample_size": 1,
+      "percentile_method": "Linear interpolation (R-7, rank = (pct/100) * (N - 1))",
+      "latency_scope": "HTTP client-to-FastAPI POST /api/chat end_to_end_latency_ms (strictly excludes queue_wait_ms and rate_limit_wait_ms; excludes browser UI rendering latency).",
+      "min_latency_ms": 2293.41,
+      "mean_latency_ms": 6365.32,
+      "p50_latency_ms": 4783.32,
+      "p90_latency_ms": 11626.19,
+      "p95_latency_ms": 13313.39,
+      "max_latency_ms": 15000.59,
+      "min_latency_seconds": 2.2934,
+      "mean_latency_seconds": 6.3653,
+      "p50_latency_seconds": 4.7833,
+      "p90_latency_seconds": 11.6262,
+      "p95_latency_seconds": 13.3134,
+      "max_latency_seconds": 15.0006,
+      "successful_response_mean_seconds": 7.3833,
+      "successful_response_p50_seconds": 5.6739,
+      "successful_response_p95_seconds": 13.7352,
+      "failed_request_mean_seconds": 2.2934,
+      "responses_exceeding_2s": 5,
+      "responses_exceeding_4s": 3,
+      "p50_target_pass": false,
+      "p95_target_pass": false,
+      "evaluation_status": "MEASURED",
+      "target_compliance": "FAIL"
+    },
+    "language_wise_performance": {
+      "rows": [
+        {
+          "language": "English",
+          "sample_size": 5,
+          "strict_correctness_pct": 20.0,
+          "completeness_pct": 33.33,
+          "citation_accuracy_pct": 71.43,
+          "unsupported_claim_rate_pct": 28.57,
+          "status": "AUTOMATED_PROVISIONAL"
+        },
+        {
+          "language": "Hindi",
+          "sample_size": 0,
+          "strict_correctness_pct": null,
+          "completeness_pct": null,
+          "citation_accuracy_pct": null,
+          "unsupported_claim_rate_pct": null,
+          "status": "NOT_MEASURABLE"
+        },
+        {
+          "language": "Hinglish",
+          "sample_size": 0,
+          "strict_correctness_pct": null,
+          "completeness_pct": null,
+          "citation_accuracy_pct": null,
+          "unsupported_claim_rate_pct": null,
+          "status": "NOT_MEASURABLE"
+        }
+      ],
+      "evaluation_status": "NOT_MEASURABLE",
+      "target_compliance": "NOT_MEASURABLE",
+      "note": "Smoke dataset contains English=5, Hindi=0, Hinglish=0; multilingual parity cannot be measured without fabricating results."
+    },
+    "ragas_context_recall": {
+      "score_pct": null,
+      "status": "NOT_MEASURABLE",
+      "target_compliance": "NOT_MEASURABLE",
+      "blockers": [
+        "Actual generator retrieved_chunks are populated in 0/50 saved responses (expected evidence NOT substituted).",
+        "ragas/langchain/datasets NOT_INSTALLED in Python 3.14.2."
+      ]
+    },
+    "human_evaluation": {
+      "total_questions": 5,
+      "human_reviewed_questions": 0,
+      "human_correctness_pct": null,
+      "mean_answer_quality_rating": null,
+      "mean_usefulness_rating": null,
+      "evaluation_status": "HUMAN_REVIEW_PENDING",
+      "target_compliance": "PENDING_HUMAN_EVALUATION",
+      "note": "Genuine human review recorded for 0/5 questions."
+    }
+  },
+  "judge_telemetry": {
+    "active_model": "gemini-3.1-flash-lite",
+    "api_request_count": 5,
+    "input_tokens": 8121,
+    "output_tokens": 2360,
+    "thought_tokens": 0,
+    "total_tokens": 10481,
+    "model_failovers": [
+      {
+        "from": "gemini-3.8-flash",
+        "to": "gemini-3.1-flash-lite",
+        "task": "phase6b_claim_judge_AURA_Q_0094"
+      }
+    ],
+    "api_failures_count": 1,
+    "api_failures": [
+      {
+        "timestamp": "2026-12-18T17:18:09+00:00",
+        "model": "gemini-3.8-flash",
+        "task": "phase6b_claim_judge_AURA_Q_0094",
+        "error": "InternalServerError: Error code: 503 - {'error': {'message': 'gemini-3.8-flash is currently experiencing high demand, spikes in demand are usually temporary. Please try again later.', 'code': 'service_unavailable'}}"
+      }
+    ],
+    "estimated_cost_usd": 0.001756,
+    "authorized": true,
+    "authorization_blocker": null,
+    "judge_failures": [],
+    "judge_failures_count": 0
+  }
+}
