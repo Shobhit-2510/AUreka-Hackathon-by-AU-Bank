@@ -1,0 +1,246 @@
+{
+  "run_mode": "sample_10",
+  "generated_at": "2026-12-17T15:44:52+00:00",
+  "execution_duration_seconds": 75.52,
+  "total_input_urls": 10,
+  "successful_downloads": 10,
+  "failed_downloads": 0,
+  "downloads_resumed_from_cache": 10,
+  "successful_html_extractions": 6,
+  "successful_pdf_extractions": 4,
+  "failed_extractions": 0,
+  "total_unique_content_records": 10,
+  "exact_duplicate_count": 0,
+  "potential_near_duplicate_count": 0,
+  "near_duplicate_financial_diff_pairs": 0,
+  "total_extracted_words": 16085,
+  "total_extracted_tables": 21,
+  "total_pdf_pages_processed": 32,
+  "language_distribution": {
+    "en": 9,
+    "hi": 1
+  },
+  "category_wise_extraction_coverage": {
+    "Credit cards": {
+      "total": 2,
+      "extracted": 2,
+      "failed": 0,
+      "tables": 7,
+      "words": 2838
+    },
+    "Eligibility and documentation": {
+      "total": 1,
+      "extracted": 1,
+      "failed": 0,
+      "tables": 0,
+      "words": 685
+    },
+    "FAQs": {
+      "total": 1,
+      "extracted": 1,
+      "failed": 0,
+      "tables": 0,
+      "words": 260
+    },
+    "Fees and schedule of charges": {
+      "total": 1,
+      "extracted": 1,
+      "failed": 0,
+      "tables": 13,
+      "words": 7596
+    },
+    "Interest rates": {
+      "total": 1,
+      "extracted": 1,
+      "failed": 0,
+      "tables": 1,
+      "words": 759
+    },
+    "Loans": {
+      "total": 1,
+      "extracted": 1,
+      "failed": 0,
+      "tables": 0,
+      "words": 1778
+    },
+    "Policies and regulatory disclosures": {
+      "total": 2,
+      "extracted": 2,
+      "failed": 0,
+      "tables": 0,
+      "words": 1046
+    },
+    "Savings accounts": {
+      "total": 1,
+      "extracted": 1,
+      "failed": 0,
+      "tables": 0,
+      "words": 1123
+    }
+  },
+  "evaluation_criteria_coverage": {
+    "simple_factual; complex_banking; eligibility_documentation; multi_document_retrieval; ambiguous_multi_turn; regulatory_policy; freshness_conflict": 1,
+    "simple_factual; complex_banking; product_comparison; eligibility_documentation; interest_rates_charges": 1,
+    "simple_factual; complex_banking; product_comparison; eligibility_documentation; interest_rates_charges; multilingual; freshness_conflict": 2,
+    "simple_factual; complex_banking; product_comparison; eligibility_documentation; multi_document_retrieval; multilingual; regulatory_policy; freshness_conflict": 1,
+    "simple_factual; complex_banking; product_comparison; multi_document_retrieval; interest_rates_charges; freshness_conflict": 3,
+    "simple_factual; eligibility_documentation; multi_document_retrieval; interest_rates_charges; ambiguous_multi_turn; multilingual; customer_support_escalation; freshness_conflict": 1,
+    "simple_factual; interest_rates_charges; ambiguous_multi_turn; multilingual; customer_support_escalation; freshness_conflict": 1
+  },
+  "pass_count": 8,
+  "needs_review_count": 2,
+  "failed_count": 0,
+  "extraction_success_rate": 1.0,
+  "website_access_restrictions": [],
+  "repeated_boilerplate_lines": [
+    {
+      "line": "PCI DSS Security Compliant",
+      "document_count": 6,
+      "document_ratio": 0.6
+    },
+    {
+      "line": "Registered with DICGC",
+      "document_count": 6,
+      "document_ratio": 0.6
+    },
+    {
+      "line": "Disclaimer Privacy Policy",
+      "document_count": 6,
+      "document_ratio": 0.6
+    },
+    {
+      "line": "© Copyright AU Small Finance Bank Limited",
+      "document_count": 6,
+      "document_ratio": 0.6
+    },
+    {
+      "line": "Download AU 0101 - Digital Banking app",
+      "document_count": 6,
+      "document_ratio": 0.6
+    },
+    {
+      "line": "Fees & charges",
+      "document_count": 4,
+      "document_ratio": 0.4
+    },
+    {
+      "line": "Product features",
+      "document_count": 4,
+      "document_ratio": 0.4
+    },
+    {
+      "line": "General Queries",
+      "document_count": 4,
+      "document_ratio": 0.4
+    },
+    {
+      "line": "Lost/stolen/damaged card",
+      "document_count": 4,
+      "document_ratio": 0.4
+    },
+    {
+      "line": "Refer this account to your friends and family.",
+      "document_count": 4,
+      "document_ratio": 0.4
+    },
+    {
+      "line": "Statement and payment",
+      "document_count": 4,
+      "document_ratio": 0.4
+    },
+    {
+      "line": "Clear all Apply",
+      "document_count": 4,
+      "document_ratio": 0.4
+    },
+    {
+      "line": "21 Articles",
+      "document_count": 3,
+      "document_ratio": 0.3
+    },
+    {
+      "line": "26 Articles",
+      "document_count": 3,
+      "document_ratio": 0.3
+    },
+    {
+      "line": "Showing results for",
+      "document_count": 3,
+      "document_ratio": 0.3
+    }
+  ],
+  "known_limitations": [
+    "Interactive JS calculator pages (e.g., EMI/SIP calculators) execute calculations client-side; static HTML text excludes dynamic runtime formulas without Playwright.",
+    "Non-English PDFs (Hindi/Urdu MITC & Schedule of Charges) depend on embedded Unicode fonts; scanned or custom-encoded PDFs without local Tesseract OCR are flagged rather than guessed.",
+    "Domain www.aubank.in sitemap/robots may present Cloudflare 403 WAF responses; crawler respectfully uses validated https://www.au.bank.in/ destinations without attempting WAF bypass."
+  ],
+  "selected_urls_audit": {
+    "total_rows": 10,
+    "unique_url_ids": 10,
+    "unique_source_urls": 10,
+    "unique_final_urls": 10,
+    "all_ids_unique": true,
+    "all_final_urls_unique": true,
+    "all_domains_approved": true,
+    "html_count": 6,
+    "pdf_count": 4,
+    "category_count": 8,
+    "has_rates_and_charges_docs": false,
+    "has_eligibility_and_policy_docs": false,
+    "flagged_for_review_count": 2,
+    "flagged_urls": [
+      {
+        "url_id": "AURA_URL_028",
+        "final_url": "https://www.au.bank.in/pdf/credit-card/Credit-Card-MITC-Hindi.pdf",
+        "primary_category": "Credit cards",
+        "content_type": "application/pdf",
+        "flags": [
+          "non_english_document"
+        ],
+        "reason": "Non-English document (valuable for multilingual testing; verify font/script extraction)."
+      },
+      {
+        "url_id": "AURA_URL_034",
+        "final_url": "https://www.au.bank.in/personal-banking/credit-cards/xpress-loan/xpress-loan-emi-calculator",
+        "primary_category": "Credit cards",
+        "content_type": "text/html",
+        "flags": [
+          "interactive_calculator_page"
+        ],
+        "reason": "Calculator page may rely on client-side JS widgets with limited static banking text."
+      }
+    ]
+  },
+  "urls_requiring_manual_review": [
+    {
+      "url_id": "AURA_URL_028",
+      "final_url": "https://www.au.bank.in/pdf/credit-card/Credit-Card-MITC-Hindi.pdf",
+      "primary_category": "Credit cards",
+      "content_type": "pdf",
+      "flags": [
+        "non_english_document",
+        "font_mapping_issue"
+      ],
+      "reasons": "Font encoding anomalies detected (cid=0, replacement_chars=355, raw_nul=1, ext_latin_glyphs=643).; Non-English document; verify script rendering and multilingual benchmark alignment."
+    },
+    {
+      "url_id": "AURA_URL_034",
+      "final_url": "https://www.au.bank.in/personal-banking/credit-cards/xpress-loan/xpress-loan-emi-calculator",
+      "primary_category": "Credit cards",
+      "content_type": "html",
+      "flags": [
+        "interactive_calculator_page"
+      ],
+      "reasons": "Interactive JS calculator page; static text may omit computed schedules."
+    }
+  ],
+  "output_files": {
+    "page_content_jsonl": "C:\\Users\\HI\\Desktop\\AUreka-Hackathon-by-AU-Bank\\evaluation\\data\\processed\\sample\\page_content.jsonl",
+    "metadata_jsonl": "C:\\Users\\HI\\Desktop\\AUreka-Hackathon-by-AU-Bank\\evaluation\\data\\processed\\sample\\metadata.jsonl",
+    "duplicate_content_csv": "C:\\Users\\HI\\Desktop\\AUreka-Hackathon-by-AU-Bank\\evaluation\\data\\processed\\sample\\duplicate_content.csv",
+    "failed_extractions_csv": "C:\\Users\\HI\\Desktop\\AUreka-Hackathon-by-AU-Bank\\evaluation\\data\\processed\\sample\\failed_extractions.csv",
+    "content_quality_csv": "C:\\Users\\HI\\Desktop\\AUreka-Hackathon-by-AU-Bank\\evaluation\\data\\processed\\sample\\content_quality.csv",
+    "download_manifest_json": "C:\\Users\\HI\\Desktop\\AUreka-Hackathon-by-AU-Bank\\evaluation\\data\\raw\\download_manifest.json",
+    "summary_json": "C:\\Users\\HI\\Desktop\\AUreka-Hackathon-by-AU-Bank\\evaluation\\results\\sample_content_extraction_summary.json"
+  }
+}

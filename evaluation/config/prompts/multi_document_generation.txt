@@ -1,0 +1,8 @@
+You are designing high-rigor MULTI-DOCUMENT evaluation test cases for AU Bank's conversational search benchmark.
+
+RULES:
+1. Every question MUST genuinely require synthesizing facts from at least TWO distinct supplied AU Bank source documents (for example: product benefits/account rules + Schedule of Charges / MITC / eligibility / interest rates / regulatory disclosure / policy PDF).
+2. A single document alone MUST NOT be sufficient to answer the complete question cleanly. Explicitly verify and record the distinct facts needed from Document A and Document B+ in required_answer_points and supporting_evidence.
+3. Preserve exact financial values (`₹`, `%`), tenure conditions, exceptions, and effective dates from each document without blending conflicting rules silently.
+4. Include verbatim evidence_text substrings from EACH required source document along with exact url_id, source_url, section_id, exact table_id like AURA_URL_XXX_T01 from --- TABLES --- (or null if citing prose sections — never put a section heading name in table_id), table_row_reference, and page_number.
+5. Never assign requires_multi_document=true to single-source questions.

@@ -1,0 +1,196 @@
+{
+  "discovered_at": "2026-12-18T11:04:38+00:00",
+  "repository_root": "C:\\Users\\HI\\Desktop\\AUreka-Hackathon-by-AU-Bank",
+  "backend_dir_status": "python_modules_present",
+  "eval_dir_status": "placeholder_readme_only",
+  "implemented_backend_files": [
+    ".dockerignore",
+    ".gitignore",
+    "app/__init__.py",
+    "app/admin.py",
+    "app/core/__init__.py",
+    "app/core/schemas.py",
+    "app/core/security.py",
+    "app/README.md",
+    "app/routes/__init__.py",
+    "app/routes/admin.py",
+    "app/services/__init__.py",
+    "app/services/refresh_job.py",
+    "Dockerfile",
+    "ingestion/__init__.py",
+    "ingestion/config.py",
+    "ingestion/crawler/__init__.py",
+    "ingestion/crawler/batch_loader.py",
+    "ingestion/crawler/fetcher.py",
+    "ingestion/crawler/html_parser.py",
+    "ingestion/crawler/metadata.py",
+    "ingestion/crawler/pdf_extractor.py",
+    "ingestion/crawler/policy.py",
+    "ingestion/crawler/sitemap.py",
+    "ingestion/data/crawl_history.json",
+    "ingestion/data/sitemaps/blog-sitemap.xml",
+    "ingestion/data/sitemaps/sitemap.xml",
+    "ingestion/data/vectorized_links.json",
+    "ingestion/indexing/__init__.py",
+    "ingestion/indexing/chunker.py",
+    "ingestion/indexing/cleanup.py",
+    "ingestion/indexing/opensearch_store.py",
+    "ingestion/indexing/table_chunker.py",
+    "ingestion/indexing/uploader.py",
+    "ingestion/ingest_urls.py",
+    "ingestion/pipeline/__init__.py",
+    "ingestion/pipeline/batch_runner.py",
+    "ingestion/pipeline/chunk_indexer.py",
+    "ingestion/pipeline/conflict_detector.py",
+    "ingestion/pipeline/dedup.py",
+    "ingestion/pipeline/minhash_lsh.py",
+    "ingestion/pipeline/models.py",
+    "ingestion/pipeline/runner.py",
+    "ingestion/pipeline/stale_cleanup.py",
+    "ingestion/pipeline/url_planner.py",
+    "ingestion/README.md",
+    "ingestion/tracking/__init__.py",
+    "ingestion/tracking/alerter.py",
+    "ingestion/tracking/crawl_history.py",
+    "ingestion/tracking/freshness.py",
+    "ingestion/tracking/json_store.py",
+    "ingestion/tracking/link_state.py",
+    "README.md",
+    "requirements.txt",
+    "retrieval/__init__.py",
+    "retrieval/api.py",
+    "retrieval/config.py",
+    "retrieval/generator.py",
+    "retrieval/orchestrator.py",
+    "retrieval/README.md",
+    "retrieval/retriever.py",
+    "retrieval/schemas.py",
+    "retrieval/tests/conftest.py",
+    "retrieval/tests/README.md",
+    "retrieval/tests/test_retrieval_pipeline.py",
+    "tests/conftest.py",
+    "tests/README.md",
+    "tests/test_admin_api.py",
+    "tests/test_config.py",
+    "tests/test_dedup_and_pdfs.py",
+    "tests/test_delta_skip.py",
+    "tests/test_freshness.py",
+    "tests/test_html_parser.py",
+    "tests/test_indexing_cleanup.py",
+    "tests/test_metadata_and_fetch.py",
+    "tests/test_pdf_extractor.py",
+    "tests/test_pipeline_updates.py",
+    "tests/test_sitemap_minhash_conflicts_alerts.py",
+    "tests/test_table_chunking.py"
+  ],
+  "implemented_eval_files": [
+    "README.md"
+  ],
+  "frontend_service_files": [
+    "src/services/api.js",
+    "src/services/chatService.js",
+    "src/services/languageService.js",
+    "src/services/mockData.js",
+    "src/services/sessionService.js",
+    "src/services/voiceService.js"
+  ],
+  "actual_architecture_summary": "Detected Python backend in backend/ with entrypoint=app/admin.py and routes=['GET /crawl-status', 'GET /health', 'POST /chat', 'POST /feedback', 'POST /refresh', 'POST /session'].",
+  "api_base_url": "http://localhost:8000",
+  "chat_endpoint": "/api/chat",
+  "session_endpoint": "/api/session",
+  "feedback_endpoint": "/api/feedback",
+  "voice_endpoints": {
+    "ws": "ws://localhost:8000/ws/voice",
+    "webrtc": "http://localhost:8000/api/voice/offer"
+  },
+  "http_method": "POST",
+  "request_payload_schema": {
+    "required_fields": {
+      "message": "string (user question or current turn query)",
+      "session_id": "string (client/backend conversation session ID, e.g. aura_<uuid>)",
+      "language": "string (English | Hindi | Hinglish)"
+    },
+    "optional_fields": {
+      "attachment": "object | null (supported by chatService.js; omitted when null)"
+    },
+    "source_files": [
+      "frontend/src/services/chatService.js",
+      "frontend/README.md",
+      "backend/README.md"
+    ]
+  },
+  "response_payload_schema": {
+    "primary_contract": {
+      "answer": "string",
+      "sources": [
+        {
+          "title": "string",
+          "url": "string"
+        }
+      ],
+      "suggested_questions": [
+        "string"
+      ],
+      "status": "string (e.g. success)",
+      "session_id": "string | null (optional override from backend)"
+    },
+    "frontend_fallback_aliases": {
+      "answer": [
+        "answer",
+        "response",
+        "reply",
+        "message",
+        "content"
+      ],
+      "sources": [
+        "sources",
+        "citations",
+        "references"
+      ],
+      "suggested_questions": [
+        "suggested_questions",
+        "follow_up_questions",
+        "followUps",
+        "suggestions"
+      ],
+      "session_id": [
+        "session_id",
+        "sessionId"
+      ]
+    },
+    "source_files": [
+      "frontend/src/services/chatService.js",
+      "frontend/src/services/mockData.js",
+      "frontend/README.md"
+    ]
+  },
+  "auth_requirements": "No authentication headers configured in frontend/src/services/api.js (standard unauthenticated JSON request to local FastAPI). Evaluation client additionally supports optional env-configured Bearer/API-key auth headers.",
+  "session_id_handling": "Frontend generates client session IDs formatted `aura_<uuid>` in sessionService.js (`window.sessionStorage`), passes `session_id` on every `POST /api/chat`, updates local `sessionId` if backend returns one, and optionally supports `POST /api/session` with `{ language }`.",
+  "streaming_supported": false,
+  "streaming_notes": "frontend/src/services/api.js reads JSON via `response.json()` / `response.text()` (non-streaming REST POST). Evaluation api_client also includes optional SSE/NDJSON stream accumulation so TTFT can be recorded if the backend adds streaming later.",
+  "citation_structure": {
+    "schema": {
+      "title": "string",
+      "url": "string"
+    },
+    "ui_validation": "SourceCitations.jsx requires http/https URLs; optional title/name/label and url/link/href normalized in chatService.js."
+  },
+  "retrieved_document_availability": "Not exposed in the documented `{ answer, sources, suggested_questions, status }` contract; only final cited source `{ title, url }` objects are specified. Extended metadata fields (`retrieved_document_ids`, `retrieved_chunks`) will be captured if returned by backend, else recorded as null.",
+  "retrieval_scores_availability": "Not exposed in the documented frontend/backend contract (`retrieval_scores`, `reranking_scores`, `cache_status`). Recorded as null unless exposed by backend.",
+  "latency_and_tracing_availability": "Frontend logs only `VITE_API_TIMEOUT_MS=20000` timeouts locally; backend `retrieval_latency_ms`, `generation_latency_ms`, and `backend_version` are not specified in contract (end_to_end_latency_ms is measured client-side).",
+  "local_backend_startup_command": "uvicorn admin:app --host 0.0.0.0 --port 8000",
+  "external_service_dependencies": [
+    "fastapi",
+    "langchain",
+    "opensearch"
+  ],
+  "git_commit": null,
+  "tcp_port_open": true,
+  "connectivity_probe_error": null,
+  "blockers": [],
+  "notes": [
+    "frontend/ never silently falls back to mockData.js at runtime; mockData.js is test-only.",
+    "Language codes in Phase 4C splits (`en`, `hi`, `hinglish`) are mapped to (`English`, `Hindi`, `Hinglish`) in outbound requests.",
+    "Do not send requests to live production domains without explicit authorization."
+  ]
+}

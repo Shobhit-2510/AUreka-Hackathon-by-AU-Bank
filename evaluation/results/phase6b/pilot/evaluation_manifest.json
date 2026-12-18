@@ -1,0 +1,169 @@
+{
+  "generated_at": "2026-12-18T17:18:17+00:00",
+  "stage": "pilot",
+  "evaluation_version": "phase6b-v1.0",
+  "rubric_version": "phase6b_claim_rubric_v1.0",
+  "dataset_version": "phase4c-2026-12-18-9b743e8cac",
+  "source_run_id": "phase5_fb93aef521",
+  "ground_truth_status": "LEVEL_B_PROVISIONAL_NOT_HUMAN_VERIFIED",
+  "baseline_v1_preserved": true,
+  "input_hashes_before": {
+    "data/benchmark/splits/provisional_smoke_test.jsonl": {
+      "exists": true,
+      "sha256": "eb6d5d3b33bdc7b2165fb45ff5beae10de817cc8cc34c8fa2d90376187b37c81",
+      "size_bytes": 156066
+    },
+    "data/benchmark/provisional_ground_truth.jsonl": {
+      "exists": true,
+      "sha256": "201166a29d5cf089357d4fda60ad894bfa802a96d3e1b1002ce3e950fb3a3a85",
+      "size_bytes": 753816
+    },
+    "data/responses/smoke_test_responses.jsonl": {
+      "exists": true,
+      "sha256": "c3ef2ed60868405a28521218ffd4cd65836b2f85669550404067c981395f6c47",
+      "size_bytes": 119139
+    },
+    "data/processed/page_content.jsonl": {
+      "exists": true,
+      "sha256": "d948ff7412b37786423ded638222bd12a0d62305c151087f01633e40f46bb0bf",
+      "size_bytes": 3377211
+    },
+    "data/evaluation/cited_evidence_cache.jsonl": {
+      "exists": true,
+      "sha256": "4af9c35c5fb374ad6a2a01994880b88d955222e0579418db9d68117d32bfafc9",
+      "size_bytes": 286369
+    },
+    "results/phase6_question_scores.csv": {
+      "exists": true,
+      "sha256": "af78c4a3dae90571e50a253e6d0e2a2b247762392e0ceb7ef8e12827a8eebd2f",
+      "size_bytes": 37091
+    },
+    "results/phase6_evaluation_summary.json": {
+      "exists": true,
+      "sha256": "4ead6f5c2a73722b8ab62bd523a67aa8c2a9ffbb2783fe6e5e4bbff556f1003d",
+      "size_bytes": 20750
+    },
+    "results/baselines/v1/evaluation_summary.json": {
+      "exists": true,
+      "sha256": "4ead6f5c2a73722b8ab62bd523a67aa8c2a9ffbb2783fe6e5e4bbff556f1003d",
+      "size_bytes": 20750
+    },
+    "results/smoke_failure_analysis.csv": {
+      "exists": true,
+      "sha256": "073f7ce1cc0ce1a3e0250f40ec7cd6ad64eca8946b0f6084a39ddad663e053e2",
+      "size_bytes": 76558
+    },
+    "results/dataset_manifest.json": {
+      "exists": true,
+      "sha256": "24a49fbb80c50a8617abeabcbbe75c4e03f781c41cbd5dfc80c6616aa5daba5d",
+      "size_bytes": 2011
+    },
+    "config/evaluation.yaml": {
+      "exists": true,
+      "sha256": "8ae59bfa3363b711240bd543b16b950030e8c8f414630ad0226c061e72459b08",
+      "size_bytes": 2671
+    }
+  },
+  "input_hashes_after": {
+    "data/benchmark/splits/provisional_smoke_test.jsonl": {
+      "exists": true,
+      "sha256": "eb6d5d3b33bdc7b2165fb45ff5beae10de817cc8cc34c8fa2d90376187b37c81",
+      "size_bytes": 156066
+    },
+    "data/benchmark/provisional_ground_truth.jsonl": {
+      "exists": true,
+      "sha256": "201166a29d5cf089357d4fda60ad894bfa802a96d3e1b1002ce3e950fb3a3a85",
+      "size_bytes": 753816
+    },
+    "data/responses/smoke_test_responses.jsonl": {
+      "exists": true,
+      "sha256": "c3ef2ed60868405a28521218ffd4cd65836b2f85669550404067c981395f6c47",
+      "size_bytes": 119139
+    },
+    "data/processed/page_content.jsonl": {
+      "exists": true,
+      "sha256": "d948ff7412b37786423ded638222bd12a0d62305c151087f01633e40f46bb0bf",
+      "size_bytes": 3377211
+    },
+    "data/evaluation/cited_evidence_cache.jsonl": {
+      "exists": true,
+      "sha256": "4af9c35c5fb374ad6a2a01994880b88d955222e0579418db9d68117d32bfafc9",
+      "size_bytes": 286369
+    },
+    "results/phase6_question_scores.csv": {
+      "exists": true,
+      "sha256": "af78c4a3dae90571e50a253e6d0e2a2b247762392e0ceb7ef8e12827a8eebd2f",
+      "size_bytes": 37091
+    },
+    "results/phase6_evaluation_summary.json": {
+      "exists": true,
+      "sha256": "4ead6f5c2a73722b8ab62bd523a67aa8c2a9ffbb2783fe6e5e4bbff556f1003d",
+      "size_bytes": 20750
+    },
+    "results/baselines/v1/evaluation_summary.json": {
+      "exists": true,
+      "sha256": "4ead6f5c2a73722b8ab62bd523a67aa8c2a9ffbb2783fe6e5e4bbff556f1003d",
+      "size_bytes": 20750
+    },
+    "results/smoke_failure_analysis.csv": {
+      "exists": true,
+      "sha256": "073f7ce1cc0ce1a3e0250f40ec7cd6ad64eca8946b0f6084a39ddad663e053e2",
+      "size_bytes": 76558
+    },
+    "results/dataset_manifest.json": {
+      "exists": true,
+      "sha256": "24a49fbb80c50a8617abeabcbbe75c4e03f781c41cbd5dfc80c6616aa5daba5d",
+      "size_bytes": 2011
+    },
+    "config/evaluation.yaml": {
+      "exists": true,
+      "sha256": "8ae59bfa3363b711240bd543b16b950030e8c8f414630ad0226c061e72459b08",
+      "size_bytes": 2671
+    }
+  },
+  "output_hashes": {
+    "category_metrics.csv": "f9a088c09351bb850893a29f72411eb5bf4e916c7bc23c711def9ec87a3848f8",
+    "citation_verification.csv": "69f921b86e41b33e72b61a116585f4b5c35ede4bfada7e3e855b95d88456be0b",
+    "claim_verification.csv": "3097fb97ad608f3b7c7012eca7264fe62b3aa575e32648dbac1443662e9aec96",
+    "completeness_details.csv": "17a8217766861d442304af8638fb4a1b7475bcd34cc8f7011988f032b1e52f7e",
+    "evaluation_summary.json": "c9319214b94df2a7aa85617bd43f9d688e4be57a04b704e846c863455c9c9040",
+    "failed_questions_and_answers.csv": "0a7a3ddd83c2ae7d33315af1500b9e6cf115d537a8e521751509d0d2f8a81002",
+    "human_review_queue.csv": "63898043b15d23f75e2553fa08761b8fbdc84ffbafdd6d5288506d471e5f5499",
+    "language_metrics.csv": "34a28e3e4d2fb7f21898a9475a6dc6c7ed27ab002b96c327d200a2eac87359b4",
+    "latency_summary.json": "88ee41ea4c1630e3c7ab1e324addc6dc735d714635352a3cf3734bd3397cc55f",
+    "phase6b_pilot_report.md": "dc5f9948d71e86214c0e8173aacc5b3d3699375ba913ce939bd580e3c98bc9da",
+    "question_scores.csv": "c7cb8dedce58dd39b9f2caf92c994797c92a874fca0c768944a22d4d4b2af446",
+    "readiness_summary.json": "96bf96688c80f977c8dfd08cd21fe388cd9c2f3757813a448c521ca2abe8b949",
+    "retrieval_readiness.json": "fa24d02c58ee1aa87ed7c996c5e8fad763a79f7d49899826a425162aa6690c5e",
+    "target_compliance.csv": "f6635022fa8f740d469315c3571841a063fbfd9a0d1fabe3a5d8170a10fc6eef"
+  },
+  "judge_telemetry": {
+    "active_model": "gemini-3.1-flash-lite",
+    "api_request_count": 5,
+    "input_tokens": 8121,
+    "output_tokens": 2360,
+    "thought_tokens": 0,
+    "total_tokens": 10481,
+    "model_failovers": [
+      {
+        "from": "gemini-3.8-flash",
+        "to": "gemini-3.1-flash-lite",
+        "task": "phase6b_claim_judge_AURA_Q_0094"
+      }
+    ],
+    "api_failures_count": 1,
+    "api_failures": [
+      {
+        "timestamp": "2026-12-18T17:18:09+00:00",
+        "model": "gemini-3.8-flash",
+        "task": "phase6b_claim_judge_AURA_Q_0094",
+        "error": "InternalServerError: Error code: 503 - {'error': {'message': 'gemini-3.8-flash is currently experiencing high demand, spikes in demand are usually temporary. Please try again later.', 'code': 'service_unavailable'}}"
+      }
+    ],
+    "estimated_cost_usd": 0.001756,
+    "authorized": true,
+    "authorization_blocker": null,
+    "judge_failures": [],
+    "judge_failures_count": 0
+  }
+}

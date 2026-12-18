@@ -1,0 +1,422 @@
+# Category quotas and classification signals for AU Bank URL categorization (Total = 100)
+
+categories:
+  Savings accounts:
+    target_quota: 10
+    description: "Retail, premium, digital, women, senior citizen, and zero-balance savings accounts."
+    url_keywords:
+      - "/savings-account"
+      - "savings-account"
+      - "bsbda"
+      - "au-royale"
+      - "au-ivy"
+      - "au-eternity"
+      - "digital-savings"
+      - "abhi-savings"
+    title_meta_keywords:
+      - "savings account"
+      - "royale savings"
+      - "digital savings"
+      - "ivy banking"
+      - "minimum balance"
+      - "average monthly balance"
+    negative_keywords:
+      - "interest-rate"
+      - "interest-calculator"
+      - "/blogs/"
+    evaluation_types:
+      - "simple_factual"
+      - "complex_banking"
+      - "product_comparison"
+      - "eligibility_documentation"
+      - "multilingual"
+
+  Current and salary accounts:
+    target_quota: 6
+    description: "Business current accounts and corporate/institutional salary accounts."
+    url_keywords:
+      - "/current-account"
+      - "current-account"
+      - "salary-account"
+      - "au-salary-account"
+      - "swadesh-current"
+      - "royale-business"
+      - "eternity-business"
+    title_meta_keywords:
+      - "current account"
+      - "salary account"
+      - "business account"
+      - "corporate salary"
+    negative_keywords:
+      - "/blogs/"
+    evaluation_types:
+      - "simple_factual"
+      - "complex_banking"
+      - "product_comparison"
+      - "eligibility_documentation"
+
+  Fixed and recurring deposits:
+    target_quota: 8
+    description: "Fixed deposits, tax-saving FDs, green FDs, sweep-in deposits, and recurring deposits."
+    url_keywords:
+      - "/term-deposits"
+      - "fixed-deposit"
+      - "recurring-deposit"
+      - "tax-saving-fixed-deposit"
+      - "green-fd"
+      - "sweep-in"
+      - "step-up-recurring"
+    title_meta_keywords:
+      - "fixed deposit"
+      - "recurring deposit"
+      - "term deposit"
+      - "green fixed deposit"
+      - "sweep-in"
+      - "fd"
+      - "rd"
+    negative_keywords:
+      - "interest-rate"
+      - "fd-calculator"
+      - "/blogs/"
+    evaluation_types:
+      - "simple_factual"
+      - "complex_banking"
+      - "product_comparison"
+      - "multi_document_retrieval"
+
+  Credit cards:
+    target_quota: 10
+    description: "Consumer, premium, and commercial credit cards, rewards, and card features."
+    url_keywords:
+      - "/credit-cards"
+      - "credit-card"
+      - "zenith"
+      - "vetta"
+      - "altura"
+      - "lit-credit"
+      - "swipeup"
+      - "traverse-credit-card"
+      - "ixigo"
+      - "nomo"
+    title_meta_keywords:
+      - "credit card"
+      - "lounge access"
+      - "reward points"
+      - "cashback credit card"
+    negative_keywords:
+      - "/nri-banking/"
+      - "/documents"
+      - "/blogs/"
+    evaluation_types:
+      - "simple_factual"
+      - "complex_banking"
+      - "product_comparison"
+      - "interest_rates_charges"
+
+  Debit cards:
+    target_quota: 4
+    description: "Debit card variants, ATM limits, lounge benefits, and card security features."
+    url_keywords:
+      - "/debit-cards"
+      - "debit-card"
+      - "rupay-debit"
+      - "visa-debit"
+      - "platinum-debit"
+    title_meta_keywords:
+      - "debit card"
+      - "atm withdrawal"
+      - "debit card benefits"
+    negative_keywords:
+      - "soc.pdf"
+      - "service-fee"
+      - "/blogs/"
+    evaluation_types:
+      - "simple_factual"
+      - "product_comparison"
+      - "interest_rates_charges"
+
+  Loans:
+    target_quota: 12
+    description: "Home, personal, vehicle, gold, business, education, and loan-against-property products."
+    url_keywords:
+      - "/home-loan"
+      - "/personal-loan"
+      - "/vehicle-loan"
+      - "/gold-loan"
+      - "/loans"
+      - "/loan/"
+      - "business-loan"
+      - "loan-against-property"
+      - "xpress-loan"
+      - "emi-calculator"
+    title_meta_keywords:
+      - "home loan"
+      - "personal loan"
+      - "vehicle loan"
+      - "gold loan"
+      - "business loan"
+      - "loan against property"
+      - "construction equipment loan"
+    negative_keywords:
+      - "/blogs/"
+      - "consent-for-"
+    evaluation_types:
+      - "simple_factual"
+      - "complex_banking"
+      - "product_comparison"
+      - "eligibility_documentation"
+      - "interest_rates_charges"
+
+  Interest rates:
+    target_quota: 5
+    description: "Official savings, FD, RD, FCNR, MCLR, and historical ROI interest rate pages."
+    url_keywords:
+      - "/interest-rates"
+      - "/interest-rate"
+      - "interest-rates"
+      - "/mclr"
+      - "rates-previous-quarter"
+      - "interest-calculator"
+    title_meta_keywords:
+      - "interest rate"
+      - "interest rates"
+      - "rate of interest"
+      - "mclr"
+      - "repo linked"
+      - "roi"
+    negative_keywords:
+      - "/blogs/"
+    evaluation_types:
+      - "simple_factual"
+      - "interest_rates_charges"
+      - "multi_document_retrieval"
+      - "freshness_conflict"
+
+  Fees and schedule of charges:
+    target_quota: 7
+    description: "Service fees, tariffs, MITC, and official Schedule of Charges pages and PDFs."
+    url_keywords:
+      - "/service-fee"
+      - "schedule-of-charges"
+      - "service-fees"
+      - "charges"
+      - "tariff"
+      - "-soc.pdf"
+      - "mitc"
+      - "fincare-service-fee"
+    title_meta_keywords:
+      - "schedule of charges"
+      - "service fee"
+      - "service fees"
+      - "charges"
+      - "tariff"
+      - "penalty"
+      - "non-maintenance"
+    negative_keywords:
+      - "/blogs/"
+    evaluation_types:
+      - "simple_factual"
+      - "interest_rates_charges"
+      - "multi_document_retrieval"
+      - "freshness_conflict"
+
+  Eligibility and documentation:
+    target_quota: 6
+    description: "KYC requirements, officially valid documents, credit card/loan documents, and eligibility guides."
+    url_keywords:
+      - "officially-valid-documents"
+      - "/documents"
+      - "kyc-and-re-kyc"
+      - "rekyc"
+      - "what-is-kyc"
+      - "what-is-full-kyc"
+      - "what-is-video-kyc"
+      - "kyc-tips"
+      - "eligible"
+      - "eligibility"
+      - "aadhaar-services"
+    title_meta_keywords:
+      - "officially valid documents"
+      - "required documents"
+      - "documents required"
+      - "eligibility"
+      - "kyc"
+      - "video kyc"
+      - "re-kyc"
+      - "ckyc"
+    negative_keywords:
+      - "/blogs/"
+    evaluation_types:
+      - "eligibility_documentation"
+      - "simple_factual"
+      - "multi_document_retrieval"
+      - "multilingual"
+
+  Digital banking and UPI:
+    target_quota: 6
+    description: "AU 0101 mobile banking, NetBanking, UPI, WhatsApp banking, Digital Banking Units, and FASTag."
+    url_keywords:
+      - "/digital-banking"
+      - "/digital-payments"
+      - "au-0101"
+      - "au0101"
+      - "/upi"
+      - "whatsapp-banking"
+      - "digital-banking-units"
+      - "positive-pay"
+      - "video-banking"
+    title_meta_keywords:
+      - "au 0101"
+      - "netbanking"
+      - "mobile banking"
+      - "upi"
+      - "digital banking"
+      - "whatsapp banking"
+      - "imps"
+      - "neft"
+      - "rtgs"
+    negative_keywords:
+      - "/faqs"
+      - "/blogs/"
+    evaluation_types:
+      - "simple_factual"
+      - "complex_banking"
+      - "ambiguous_multi_turn"
+      - "customer_support_escalation"
+
+  Customer support and grievances:
+    target_quota: 6
+    description: "Contact us, customer care, grievance redressal, fraud reporting, safe banking, and escalation."
+    url_keywords:
+      - "/support/contact-us"
+      - "/support"
+      - "grievance"
+      - "ombudsman"
+      - "fraud-and-scam"
+      - "safe-banking"
+      - "digital-arrest"
+      - "complaint"
+      - "branch-locator"
+    title_meta_keywords:
+      - "customer care"
+      - "contact us"
+      - "grievance"
+      - "redressal"
+      - "fraud"
+      - "scam"
+      - "safe banking"
+      - "helpline"
+      - "escalation"
+    negative_keywords:
+      - "/blogs/"
+    evaluation_types:
+      - "customer_support_escalation"
+      - "simple_factual"
+      - "ambiguous_multi_turn"
+      - "multilingual"
+
+  FAQs:
+    target_quota: 6
+    description: "Dedicated FAQ pages and official support Q&A knowledge articles."
+    url_keywords:
+      - "/faqs"
+      - "/faq"
+      - "/how-can-i-"
+      - "/how-do-i-"
+      - "/how-to-"
+      - "/what-is-"
+      - "/which-"
+    title_meta_keywords:
+      - "faqs"
+      - "frequently asked questions"
+      - "how can i"
+      - "how do i"
+      - "how to"
+    negative_keywords:
+      - "/blogs/"
+    evaluation_types:
+      - "simple_factual"
+      - "ambiguous_multi_turn"
+      - "multilingual"
+      - "customer_support_escalation"
+
+  Policies and regulatory disclosures:
+    target_quota: 6
+    description: "Privacy policy, terms and conditions, regulatory disclosures, banking policies, and product statements."
+    url_keywords:
+      - "/privacy-policy"
+      - "/terms-and-conditions"
+      - "/reports/regulatory-disclosures"
+      - "/reports/disclosures"
+      - "/sustainability-disclosures"
+      - "/investors/secretarial-policies"
+      - "commission-disclosure"
+      - "policy"
+      - "disclosure"
+      - "/tnc"
+    title_meta_keywords:
+      - "privacy policy"
+      - "terms and conditions"
+      - "regulatory disclosure"
+      - "pillar iii"
+      - "product disclosure"
+      - "secretarial polic"
+      - "cross-border"
+      - "banking policy"
+    negative_keywords:
+      - "/campaign/"
+      - "/blogs/"
+    evaluation_types:
+      - "regulatory_policy"
+      - "complex_banking"
+      - "multi_document_retrieval"
+      - "freshness_conflict"
+
+  NRI banking:
+    target_quota: 4
+    description: "NRI savings accounts, NRE/NRO deposits, NRI credit cards, UPI for NRIs, and PIS."
+    url_keywords:
+      - "/nri-banking"
+      - "nri-savings"
+      - "upi-for-nris"
+      - "nri-or-nre"
+      - "portfolio-investment-scheme"
+      - "au-fcnr"
+      - "rfc-fixed-deposit"
+    title_meta_keywords:
+      - "nri"
+      - "nre"
+      - "nro"
+      - "fcnr"
+      - "non-resident"
+    negative_keywords:
+      - "/blogs/"
+    evaluation_types:
+      - "simple_factual"
+      - "complex_banking"
+      - "eligibility_documentation"
+      - "product_comparison"
+
+  Insurance and investments:
+    target_quota: 4
+    description: "Life, health, general insurance, mutual funds, and wealth investment products."
+    url_keywords:
+      - "/insurance-service"
+      - "/life-insurance"
+      - "/health-insurance"
+      - "/mutual-funds"
+      - "/investment"
+      - "/insurance-mutual-funds"
+    title_meta_keywords:
+      - "insurance"
+      - "mutual fund"
+      - "investment plan"
+      - "term plan"
+      - "wealth"
+    negative_keywords:
+      - "commission-disclosure"
+      - "/blogs/"
+    evaluation_types:
+      - "simple_factual"
+      - "complex_banking"
+      - "product_comparison"

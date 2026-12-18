@@ -1,0 +1,80 @@
+# AUra Phase 6B — Target-Based RAG Evaluation Configuration
+# Ground Truth Status: LEVEL_B_PROVISIONAL_NOT_HUMAN_VERIFIED
+
+evaluation_version: "phase6b-v1.0"
+rubric_version: "phase6b_claim_rubric_v1.0"
+smoke_dataset_size_expected: 50
+
+paths:
+  # Read-only input artifacts (NEVER overwritten)
+  smoke_split_jsonl: "data/benchmark/splits/provisional_smoke_test.jsonl"
+  provisional_ground_truth_jsonl: "data/benchmark/provisional_ground_truth.jsonl"
+  smoke_responses_jsonl: "data/responses/smoke_test_responses.jsonl"
+  page_content_jsonl: "data/processed/page_content.jsonl"
+  cited_evidence_cache_jsonl: "data/evaluation/cited_evidence_cache.jsonl"
+  phase6a_question_scores_csv: "results/phase6_question_scores.csv"
+  phase6a_summary_json: "results/phase6_evaluation_summary.json"
+  baseline_v1_summary_json: "results/baselines/v1/evaluation_summary.json"
+  smoke_failure_analysis_csv: "results/smoke_failure_analysis.csv"
+  dataset_manifest_json: "results/dataset_manifest.json"
+  heldout_split_plan_json: "data/benchmark/splits/heldout_split_plan.json"
+  unresolved_cases_jsonl: "data/benchmark/unresolved_cases.jsonl"
+
+  # Phase 6B caches, outputs, and report (isolated from Phase 6A)
+  judge_checkpoint_jsonl: "data/evaluation/judge_checkpoints/phase6b_claim_judge_decisions.jsonl"
+  output_dir: "results/phase6b"
+  report_md: "reports/phase6b_smoke_evaluation_report.md"
+  log_file: "logs/phase6b_evaluation.log"
+
+allowed_official_domains:
+  - "au.bank.in"
+  - "aubank.in"
+
+homepage_paths:
+  - ""
+  - "/"
+  - "/home"
+  - "/index.html"
+
+# Strict target thresholds (greater-than / less-than / >= preserved strictly)
+targets:
+  answer_correctness_pct: 95.0           # > 95%
+  citation_source_accuracy_pct: 95.0     # > 95%
+  retrieval_precision_at_5_pct: 80.0     # > 80%
+  retrieval_recall_at_25_pct: 90.0       # > 90%
+  answer_completeness_pct: 90.0          # > 90%
+  ragas_faithfulness_pct: 95.0           # > 95%
+  unsupported_claim_rate_pct: 1.0        # < 1%
+  refusal_escalation_accuracy_pct: 98.0  # > 98%
+  latency_p50_seconds: 2.0               # < 2s
+  latency_p95_seconds: 4.0               # < 4s
+  language_parity_max_diff_pp: 5.0       # <= 5 percentage points vs English
+  ragas_context_recall_pct: 90.0         # > 90%
+  human_evaluation_min_rating: 4.0       # >= 4.0 / 5.0
+
+retrieval:
+  evaluation_unit: "document_url"
+  precision_k: 5
+  recall_k: 25
+
+llm_judge:
+  prompt_path: "prompts/phase6b_claim_judge.txt"
+  pilot_question_ids:
+    - "AURA_Q_0094"  # Phase 6A FULLY_CORRECT
+    - "AURA_Q_0089"  # Phase 6A PARTIALLY_CORRECT
+    - "AURA_Q_0049"  # Phase 6A INCORRECT (polarity contradiction)
+    - "AURA_Q_0116"  # Phase 6A UNEXPECTED_ABSTENTION
+    - "AURA_Q_0031"  # Phase 6A API_ERROR (HTTP 500)
+  require_permission_confirmation: true
+  temperature: 0.0
+  max_output_tokens: 3072
+  timeout_seconds: 45
+  request_delay_seconds: 0.8
+  max_retries: 2
+  backoff_min_seconds: 2.0
+  backoff_max_seconds: 12.0
+  max_requests_per_run: 40
+  max_total_tokens_budget: 450000
+  store_interactions: false
+  estimated_cost_per_1m_input_usd: 0.10
+  estimated_cost_per_1m_output_usd: 0.40

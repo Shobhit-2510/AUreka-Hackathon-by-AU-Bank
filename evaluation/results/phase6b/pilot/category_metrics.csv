@@ -1,0 +1,6 @@
+﻿primary_category,total_questions,fully_correct,partially_correct,incorrect,unexpected_abstention,api_error,review_required,provisional_strict_correctness_pct,mean_completeness_pct,total_factual_claims,citation_source_accuracy_pct,unsupported_claim_rate_pct,mean_latency_seconds
+credit_cards,1,0,1,0,0,0,0,0.0,66.67,9,55.56,44.44,4.783
+current_and_salary_accounts,1,1,0,0,0,0,0,100.0,100.0,5,100.0,0.0,15.001
+eligibility_and_documentation,1,0,0,0,1,0,0,0.0,0.0,0,,,3.185
+fees_and_schedule_of_charges,1,0,0,0,0,1,0,0.0,0.0,0,,,2.293
+nri_banking,1,0,0,1,0,0,0,0.0,0.0,7,71.43,28.57,6.565

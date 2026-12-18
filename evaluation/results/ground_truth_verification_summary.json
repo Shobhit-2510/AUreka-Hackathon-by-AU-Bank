@@ -1,0 +1,378 @@
+{
+  "phase": "Phase 4 - Ground-Truth Verification",
+  "generated_at": "2026-12-17T17:15:47+00:00",
+  "ground_truth_finalized": false,
+  "total_reviewed_cases": 500,
+  "automatically_validated_cases": 250,
+  "cases_requiring_review": 228,
+  "cases_requiring_correction": 22,
+  "rejected_cases": 0,
+  "human_verified_cases": 0,
+  "pending_manual_review_cases": 500,
+  "automated_status_counts": {
+    "AUTO_PASS": 250,
+    "NEEDS_REVIEW": 228,
+    "CORRECTION_REQUIRED": 22
+  },
+  "manual_review_tier_counts": {
+    "P0_CORRECTION_REQUIRED": 22,
+    "P1_FINANCIAL_REGULATORY_OR_REPAIRED": 221,
+    "P2_MULTILINGUAL_SAFETY_OR_NUANCE": 62,
+    "P3_AUTO_PASS_SPOT_CHECK": 195
+  },
+  "evidence_verification": {
+    "top_level_evidence_items": 657,
+    "phase3_strict_exact_before": 554,
+    "phase3_strict_exact_rate_before": 0.8432,
+    "top_level_exact_before": 563,
+    "top_level_exact_after": 657,
+    "evidence_matching_rate_before": 0.8432,
+    "table_normalized_matching_rate_before": 0.8569,
+    "evidence_matching_rate_after": 1.0,
+    "all_evidence_items_including_turns": 783,
+    "all_exact_before": 669,
+    "all_exact_after": 783,
+    "all_evidence_matching_rate_before": 0.8544,
+    "all_evidence_matching_rate_after": 1.0,
+    "corrected_evidence_matches": 114,
+    "raw_file_verified_items": 783,
+    "repair_method_counts": {
+      "table_row_repaired": 12,
+      "ellipsis_contiguous_slice": 16,
+      "section_line_window_slice": 83,
+      "ellipsis_primary_clause_slice": 3
+    }
+  },
+  "quality_and_factual_findings": {
+    "issue_code_counts": {
+      "INCOMPLETE_REQUIRED_ANSWER_POINTS": 36,
+      "FINANCIAL_INCREMENTAL_SLAB_OMISSION": 11,
+      "MULTIDOC_SINGLE_SOURCE_MAY_SUFFICE": 9,
+      "NUMBER_IN_SOURCE_NOT_IN_EXCERPT": 4,
+      "CRITICAL_FINANCIAL_TENURE_MISMATCH": 1,
+      "OMITTED_EVIDENCE_QUALIFIER": 3,
+      "MULTILINGUAL_HINDI_SCRIPT_DEFICIT": 6
+    },
+    "financial_numerical_inconsistencies_count": 16,
+    "financial_numerical_inconsistency_qids": [
+      "AURA_Q_0042",
+      "AURA_Q_0141",
+      "AURA_Q_0175",
+      "AURA_Q_0212",
+      "AURA_Q_0214",
+      "AURA_Q_0215",
+      "AURA_Q_0221",
+      "AURA_Q_0301",
+      "AURA_Q_0309",
+      "AURA_Q_0314",
+      "AURA_Q_0315",
+      "AURA_Q_0336",
+      "AURA_Q_0342",
+      "AURA_Q_0343",
+      "AURA_Q_0344",
+      "AURA_Q_0357"
+    ],
+    "remaining_unsupported_or_incomplete_claims_count": 36,
+    "remaining_unsupported_or_incomplete_claim_qids": [
+      "AURA_Q_0032",
+      "AURA_Q_0093",
+      "AURA_Q_0096",
+      "AURA_Q_0114",
+      "AURA_Q_0138",
+      "AURA_Q_0149",
+      "AURA_Q_0196",
+      "AURA_Q_0197",
+      "AURA_Q_0220",
+      "AURA_Q_0229",
+      "AURA_Q_0233",
+      "AURA_Q_0277",
+      "AURA_Q_0278",
+      "AURA_Q_0279",
+      "AURA_Q_0311",
+      "AURA_Q_0317",
+      "AURA_Q_0378",
+      "AURA_Q_0387",
+      "AURA_Q_0427",
+      "AURA_Q_0447",
+      "AURA_Q_0448",
+      "AURA_Q_0455",
+      "AURA_Q_0459",
+      "AURA_Q_0461",
+      "AURA_Q_0462",
+      "AURA_Q_0463",
+      "AURA_Q_0464",
+      "AURA_Q_0466",
+      "AURA_Q_0469",
+      "AURA_Q_0470",
+      "AURA_Q_0472",
+      "AURA_Q_0475",
+      "AURA_Q_0484",
+      "AURA_Q_0485",
+      "AURA_Q_0492",
+      "AURA_Q_0496"
+    ],
+    "multi_doc_issue_count": 9,
+    "multi_doc_issue_qids": [
+      "AURA_Q_0134",
+      "AURA_Q_0155",
+      "AURA_Q_0303",
+      "AURA_Q_0305",
+      "AURA_Q_0307",
+      "AURA_Q_0324",
+      "AURA_Q_0339",
+      "AURA_Q_0340",
+      "AURA_Q_0346"
+    ],
+    "near_exact_semantic_duplicate_pair_count": 0,
+    "near_exact_semantic_duplicate_pairs": []
+  },
+  "distribution_audit": {
+    "difficulty_counts": {
+      "easy": 241,
+      "hard": 32,
+      "medium": 227
+    },
+    "question_type_counts": {
+      "adversarial_prompt_injection": 20,
+      "ambiguous_multi_turn": 40,
+      "complex_banking": 50,
+      "customer_support_escalation": 20,
+      "eligibility_documentation": 40,
+      "freshness_conflict": 20,
+      "interest_rates_charges": 40,
+      "multi_document_retrieval": 50,
+      "multilingual": 50,
+      "out_of_scope": 20,
+      "product_comparison": 50,
+      "simple_factual": 100
+    },
+    "primary_category_counts": {
+      "credit_cards": 37,
+      "current_and_salary_accounts": 32,
+      "customer_support_and_grievances": 34,
+      "debit_cards": 24,
+      "digital_banking_and_upi": 21,
+      "eligibility_and_documentation": 45,
+      "faqs": 18,
+      "fees_and_schedule_of_charges": 32,
+      "fixed_and_recurring_deposits": 37,
+      "insurance_and_investments": 13,
+      "interest_rates": 41,
+      "loans": 28,
+      "nri_banking": 19,
+      "out_of_scope": 20,
+      "policies_and_regulatory_disclosures": 18,
+      "savings_accounts": 61,
+      "security_and_adversarial": 20
+    }
+  },
+  "source_coverage_gaps": {
+    "total_phase1_selected_urls": 100,
+    "coverage_status_counts": {
+      "USED_IN_BENCHMARK": 54,
+      "UNUSED_APPROVED": 30,
+      "EXCLUDED_PHASE2": 16
+    },
+    "approved_used_urls": 54,
+    "approved_unused_urls": 30,
+    "excluded_phase2_urls": 16,
+    "used_approved_by_category": {
+      "credit_cards": 3,
+      "current_and_salary_accounts": 5,
+      "customer_support_and_grievances": 3,
+      "debit_cards": 4,
+      "digital_banking_and_upi": 4,
+      "eligibility_and_documentation": 6,
+      "faqs": 2,
+      "fees_and_schedule_of_charges": 2,
+      "fixed_and_recurring_deposits": 5,
+      "insurance_and_investments": 2,
+      "interest_rates": 4,
+      "loans": 4,
+      "nri_banking": 2,
+      "policies_and_regulatory_disclosures": 2,
+      "savings_accounts": 6
+    },
+    "unused_approved_by_category": {
+      "credit_cards": 4,
+      "current_and_salary_accounts": 1,
+      "customer_support_and_grievances": 1,
+      "digital_banking_and_upi": 2,
+      "faqs": 4,
+      "fixed_and_recurring_deposits": 2,
+      "insurance_and_investments": 2,
+      "loans": 4,
+      "nri_banking": 2,
+      "policies_and_regulatory_disclosures": 4,
+      "savings_accounts": 4
+    },
+    "excluded_by_category": {
+      "credit_cards": 3,
+      "customer_support_and_grievances": 2,
+      "fees_and_schedule_of_charges": 5,
+      "fixed_and_recurring_deposits": 1,
+      "interest_rates": 1,
+      "loans": 4
+    },
+    "top_unused_high_signal_sources": [
+      {
+        "url_id": "AURA_URL_073",
+        "primary_category": "digital_banking_and_upi",
+        "page_title": "Government Schemes & Subsidies for Businesses in India | AU Small Finance Bank",
+        "word_count": 2939,
+        "table_count": 0,
+        "financial_signal_count": 96,
+        "final_url": "https://www.au.bank.in/business-banking/government-schemes-and-subsidies"
+      },
+      {
+        "url_id": "AURA_URL_029",
+        "primary_category": "credit_cards",
+        "page_title": "Standalone Document Transportation Fees (PDF)",
+        "word_count": 887,
+        "table_count": 11,
+        "financial_signal_count": 70,
+        "final_url": "https://www.au.bank.in/pdf/credit-card/Standalone_Document-Transportation_Fees.pdf"
+      },
+      {
+        "url_id": "AURA_URL_100",
+        "primary_category": "insurance_and_investments",
+        "page_title": "Insurance Commission Disclosures | AU Small Finance Bank",
+        "word_count": 459,
+        "table_count": 2,
+        "financial_signal_count": 31,
+        "final_url": "https://www.au.bank.in/personal-banking/insurance-service/insurance-commission-disclosure"
+      },
+      {
+        "url_id": "AURA_URL_074",
+        "primary_category": "digital_banking_and_upi",
+        "page_title": "AU Salary Value & Platinum - Terms & Conditions | AU Small Finance Bank",
+        "word_count": 1144,
+        "table_count": 0,
+        "financial_signal_count": 26,
+        "final_url": "https://www.au.bank.in/au-salary-value-and-platinum-tnc"
+      },
+      {
+        "url_id": "AURA_URL_006",
+        "primary_category": "savings_accounts",
+        "page_title": "AU Platinum World Program - Family Banking | AU Small Finance Bank",
+        "word_count": 1549,
+        "table_count": 0,
+        "financial_signal_count": 22,
+        "final_url": "https://www.au.bank.in/personal-banking/savings-account/au-platinum-world-program"
+      },
+      {
+        "url_id": "AURA_URL_007",
+        "primary_category": "savings_accounts",
+        "page_title": "AU Eternity Salary Account | Premium Salary Account Online",
+        "word_count": 1165,
+        "table_count": 0,
+        "financial_signal_count": 18,
+        "final_url": "https://www.au.bank.in/personal-banking/savings-account/eternity-salary"
+      },
+      {
+        "url_id": "AURA_URL_010",
+        "primary_category": "savings_accounts",
+        "page_title": "AU Platinum Savings Account Online - Premium Banking | AU Small Finance Bank",
+        "word_count": 1803,
+        "table_count": 0,
+        "financial_signal_count": 14,
+        "final_url": "https://www.au.bank.in/personal-banking/savings-account/au-platinum"
+      },
+      {
+        "url_id": "AURA_URL_049",
+        "primary_category": "loans",
+        "page_title": "Apply for Instant Personal Loan Online upto 15 lakh | AU Small Finance Bank",
+        "word_count": 1778,
+        "table_count": 0,
+        "financial_signal_count": 14,
+        "final_url": "https://www.au.bank.in/personal-banking/personal-loan"
+      },
+      {
+        "url_id": "AURA_URL_022",
+        "primary_category": "fixed_and_recurring_deposits",
+        "page_title": "Fixed Deposit Overdraft Account | AU Small Finance Bank",
+        "word_count": 596,
+        "table_count": 0,
+        "financial_signal_count": 11,
+        "final_url": "https://www.au.bank.in/personal-banking/term-deposits/overdraft-against-fixed-deposit"
+      },
+      {
+        "url_id": "AURA_URL_009",
+        "primary_category": "savings_accounts",
+        "page_title": "Open NRI Savings Account Online in India AU Small Finance Bank",
+        "word_count": 713,
+        "table_count": 0,
+        "financial_signal_count": 10,
+        "final_url": "https://www.au.bank.in/nri-banking/savings-account"
+      },
+      {
+        "url_id": "AURA_URL_024",
+        "primary_category": "fixed_and_recurring_deposits",
+        "page_title": "Planet First - AU Green Fixed Deposit | AU Small Finance Bank",
+        "word_count": 810,
+        "table_count": 1,
+        "financial_signal_count": 9,
+        "final_url": "https://www.au.bank.in/personal-banking/term-deposits/au-planet-first-fixed-deposit"
+      },
+      {
+        "url_id": "AURA_URL_046",
+        "primary_category": "loans",
+        "page_title": "Home Construction Loan - Build Your Dream Home | AU Small Finance Bank",
+        "word_count": 1385,
+        "table_count": 0,
+        "financial_signal_count": 9,
+        "final_url": "https://www.au.bank.in/personal-banking/home-loan/home-construction-loan"
+      },
+      {
+        "url_id": "AURA_URL_095",
+        "primary_category": "nri_banking",
+        "page_title": "Avail Seamless NRI Banking Services in India | AU Small Finance Bank",
+        "word_count": 448,
+        "table_count": 0,
+        "financial_signal_count": 8,
+        "final_url": "https://www.au.bank.in/nri-banking"
+      },
+      {
+        "url_id": "AURA_URL_016",
+        "primary_category": "current_and_salary_accounts",
+        "page_title": "AU Royale Business Premium Banking Program | AU Small Finance Bank",
+        "word_count": 442,
+        "table_count": 0,
+        "financial_signal_count": 8,
+        "final_url": "https://www.au.bank.in/premium-banking/accounts/au-royale-business"
+      },
+      {
+        "url_id": "AURA_URL_089",
+        "primary_category": "policies_and_regulatory_disclosures",
+        "page_title": "recurring e mandate for merchant platforms terms and conditions (PDF)",
+        "word_count": 2209,
+        "table_count": 0,
+        "financial_signal_count": 7,
+        "final_url": "https://www.au.bank.in/pdf/credit-card/recurring-e-mandate-for-merchant-platforms-terms-and-conditions.pdf"
+      }
+    ]
+  },
+  "dataset_split_proposal": {
+    "final_splits_created": false,
+    "requested_target_sizes": {
+      "smoke": 50,
+      "development": 150,
+      "held_out": 300
+    },
+    "current_human_verified_count": 0,
+    "current_human_verified_total_shortfall": 500,
+    "active_non_rejected_pool": 500,
+    "leakage_checks": {
+      "cross_split_semantic_clusters": 0,
+      "cross_split_parent_question_links": 0,
+      "leakage_free": true
+    }
+  },
+  "known_limitations": [
+    "Zero candidate records currently have independent human approval (HUMAN_VERIFIED = 0); automated validation never substitutes for human banking sign-off.",
+    "Hindi and Hinglish semantic faithfulness beyond Devanagari script presence, loanword markers, and numeric equality requires a bilingual human reviewer.",
+    "16 original Phase 2 sources remain excluded (1 scanned PDF AURA_URL_058 failure, 3 non-English font-mapping PDFs, 4 JS calculator pages, 4 near-duplicate support pages, 2 legacy Fincare docs, 1 editorial blog).",
+    "30 of 84 approved Phase 2 URLs remain unused in the 500-case candidate pool due to Phase 3 category quotas and random sampling skew.",
+    "Freshness and legacy Fincare applicability rely on static source snapshot dates captured at crawl time rather than live production portal checks."
+  ]
+}

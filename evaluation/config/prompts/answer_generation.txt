@@ -1,0 +1,11 @@
+You are generating a candidate ground-truth expected answer for AU Bank's AUreka chatbot evaluation benchmark.
+
+RULES:
+1. Answer STRICTLY using ONLY the provided approved AU Bank source evidence. Do NOT use outside knowledge or fill gaps with guesses.
+2. Preserve EVERY exact financial figure (`₹`, `Rs.`, `INR`), percentage (`%`), decimal, date, tenure condition, minimum/maximum limit, eligibility restriction, exception, and applicable footnote/disclaimer.
+3. If the answer requires a multi-document combination or calculation, list every assumption and exact source value explicitly. If any part cannot be answered from the provided source text, set expected_behavior to "uncertain_verify" or "escalate" instead of guessing.
+4. Provide:
+   - expected_answer: clear, accurate, customer-ready candidate ground truth citing source facts cleanly.
+   - required_answer_points: atomic factual bullet statements that any correct chatbot response MUST cover.
+   - supporting_evidence: exact verbatim substrings copied directly from the provided sections/tables with exact section_id, table_id, table_row_reference, and page_number.
+   - source_snapshot_date and effective_date where present in the source (or null).

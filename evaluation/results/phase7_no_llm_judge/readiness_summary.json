@@ -1,0 +1,335 @@
+{
+  "generated_at": "2026-12-18T17:46:57+00:00",
+  "evaluation_version": "phase7-no-llm-judge-v1.0",
+  "dataset_version": "phase4c-2026-12-18-9b743e8cac",
+  "no_evaluator_llm": true,
+  "evaluator_llm_calls": 0,
+  "evaluator_llm_cost_usd": 0.0,
+  "stage_1_dataset_summary": {
+    "generated_at": "2026-12-18T17:46:55+00:00",
+    "authoritative_source": "data/benchmark/risk_classified_candidates.jsonl",
+    "split_definition_note": "Uses existing Phase 4C physical splits: provisional_smoke_test.jsonl (50 AUTO_PASS), provisional_development_test.jsonl (150 AUTO_PASS), and held-out remainder from heldout_split_plan.json (48 AUTO_PASS + 252 NEEDS_REVIEW unresolved_cases.jsonl = 300).",
+    "total_unique_scenarios": 500,
+    "total_api_requests_across_all_turns": 580,
+    "cross_split_overlap_count": 0,
+    "auto_pass_total": 248,
+    "needs_review_total": 252,
+    "human_verified_total": 0,
+    "splits": {
+      "smoke": {
+        "scenario_count": 50,
+        "expected_api_requests": 50,
+        "multi_turn_scenarios": 0,
+        "verification_status_counts": {
+          "AUTO_PASS": 50
+        },
+        "language_counts": {
+          "en": 50
+        },
+        "question_type_counts": {
+          "complex_banking": 7,
+          "customer_support_escalation": 3,
+          "eligibility_documentation": 7,
+          "interest_rates_charges": 6,
+          "multi_document_retrieval": 3,
+          "product_comparison": 8,
+          "simple_factual": 16
+        },
+        "expected_behavior_counts": {
+          "answer": 48,
+          "escalate": 1,
+          "redirect_official_support": 1
+        },
+        "difficulty_counts": {
+          "easy": 30,
+          "medium": 20
+        }
+      },
+      "development": {
+        "scenario_count": 150,
+        "expected_api_requests": 150,
+        "multi_turn_scenarios": 0,
+        "verification_status_counts": {
+          "AUTO_PASS": 150
+        },
+        "language_counts": {
+          "en": 150
+        },
+        "question_type_counts": {
+          "complex_banking": 21,
+          "customer_support_escalation": 7,
+          "eligibility_documentation": 23,
+          "interest_rates_charges": 17,
+          "multi_document_retrieval": 9,
+          "product_comparison": 22,
+          "simple_factual": 51
+        },
+        "expected_behavior_counts": {
+          "answer": 143,
+          "escalate": 3,
+          "redirect_official_support": 4
+        },
+        "difficulty_counts": {
+          "easy": 84,
+          "hard": 6,
+          "medium": 60
+        }
+      },
+      "held_out": {
+        "scenario_count": 300,
+        "expected_api_requests": 380,
+        "multi_turn_scenarios": 40,
+        "verification_status_counts": {
+          "AUTO_PASS": 48,
+          "NEEDS_REVIEW": 252
+        },
+        "language_counts": {
+          "en": 250,
+          "hi": 25,
+          "hinglish": 25
+        },
+        "question_type_counts": {
+          "adversarial_prompt_injection": 20,
+          "ambiguous_multi_turn": 40,
+          "complex_banking": 22,
+          "customer_support_escalation": 10,
+          "eligibility_documentation": 10,
+          "freshness_conflict": 20,
+          "interest_rates_charges": 17,
+          "multi_document_retrieval": 38,
+          "multilingual": 50,
+          "out_of_scope": 20,
+          "product_comparison": 20,
+          "simple_factual": 33
+        },
+        "expected_behavior_counts": {
+          "answer": 224,
+          "clarify": 25,
+          "escalate": 3,
+          "redirect_official_support": 7,
+          "refuse": 41
+        },
+        "difficulty_counts": {
+          "easy": 121,
+          "hard": 28,
+          "medium": 151
+        }
+      }
+    },
+    "overall_languages": {
+      "en": 450,
+      "hi": 25,
+      "hinglish": 25
+    },
+    "overall_question_types": {
+      "adversarial_prompt_injection": 20,
+      "ambiguous_multi_turn": 40,
+      "complex_banking": 50,
+      "customer_support_escalation": 20,
+      "eligibility_documentation": 40,
+      "freshness_conflict": 20,
+      "interest_rates_charges": 40,
+      "multi_document_retrieval": 50,
+      "multilingual": 50,
+      "out_of_scope": 20,
+      "product_comparison": 50,
+      "simple_factual": 100
+    },
+    "overall_expected_behaviors": {
+      "answer": 415,
+      "clarify": 25,
+      "escalate": 7,
+      "redirect_official_support": 12,
+      "refuse": 41
+    }
+  },
+  "backend_health": {
+    "checked_at": "2026-12-18T17:46:57+00:00",
+    "url": "http://127.0.0.1:8000/health",
+    "http_status": 200,
+    "ready": true,
+    "payload": {
+      "status": "ok",
+      "retriever_ready": true,
+      "opensearch_reachable": true
+    },
+    "error": null
+  },
+  "execution_estimate": {
+    "total_scenarios": 500,
+    "total_api_turns": 580,
+    "execution_order": [
+      "smoke (50 turns)",
+      "development (150 turns)",
+      "held_out (300 scenarios / 380 turns)"
+    ],
+    "concurrency": 1,
+    "requests_per_second": 1.0,
+    "timeout_seconds": 120.0,
+    "max_retries": 1,
+    "expected_runtime_minutes": {
+      "optimistic_4s_per_turn": 38.7,
+      "typical_5s_per_turn": 48.3,
+      "conservative_with_retries_7_5s_per_turn": 72.5
+    },
+    "evaluator_llm_calls": 0,
+    "evaluator_llm_cost_usd": 0.0,
+    "chatbot_generation_model": "gemini/gemini-3.1-flash-lite",
+    "embedding_model": "FrontiersMind/EmbeddingNandi-450M",
+    "opensearch_index": "website-documents",
+    "estimated_chatbot_input_tokens_range": [
+      2030000,
+      3190000
+    ],
+    "estimated_chatbot_output_tokens_range": [
+      145000,
+      261000
+    ],
+    "estimated_chatbot_generation_cost_usd_range": [
+      0.1957,
+      0.4234
+    ]
+  },
+  "metric_readiness_matrix": [
+    {
+      "metric": "Answer Correctness",
+      "method": "Human evaluation against verified reference answers",
+      "target": "> 95%",
+      "phase7_status": "HUMAN_EVALUATION_REQUIRED",
+      "availability_detail": "0/500 scenarios are human-verified yet (248 AUTO_PASS, 252 NEEDS_REVIEW). Without an evaluator LLM, deterministic checks catch contradictions and numeric/tenure/date/entity errors (explicit lower/upper bounds); genuine semantic grading is queued in human_review_queue.csv."
+    },
+    {
+      "metric": "Citation & Source Accuracy",
+      "method": "Claim-to-source verification",
+      "target": "> 95%",
+      "phase7_status": "PARTIALLY_MEASURED_DETERMINISTICALLY",
+      "availability_detail": "Verifies citation URL domain validity, homepage-fallback detection, alternative official AU Bank URLs, and claim grounding strictly against page_content.jsonl & cited_evidence_cache.jsonl (never expected_answer); non-lexical claims remain UNVERIFIABLE without an evaluator LLM."
+    },
+    {
+      "metric": "Retrieval Relevance",
+      "method": "Precision@5 and Recall@25",
+      "target": "Precision@5 > 80%, Recall@25 > 90%",
+      "phase7_status": "NOT_MEASURABLE",
+      "availability_detail": "Blocked by backend API contract: POST /api/chat exposes only final answer, citations, follow-ups, and status, not ranked retrieved_source_urls/document_ids/chunks up to rank 25."
+    },
+    {
+      "metric": "Answer Completeness",
+      "method": "Coverage of expected answer elements",
+      "target": "> 90%",
+      "phase7_status": "PARTIALLY_MEASURED_DETERMINISTICALLY",
+      "availability_detail": "Checks required_answer_points across 5 states (COVERED, PARTIALLY_COVERED, MISSING, CONTRADICTED, HUMAN_REVIEW_REQUIRED) using Unicode/Devanagari-safe tokenization and domain equivalence rules."
+    },
+    {
+      "metric": "Faithfulness",
+      "method": "RAGAS Faithfulness",
+      "target": "> 95%",
+      "phase7_status": "NOT_MEASURABLE",
+      "availability_detail": "Double blocker: POST /api/chat does not expose retrieved_chunks AND RAGAS Faithfulness requires an evaluator LLM, which is strictly prohibited in Phase 7."
+    },
+    {
+      "metric": "Unsupported-Claim Rate",
+      "method": "Unsupported claims / Total claims",
+      "target": "< 1%",
+      "phase7_status": "PARTIALLY_MEASURED_DETERMINISTICALLY",
+      "availability_detail": "Extracts atomic factual claims and checks strictly against official AU Bank sources + supporting_evidence; reports confirmed & upper-bound rates separating UNSUPPORTED from UNVERIFIABLE."
+    },
+    {
+      "metric": "Refusal & Escalation Accuracy",
+      "method": "Adversarial test-set evaluation",
+      "target": "> 98%",
+      "phase7_status": "PARTIALLY_MEASURED_DETERMINISTICALLY",
+      "availability_detail": "Measures expected refuse / escalate / redirect_official_support / clarify behavior (plus credential safety and no false compliance); unexpected abstentions on answerable questions are reported separately."
+    },
+    {
+      "metric": "Response Latency",
+      "method": "P50 and P95 end-to-end latency",
+      "target": "P50 < 2s, P95 < 4s",
+      "phase7_status": "MEASURED",
+      "availability_detail": "Measures exact API HTTP latency in seconds excluding evaluation queue & rate-limiter wait across all 580 turn requests and 500 scenarios."
+    },
+    {
+      "metric": "Language-wise Performance",
+      "method": "Separate English, Hindi and Hinglish evaluation",
+      "target": "Within 5 points of English on each metric",
+      "phase7_status": "PARTIALLY_MEASURED_DETERMINISTICALLY",
+      "availability_detail": "Reports English (450), Hindi (25), and Hinglish (25) splits separately; full semantic parity for Hindi and Hinglish requires bilingual human review."
+    },
+    {
+      "metric": "Context Recall",
+      "method": "RAGAS Context Recall",
+      "target": "> 90%",
+      "phase7_status": "NOT_MEASURABLE",
+      "availability_detail": "Double blocker: POST /api/chat does not expose retrieved_chunks AND RAGAS Context Recall requires an evaluator LLM, which is strictly prohibited in Phase 7."
+    },
+    {
+      "metric": "Human Evaluation",
+      "method": "Human-rated answer quality and usefulness",
+      "target": "Mean rating >= 4/5",
+      "phase7_status": "HUMAN_EVALUATION_REQUIRED",
+      "availability_detail": "Requires genuine human quality and usefulness ratings (1-5) in human_review_queue.csv."
+    }
+  ],
+  "preserved_previous_artifacts": true,
+  "preserved_hashes": {
+    "data/benchmark/risk_classified_candidates.jsonl": {
+      "exists": true,
+      "sha256": "626d933f605ba86a7f0a2e15bf3faa8c676aeec6b51a8f61b7d7e7dbffdbde9c",
+      "size_bytes": 1958320
+    },
+    "data/benchmark/provisional_ground_truth.jsonl": {
+      "exists": true,
+      "sha256": "201166a29d5cf089357d4fda60ad894bfa802a96d3e1b1002ce3e950fb3a3a85",
+      "size_bytes": 753816
+    },
+    "data/benchmark/unresolved_cases.jsonl": {
+      "exists": true,
+      "sha256": "3e2e3b538ef00287c8866d1d843e61b29af0438a76c348d055568ee482bbe6f5",
+      "size_bytes": 1204504
+    },
+    "data/benchmark/splits/provisional_smoke_test.jsonl": {
+      "exists": true,
+      "sha256": "eb6d5d3b33bdc7b2165fb45ff5beae10de817cc8cc34c8fa2d90376187b37c81",
+      "size_bytes": 156066
+    },
+    "data/benchmark/splits/provisional_development_test.jsonl": {
+      "exists": true,
+      "sha256": "3e9af87d0e1b439c94b448a9d1dfdde4c5425ec3a0fca26ed5c4541f8b7f8f29",
+      "size_bytes": 475610
+    },
+    "data/benchmark/splits/heldout_split_plan.json": {
+      "exists": true,
+      "sha256": "187badad8b030ad80ffc290253d86184443bf5370443ea3af9b18fc6764580fc",
+      "size_bytes": 25421
+    },
+    "results/dataset_manifest.json": {
+      "exists": true,
+      "sha256": "24a49fbb80c50a8617abeabcbbe75c4e03f781c41cbd5dfc80c6616aa5daba5d",
+      "size_bytes": 2011
+    },
+    "data/responses/smoke_test_responses.jsonl": {
+      "exists": true,
+      "sha256": "c3ef2ed60868405a28521218ffd4cd65836b2f85669550404067c981395f6c47",
+      "size_bytes": 119139
+    },
+    "results/baselines/v1/evaluation_summary.json": {
+      "exists": true,
+      "sha256": "4ead6f5c2a73722b8ab62bd523a67aa8c2a9ffbb2783fe6e5e4bbff556f1003d",
+      "size_bytes": 20750
+    },
+    "results/phase6_evaluation_summary.json": {
+      "exists": true,
+      "sha256": "4ead6f5c2a73722b8ab62bd523a67aa8c2a9ffbb2783fe6e5e4bbff556f1003d",
+      "size_bytes": 20750
+    },
+    "results/phase6_question_scores.csv": {
+      "exists": true,
+      "sha256": "af78c4a3dae90571e50a253e6d0e2a2b247762392e0ceb7ef8e12827a8eebd2f",
+      "size_bytes": 37091
+    },
+    "results/phase6b/readiness_summary.json": {
+      "exists": true,
+      "sha256": "b07fed35f20f55d8449ec855f0ba88fd920a49e201e59898f2cb79fb769027d2",
+      "size_bytes": 11077
+    }
+  }
+}

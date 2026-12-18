@@ -1,0 +1,22 @@
+# Python cache & environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+
+# Secrets
+.env
+*.env.local
+
+# Sample / scratch / resume checkpoints
+data/processed/sample/
+data/benchmark/sample/
+data/benchmark/checkpoints/
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak

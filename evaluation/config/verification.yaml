@@ -1,0 +1,36 @@
+# AUra Evaluation Phase 4: Ground-Truth Verification & Audit Configuration
+
+paths:
+  candidate_ground_truth_jsonl: "data/benchmark/candidate_ground_truth.jsonl"
+  verification_queue_csv: "data/benchmark/verification_queue.csv"
+  approved_sources_jsonl: "data/benchmark/approved_sources.jsonl"
+  page_content_jsonl: "data/processed/page_content.jsonl"
+  content_quality_csv: "data/processed/content_quality.csv"
+  benchmark_summary_json: "results/benchmark_summary.json"
+
+  # Phase 4 required outputs (never overwrite candidate_ground_truth.jsonl)
+  corrected_candidates_jsonl: "data/benchmark/corrected_candidates.jsonl"
+  verification_results_csv: "data/benchmark/verification_results.csv"
+  manual_review_queue_csv: "data/benchmark/manual_review_queue.csv"
+  rejected_ground_truth_jsonl: "data/benchmark/rejected_ground_truth.jsonl"
+  verification_summary_json: "results/ground_truth_verification_summary.json"
+  source_coverage_csv: "results/source_coverage_analysis.csv"
+  dataset_split_plan_json: "results/dataset_split_plan.json"
+  review_report_md: "reports/ground_truth_review.md"
+  log_file: "logs/ground_truth_verification.log"
+
+verification:
+  min_repair_token_overlap: 0.72
+  max_repaired_excerpt_chars: 700
+  semantic_duplicate_reject_threshold: 0.92
+  leakage_cluster_similarity_threshold: 0.74
+  min_required_point_overlap: 0.35
+
+split_proposal:
+  random_seed: 42
+  targets:
+    smoke: 50
+    development: 150
+    held_out: 300
+  # Final splits and ground_truth.jsonl require independent HUMAN_VERIFIED approval first
+  require_human_verified_for_final_splits: true

@@ -1,0 +1,86 @@
+# AUra Evaluation Phase 2: Content Extraction & Preprocessing Configuration
+
+paths:
+  selected_urls_csv: "data/urls/selected_100_urls.csv"
+  raw_html_dir: "data/raw/html"
+  raw_pdf_dir: "data/raw/pdf"
+  download_manifest_json: "data/raw/download_manifest.json"
+  page_content_jsonl: "data/processed/page_content.jsonl"
+  metadata_jsonl: "data/processed/metadata.jsonl"
+  duplicate_content_csv: "data/processed/duplicate_content.csv"
+  failed_extractions_csv: "data/processed/failed_extractions.csv"
+  content_quality_csv: "data/processed/content_quality.csv"
+  log_file: "logs/content_extraction.log"
+  summary_json: "results/content_extraction_summary.json"
+
+crawler:
+  max_workers: 6
+  request_delay_seconds: 0.08
+  timeout_seconds: 25
+  max_retries: 3
+  backoff_factor: 1.0
+  resume: true
+  min_html_bytes: 512
+  min_pdf_bytes: 256
+  soft_404_phrases:
+    - "page not found"
+    - "404 error"
+    - "attention required! | cloudflare"
+    - "verify you are human"
+    - "access denied"
+    - "error 403"
+    - "error 404"
+
+html_extraction:
+  use_trafilatura: true
+  min_section_text_chars: 15
+  preserve_section_selectors:
+    - "main"
+    - "article"
+    - "[role='main']"
+    - ".accordion"
+    - "[role='tabpanel']"
+    - "details"
+    - ".faq"
+    - ".disclaimer"
+    - ".footnote"
+    - ".tnc"
+
+pdf_extraction:
+  min_chars_per_page_for_text: 40
+  min_total_chars_for_non_scanned: 120
+  ocr_enabled: true
+  ocr_dpi: 200
+  max_table_rows_per_table: 500
+
+cleaning:
+  boilerplate_exact_lines:
+    - "skip to main content"
+    - "skip to content"
+    - "cookie policy"
+    - "accept all cookies"
+    - "we use cookies"
+    - "copyright"
+    - "all rights reserved"
+    - "follow us on"
+    - "download au 0101 app"
+    - "back to top"
+    - "see all"
+    - "know more"
+    - "apply now"
+    - "mobile number"
+    - "enter a valid mobile number"
+    - "try saying"
+
+deduplication:
+  near_duplicate_shingle_size: 5
+  near_duplicate_jaccard_threshold: 0.82
+  min_tokens_for_near_dup: 40
+  boilerplate_line_min_doc_ratio: 0.35
+
+quality_validation:
+  min_word_count_html: 40
+  min_word_count_pdf: 25
+  calculator_min_word_count: 15
+  max_boilerplate_ratio: 0.60
+  min_financial_token_retention_ratio: 0.70

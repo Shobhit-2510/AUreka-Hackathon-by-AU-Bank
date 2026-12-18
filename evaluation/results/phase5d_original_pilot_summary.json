@@ -1,0 +1,28 @@
+{
+  "preserved_artifact": "data/responses/smoke_pilot_responses.jsonl",
+  "preserved_sha256": "7bf8bad6ceb585d6447c6f4cca701d7ceef2303dc3f0fc673376c296aef9f8b8",
+  "evaluation_run_id": "phase5_a56e0919fc",
+  "generated_at": "2026-12-18T10:41:50+00:00",
+  "dataset_version": "phase4c-2026-12-18-9b743e8cac",
+  "target_url": "http://127.0.0.1:8000/api/chat",
+  "attempted_count": 5,
+  "http_succeeded_count": 5,
+  "backend_answered_count": 4,
+  "backend_abstained_count": 1,
+  "failed_count": 0,
+  "latency_validity": "QUEUE_INCLUSIVE_UNSUITABLE_FOR_INDIVIDUAL_API_LATENCY_SCORING",
+  "latency_caveat": "Original Phase 5D latencies started timing before semaphore & rate-limiter acquisition; values increase monotonically with queue position (2953.29ms -> 10618.25ms) and do not isolate per-request HTTP latency.",
+  "recorded_queue_inclusive_latencies_ms": {
+    "per_question": {
+      "AURA_Q_0094": 2953.29,
+      "AURA_Q_0128": 5097.57,
+      "AURA_Q_0089": 7198.21,
+      "AURA_Q_0103": 9127.36,
+      "AURA_Q_0116": 10618.25
+    },
+    "min_ms": 2953.29,
+    "mean_ms": 6998.94,
+    "median_ms": 7198.21,
+    "max_ms": 10618.25
+  }
+}

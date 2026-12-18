@@ -1,0 +1,4 @@
+﻿difficulty,total_scenarios,confirmed_successful,human_review_required,partially_correct,incorrect,unexpected_abstention,api_error,human_verified_count,lower_bound_accuracy_pct,upper_bound_accuracy_pct,partial_correctness_pct,api_success_rate_pct,unexpected_abstention_rate_pct,question_mean_completeness_pct,aggregate_element_completeness_pct,total_factual_claims,citation_confirmed_pct,citation_upper_bound_pct,citation_unverifiable_claims,unsupported_confirmed_pct,unsupported_upper_bound_pct,official_unverifiable_claims,p50_latency_seconds,p95_latency_seconds,mean_latency_seconds
+easy,235,1,59,54,7,50,64,0,0.43,25.53,22.98,72.77,21.28,31.9,33.81,595,42.52,96.81,323,6.55,31.26,147,2.2881,8.9945,3.8256
+hard,34,0,2,10,0,7,15,0,0.0,5.88,29.41,55.88,20.59,16.18,14.77,74,24.32,95.95,53,16.22,48.65,24,2.2658,12.2764,4.075
+medium,231,0,28,62,4,63,74,0,0.0,12.12,26.84,67.97,27.27,20.56,20.45,615,30.41,95.12,398,8.94,40.49,194,2.5372,14.5305,5.1135

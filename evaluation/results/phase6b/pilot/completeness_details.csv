@@ -1,0 +1,6 @@
+﻿question_id,primary_category,primary_outcome,required_elements_total,required_elements_covered,completeness_pct,covered_required_elements,missing_required_elements,missing_qualifiers,completeness_method
+AURA_Q_0094,current_and_salary_accounts,FULLY_CORRECT,4,4,100.0,Corporate email OTP | First page of offer letter (<= 4 months) | Latest salary slip (<= 60 days) | Employee ID card,,,semantic_judge_plus_deterministic
+AURA_Q_0089,credit_cards,PARTIALLY_CORRECT,3,2,66.67,does not alter sanctioned limit | charges follow APR,OVL functionality,,semantic_judge_plus_deterministic
+AURA_Q_0116,eligibility_and_documentation,UNEXPECTED_ABSTENTION,1,0,0.0,,Credit Card - Rent & Education transaction rule,,unexpected_abstention
+AURA_Q_0031,fees_and_schedule_of_charges,API_ERROR,2,0,0.0,,Duplicate Statements is free | Card Hot listing is free,,non_substantive_api_failure
+AURA_Q_0049,nri_banking,INCORRECT,2,0,0.0,,NRIs cannot have a regular Savings Account | Must open a specialized NRI Account,cannot open regular savings account,semantic_judge_plus_deterministic
