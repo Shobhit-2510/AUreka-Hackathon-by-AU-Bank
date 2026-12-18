@@ -1,11 +1,12 @@
 from datetime import datetime
 from pathlib import Path
 
+from db.repositories import upsert_tracked_urls
 from ingestion.config import IngestConfig, STALE_HTTP_REASONS, USER_AGENT
 from ingestion.crawler import batch_loader
 from ingestion.pipeline import chunk_indexer, dedup, stale_cleanup
 from ingestion.pipeline.models import BatchState
-from ingestion.tracking import json_store, link_state, pdf_state
+from ingestion.tracking import link_state, pdf_state
 
 
 def process_batch(
@@ -103,7 +104,12 @@ def process_batch(
         cfg, changed_docs, vectorized_links, splitter, state, batch_ts
     )
     if not indexed and checked_dirty:
-        json_store.save_json_atomic(cfg.record_file, vectorized_links)
+        dirty_urls = set(unchanged_urls)
+        if not allow_pdf and cfg.ingest_linked_pdfs:
+            dirty_urls.update(non_stale_existing_urls)
+        dirty_entries = {u: vectorized_links[u] for u in dirty_urls if u in vectorized_links}
+        if dirty_entries:
+            upsert_tracked_urls(dirty_entries, state_dir=cfg.record_file.parent)
 
     if pdf_links is not None:
         if not allow_pdf and state.discovered_pdf_sources:

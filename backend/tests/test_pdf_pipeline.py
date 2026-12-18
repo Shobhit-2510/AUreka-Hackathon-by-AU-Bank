@@ -6,6 +6,7 @@ from langchain_core.documents import Document
 import pymupdf
 
 from conftest import make_test_config
+from db import repositories as db_repo
 from ingestion.crawler import batch_loader, fetcher, policy, sitemap
 from ingestion.indexing import opensearch_store, uploader
 from ingestion.pipeline import runner
@@ -54,8 +55,7 @@ def test_task1_scans_existing_html_without_reembedding_and_task2_sorts_and_skips
     )
 
     now_iso = datetime.now().astimezone().isoformat()
-    json_store.save_json_atomic(
-        record_file,
+    db_repo.upsert_tracked_urls(
         {
             html_url: {
                 "vectorized_at": now_iso,
@@ -69,6 +69,7 @@ def test_task1_scans_existing_html_without_reembedding_and_task2_sorts_and_skips
                 "content_type": "html",
             }
         },
+        state_dir=record_file.parent,
     )
 
     pdf_payloads = {
@@ -139,12 +140,12 @@ def test_task1_scans_existing_html_without_reembedding_and_task2_sorts_and_skips
     # Each PDF was fetched only once over HTTP (cached bytes reused for extraction).
     assert sorted(http_gets) == sorted(pdf_payloads.keys())
 
-    saved_pdfs = json.loads(cfg.pdf_links_file.read_text(encoding="utf-8"))
-    assert list(saved_pdfs.keys()) == [
+    saved_pdfs = db_repo.load_all_tracked_pdfs(state_dir=cfg.pdf_links_file.parent)
+    assert set(saved_pdfs.keys()) == {
         "https://www.au.bank.in/docs/short.pdf",
         "https://www.au.bank.in/docs/medium.pdf",
         "https://www.au.bank.in/docs/long.pdf",
-    ]
+    }
     assert saved_pdfs["https://www.au.bank.in/docs/short.pdf"]["page_count"] == 2
     assert saved_pdfs["https://www.au.bank.in/docs/short.pdf"]["vectorized"] is True
     assert saved_pdfs["https://www.au.bank.in/docs/short.pdf"]["status"] == "vectorized"
@@ -174,13 +175,13 @@ def test_pdf_only_mode_skips_html_crawling_and_embedding(monkeypatch, tmp_path):
     p1 = "https://www.au.bank.in/docs/b-10pages.pdf"
     p2 = "https://www.au.bank.in/docs/a-3pages.pdf"
     p3 = "https://www.au.bank.in/docs/c-250pages.pdf"
-    json_store.save_json_atomic(
-        cfg.pdf_links_file,
+    db_repo.upsert_tracked_pdfs(
         {
             p1: {"page_count": None, "vectorized": False, "status": "pending", "source_urls": []},
             p2: {"page_count": None, "vectorized": False, "status": "pending", "source_urls": []},
             p3: {"page_count": 250, "vectorized": False, "status": "skipped_too_long", "source_urls": []},
         },
+        state_dir=cfg.pdf_links_file.parent,
     )
 
     def _boom_sitemap():
@@ -282,11 +283,11 @@ def test_embed_html_false_discovers_pdfs_without_embedding_any_html(monkeypatch,
     assert new_html not in indexed_sources
     assert summary.urls_updated == 1
 
-    saved_vec = json.loads(cfg.record_file.read_text(encoding="utf-8"))
+    saved_vec = db_repo.load_all_tracked_urls(state_dir=cfg.record_file.parent)
     assert new_html not in saved_vec
     assert pdf_url in saved_vec
 
-    saved_pdfs = json.loads(cfg.pdf_links_file.read_text(encoding="utf-8"))
+    saved_pdfs = db_repo.load_all_tracked_pdfs(state_dir=cfg.pdf_links_file.parent)
     assert saved_pdfs[pdf_url]["vectorized"] is True
     assert saved_pdfs[pdf_url]["page_count"] == 4
     assert saved_pdfs[pdf_url]["source_urls"] == [new_html]
@@ -348,8 +349,7 @@ def test_max_urls_does_not_starve_pdf_budget_when_no_html_queued(monkeypatch, tm
     record_file = tmp_path / "vectorized_links.json"
     now_iso = datetime.now().astimezone().isoformat()
     html_urls = [f"https://www.au.bank.in/page-{i}" for i in range(5)]
-    json_store.save_json_atomic(
-        record_file,
+    db_repo.upsert_tracked_urls(
         {
             u: {
                 "vectorized_at": now_iso,
@@ -363,6 +363,7 @@ def test_max_urls_does_not_starve_pdf_budget_when_no_html_queued(monkeypatch, tm
             }
             for i, u in enumerate(html_urls)
         },
+        state_dir=record_file.parent,
     )
 
     pdf_url = "https://www.au.bank.in/docs/fresh.pdf"
@@ -373,9 +374,9 @@ def test_max_urls_does_not_starve_pdf_budget_when_no_html_queued(monkeypatch, tm
         max_urls=2,
         pdf_batch_size=2,
     )
-    json_store.save_json_atomic(
-        cfg.pdf_links_file,
+    db_repo.upsert_tracked_pdfs(
         {pdf_url: {"page_count": None, "vectorized": False, "status": "pending", "source_urls": []}},
+        state_dir=cfg.pdf_links_file.parent,
     )
 
     monkeypatch.setattr(sitemap, "load_sitemap_entries", lambda: {u: None for u in html_urls})

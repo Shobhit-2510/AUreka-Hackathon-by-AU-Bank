@@ -4,8 +4,8 @@ from pathlib import Path
 
 from langchain_core.documents import Document
 
+from db.repositories import upsert_tracked_urls
 from ingestion.config import DEFAULT_RECORD_FILE, TRACKED_META_KEYS
-from ingestion.tracking.json_store import save_json_atomic
 
 
 def mark_links_checked(
@@ -21,7 +21,7 @@ def mark_links_checked(
 ) -> bool:
     """Update last_checked_at, is_active, and optional sitemap_lastmod for tracked URLs."""
     timestamp = checked_at or datetime.now().astimezone().isoformat()
-    changed = False
+    changed_entries: dict[str, dict] = {}
     for url in urls:
         entry = vectorized_links.get(url)
         if not isinstance(entry, dict):
@@ -32,10 +32,10 @@ def mark_links_checked(
             entry["pdf_links_scanned_at"] = timestamp
         if sitemap_lastmods and (lm := sitemap_lastmods.get(url)):
             entry["sitemap_lastmod"] = lm
-        changed = True
-    if changed and persist:
-        save_json_atomic(record_file, vectorized_links)
-    return changed
+        changed_entries[url] = entry
+    if changed_entries and persist:
+        upsert_tracked_urls(changed_entries, state_dir=record_file.parent)
+    return bool(changed_entries)
 
 
 def mark_pdf_scan_attempted(
@@ -48,16 +48,16 @@ def mark_pdf_scan_attempted(
 ) -> bool:
     """Record pdf_links_scanned_at for existing HTML entries whose fetch failed transiently."""
     timestamp = attempted_at or datetime.now().astimezone().isoformat()
-    changed = False
+    changed_entries: dict[str, dict] = {}
     for url in urls:
         entry = vectorized_links.get(url)
         if not isinstance(entry, dict) or not entry.get("is_active", True):
             continue
         entry["pdf_links_scanned_at"] = timestamp
-        changed = True
-    if changed and persist:
-        save_json_atomic(record_file, vectorized_links)
-    return changed
+        changed_entries[url] = entry
+    if changed_entries and persist:
+        upsert_tracked_urls(changed_entries, state_dir=record_file.parent)
+    return bool(changed_entries)
 
 
 def record_batch(
@@ -81,6 +81,7 @@ def record_batch(
         meta = prev_meta or {k: doc.metadata[k] for k in TRACKED_META_KEYS if k in doc.metadata}
         doc_stats[source] = (prev_chars + len(doc.page_content or ""), meta)
 
+    changed_entries: dict[str, dict] = {}
     for source, chunk_count in chunks_per_url.items():
         char_count, meta = doc_stats.get(source, (0, {}))
         entry = {
@@ -94,5 +95,7 @@ def record_batch(
         if mark_pdf_links_scanned and meta.get("content_type") != "pdf":
             entry["pdf_links_scanned_at"] = timestamp
         vectorized_links[source] = entry
+        changed_entries[source] = entry
 
-    save_json_atomic(record_file, vectorized_links)
+    if changed_entries:
+        upsert_tracked_urls(changed_entries, state_dir=record_file.parent)

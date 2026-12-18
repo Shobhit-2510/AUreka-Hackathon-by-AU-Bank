@@ -58,7 +58,7 @@ To keep v1 lean and zero-dependency outside the core Python stack, **Redis** and
 |---|---|---|
 | **Session Memory** | `InMemorySessionStore` (`OrderedDict` capped at `1000` sessions) in `backend/retrieval/orchestrator.py` | Swap to `RedisChatMessageHistory` (`langchain_community` for standard Redis 7 / ElastiCache, or `langchain_redis` for Redis Stack / RediSearch). |
 | **Response Cache & Rate Limiting** | Comment hook in `RagOrchestrator.handle_chat()` | `fastapi-cache2` (`RedisBackend`) + `slowapi` (`moving-window`, `swallow_errors=True` for fail-open). Semantic caching without Redis Stack can use `OpenSearchSemanticCache`. |
-| **Pre-LLM Guardrails** | `pre_check` callback hook on `RagOrchestrator` + `SYSTEM_PROMPT` rules | Plug in `presidio-analyzer`/`presidio-anonymizer` (`IN_PAN`, `IN_AADHAAR`) and `llm-guard` (`PromptInjection`). |
+| **Pre-LLM & Post-LLM Guardrails** | Pure-Python `SecurityGuardrails` + `SlidingWindowRateLimiter` (`backend/retrieval/security/`) + hardened `SYSTEM_PROMPT` (see [SECURITY.md](SECURITY.md)) | Optionally plug in `presidio-analyzer`/`presidio-anonymizer` or `llm-guard` if container RAM exceeds 4 GiB, and Redis `slowapi` for multi-replica rate limits. |
 | **Crawl Metadata & Versioning** | Atomic local JSONs (`vectorized_links.json`, `crawl_history.json`) + `threading.Lock` in `backend/app/services/refresh_job.py` | Swap `backend/ingestion/tracking/` to PostgreSQL (`tracked_urls`, `url_versions`, `crawl_runs`, `query_logs`, `pg_try_advisory_lock`) when scaling to full 3,300+ URLs or multi-worker deployments to avoid ~1+ GB/crawl JSON rewrite amplification and `O(N^2)` conflict scans. |
 
 ## CI/CD & Cloud Topology

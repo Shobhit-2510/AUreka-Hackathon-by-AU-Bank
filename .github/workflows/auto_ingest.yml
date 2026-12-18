@@ -66,6 +66,7 @@ jobs:
 
       - name: Validate OpenSearch secrets
         env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
           OPENSEARCH_URL: ${{ secrets.OPENSEARCH_URL }}
           OPENSEARCH_USERNAME: ${{ secrets.OPENSEARCH_USERNAME }}
           OPENSEARCH_PASSWORD: ${{ secrets.OPENSEARCH_PASSWORD }}
@@ -77,6 +78,7 @@ jobs:
 
       - name: Run 24h delta ingestion
         env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
           OPENSEARCH_URL: ${{ secrets.OPENSEARCH_URL }}
           OPENSEARCH_USERNAME: ${{ secrets.OPENSEARCH_USERNAME }}
           OPENSEARCH_PASSWORD: ${{ secrets.OPENSEARCH_PASSWORD }}

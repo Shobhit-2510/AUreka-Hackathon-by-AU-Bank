@@ -197,7 +197,10 @@ async def test_orchestrator_abstain_and_multi_turn_history() -> None:
     assert res_abstain.sources[0].url == "https://www.au.bank.in/"
 
 
-def test_fastapi_endpoints_match_frontend_contract() -> None:
+def test_fastapi_endpoints_match_frontend_contract(monkeypatch, tmp_path) -> None:
+    monkeypatch.setenv("DATABASE_URL", f"sqlite:///{(tmp_path / 'feedback.db').as_posix()}")
+    from db.repositories import query_chat_feedback
+
     cfg = _make_config()
     doc = Document(
         page_content="AU BSBDA Savings Account requires zero minimum balance.",
@@ -249,7 +252,9 @@ def test_fastapi_endpoints_match_frontend_contract() -> None:
         )
         assert fb.status_code == 200
         assert fb.json()["status"] == "recorded"
-        assert len(orchestrator.session_store.feedback_log) == 1
+        total_fb, items_fb = query_chat_feedback()
+        assert total_fb == 1
+        assert items_fb[0]["message_id"] == "ai_1"
 
 
 @pytest.mark.asyncio

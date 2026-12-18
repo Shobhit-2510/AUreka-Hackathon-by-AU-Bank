@@ -1,6 +1,12 @@
+import json
+import re
 from typing import Any, Literal
 
 from pydantic import BaseModel, Field, field_validator
+
+_SESSION_ID_RE = re.compile(r"^[A-Za-z0-9_-]{1,128}$")
+_INVISIBLE_ONLY_RE = re.compile(r"[\s\x00-\x1f\x7f\u200b-\u200f\u202a-\u202e\u2060-\u206f\ufeff]+")
+_MAX_ATTACHMENT_BYTES = 4096
 
 SupportedLanguage = Literal["English", "Hindi", "Hinglish"]
 _LANGUAGE_ALIASES: dict[str, SupportedLanguage] = {
@@ -31,9 +37,31 @@ class ChatRequest(BaseModel):
     @classmethod
     def strip_message(cls, value: str) -> str:
         cleaned = value.strip()
-        if not cleaned:
+        if not cleaned or not _INVISIBLE_ONLY_RE.sub("", cleaned):
             raise ValueError("message must not be empty")
         return cleaned
+
+    @field_validator("session_id")
+    @classmethod
+    def validate_session_id(cls, value: str | None) -> str | None:
+        if value is None:
+            return None
+        cleaned = value.strip()
+        if not cleaned:
+            return None
+        if not _SESSION_ID_RE.match(cleaned):
+            raise ValueError("session_id contains invalid characters")
+        return cleaned
+
+    @field_validator("attachment")
+    @classmethod
+    def validate_attachment_size(cls, value: dict[str, Any] | None) -> dict[str, Any] | None:
+        if value is None:
+            return None
+        serialized = json.dumps(value, default=str)
+        if len(serialized.encode("utf-8")) > _MAX_ATTACHMENT_BYTES:
+            raise ValueError("attachment metadata exceeds maximum allowed size")
+        return value
 
     @field_validator("language", mode="before")
     @classmethod
@@ -56,6 +84,8 @@ class ChatResponse(BaseModel):
     suggested_questions: list[str] = Field(default_factory=list)
     status: str = "success"
     session_id: str | None = None
+    disclaimer: str | None = None
+    safety_flags: list[str] = Field(default_factory=list)
 
 
 class SessionCreateRequest(BaseModel):
@@ -83,6 +113,26 @@ class FeedbackRequest(BaseModel):
     message_id: str = Field(..., min_length=1, max_length=128)
     session_id: str | None = Field(default=None, max_length=128)
     rating: Literal["like", "dislike"]
+
+    @field_validator("message_id")
+    @classmethod
+    def validate_message_id(cls, value: str) -> str:
+        cleaned = value.strip()
+        if not cleaned or not _SESSION_ID_RE.match(cleaned):
+            raise ValueError("message_id contains invalid characters")
+        return cleaned
+
+    @field_validator("session_id")
+    @classmethod
+    def validate_feedback_session_id(cls, value: str | None) -> str | None:
+        if value is None:
+            return None
+        cleaned = value.strip()
+        if not cleaned:
+            return None
+        if not _SESSION_ID_RE.match(cleaned):
+            raise ValueError("session_id contains invalid characters")
+        return cleaned
 
 
 class FeedbackResponse(BaseModel):

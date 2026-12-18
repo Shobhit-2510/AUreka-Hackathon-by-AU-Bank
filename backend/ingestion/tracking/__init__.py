@@ -1,6 +1,11 @@
 """JSON state tracking, freshness checks, and crawl run history."""
 
-from .crawl_history import get_crawl_status, record_crawl_run
+from .crawl_history import (
+    get_crawl_failures,
+    get_crawl_status,
+    record_crawl_run,
+    summarize_errors,
+)
 from .freshness import (
     is_valid_vectorized_entry,
     load_valid_vectorized_links,
@@ -17,6 +22,7 @@ from .pdf_state import (
 )
 
 __all__ = [
+    "get_crawl_failures",
     "get_crawl_status",
     "is_valid_vectorized_entry",
     "load_pdf_links",
@@ -30,5 +36,6 @@ __all__ = [
     "record_pdf_probe",
     "save_json_atomic",
     "save_pdf_links",
+    "summarize_errors",
     "sync_pdf_batch_results",
 ]

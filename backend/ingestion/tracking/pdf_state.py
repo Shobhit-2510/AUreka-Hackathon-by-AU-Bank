@@ -1,7 +1,7 @@
 from pathlib import Path
 
+from db.repositories import clear_tracked_pdfs, load_all_tracked_pdfs, upsert_tracked_pdfs
 from ingestion.config import DEFAULT_PDF_LINKS_FILE, DEFAULT_RESET_INDEX, STALE_HTTP_REASONS
-from ingestion.tracking.json_store import read_json_dict, save_json_atomic
 
 
 def _pdf_sort_key(item: tuple[str, dict]) -> tuple[bool, int, str]:
@@ -31,19 +31,20 @@ def load_pdf_links(
     pdf_links_file: Path = DEFAULT_PDF_LINKS_FILE,
     reset_index: bool = DEFAULT_RESET_INDEX,
 ) -> dict[str, dict]:
-    """Load persisted PDF tracking records from pdf_links.json."""
+    """Load persisted PDF tracking records from SQL."""
+    state_dir = pdf_links_file.parent
     if reset_index:
-        if pdf_links_file.exists():
-            save_json_atomic(pdf_links_file, {})
+        clear_tracked_pdfs(state_dir=state_dir)
         return {}
-    raw = read_json_dict(pdf_links_file)
-    return {u: m for u, m in raw.items() if isinstance(m, dict)}
+    return load_all_tracked_pdfs(state_dir=state_dir)
 
 
 def save_pdf_links(pdf_links_file: Path, pdf_links: dict[str, dict]) -> None:
-    """Persist pdf_links sorted ascending by page_count (unprobed entries last)."""
+    """Persist pdf_links to SQL."""
+    if not pdf_links:
+        return
     ordered = dict(sorted(pdf_links.items(), key=_pdf_sort_key))
-    save_json_atomic(pdf_links_file, ordered)
+    upsert_tracked_pdfs(ordered, state_dir=pdf_links_file.parent)
 
 
 def record_discovered_pdfs(

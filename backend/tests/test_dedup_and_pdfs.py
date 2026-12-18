@@ -4,6 +4,7 @@ from bs4 import BeautifulSoup
 from langchain_core.documents import Document
 
 from conftest import make_test_config
+from db import repositories as db_repo
 from ingestion.crawler import batch_loader, metadata, policy, sitemap
 from ingestion.indexing import opensearch_store, uploader
 from ingestion.pipeline import runner
@@ -89,11 +90,11 @@ def test_cross_url_dedup_and_linked_pdf_ingestion(monkeypatch, tmp_path):
     assert set(indexed_sources) == {u1, pdf_url}
     assert summary.urls_updated == 2
     assert summary.urls_skipped == 2
-    saved_history = json.loads(cfg.crawl_history_file.read_text(encoding="utf-8"))
-    assert saved_history["last_successful_at"] is not None
-    assert len(saved_history["runs"]) == 1
+    last_ok, runs = db_repo.load_crawl_runs(state_dir=cfg.crawl_history_file.parent)
+    assert last_ok is not None
+    assert len(runs) == 1
 
-    saved_pdfs = json.loads(cfg.pdf_links_file.read_text(encoding="utf-8"))
+    saved_pdfs = db_repo.load_all_tracked_pdfs(state_dir=cfg.pdf_links_file.parent)
     assert saved_pdfs[pdf_url]["page_count"] == 4
     assert saved_pdfs[pdf_url]["vectorized"] is True
     assert saved_pdfs[pdf_url]["status"] == "vectorized"

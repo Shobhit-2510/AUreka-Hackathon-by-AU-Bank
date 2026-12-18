@@ -4,6 +4,7 @@ import json
 from langchain_core.documents import Document
 
 from conftest import make_test_config
+from db import repositories as db_repo
 from ingestion.crawler import batch_loader, policy
 from ingestion.crawler import sitemap
 from ingestion.indexing import cleanup, opensearch_store, uploader
@@ -30,13 +31,13 @@ def test_run_ingestion_updates_changed_and_deactivates_404_and_disappeared(monke
     changed_url = "https://www.au.bank.in/changed"
     gone_404_url = "https://www.au.bank.in/gone-404"
     removed_url = "https://www.au.bank.in/removed-from-sitemap"
-    json_store.save_json_atomic(
-        record_file,
+    db_repo.upsert_tracked_urls(
         {
             changed_url: _tracked_entry(old_ts, "Changed", "old-hash"),
             gone_404_url: _tracked_entry(old_ts, "Gone", "gone-hash"),
             removed_url: _tracked_entry(old_ts, "Removed", "rem-hash"),
         },
+        state_dir=record_file.parent,
     )
 
     cleanup_calls: list[tuple[list[str], bool]] = []
@@ -75,7 +76,7 @@ def test_run_ingestion_updates_changed_and_deactivates_404_and_disappeared(monke
     assert all(c.metadata["canonical_url"] == changed_url for c in indexed_chunks)
     assert all("last_checked_at" in c.metadata for c in indexed_chunks)
 
-    saved = json.loads(record_file.read_text(encoding="utf-8"))
+    saved = db_repo.load_all_tracked_urls(state_dir=record_file.parent)
     assert saved[changed_url]["is_active"] is True
     assert saved[changed_url]["content_sha256"] == "new-hash"
     assert saved[gone_404_url]["is_active"] is False

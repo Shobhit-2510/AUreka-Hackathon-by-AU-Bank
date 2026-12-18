@@ -1,11 +1,19 @@
 from pathlib import Path
 import sys
 
+import pytest
+
 BACKEND_DIR = Path(__file__).resolve().parents[1]
 if str(BACKEND_DIR) not in sys.path:
     sys.path.insert(0, str(BACKEND_DIR))
 
 from ingestion import config  # noqa: E402
+
+
+@pytest.fixture(autouse=True)
+def _isolate_test_database(monkeypatch):
+    """Ensure unit tests use isolated tmp_path SQLite rather than .env DATABASE_URL."""
+    monkeypatch.setenv("DATABASE_URL", "")
 
 
 def make_test_config(record_file: Path, **overrides) -> config.IngestConfig:

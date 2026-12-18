@@ -1,6 +1,6 @@
 # Retrieval & Chat API Tests (`backend/retrieval/tests/`)
 
-Offline pytest suite (9 tests in [test_retrieval_pipeline.py](test_retrieval_pipeline.py)) verifying retrieval configuration, BM25/vector hybrid RRF fusion, citation allowlisting, multi-turn orchestration, LiteLLM JSON parsing, and FastAPI endpoint contracts.
+Offline pytest suite across [test_retrieval_pipeline.py](test_retrieval_pipeline.py) and [test_security_guardrails.py](test_security_guardrails.py) verifying retrieval configuration, BM25/vector hybrid RRF fusion, citation allowlisting, multi-turn orchestration, LiteLLM JSON parsing, FastAPI endpoint contracts, and layered security/privacy/responsible AI guardrails.
 
 ## Prerequisites
 

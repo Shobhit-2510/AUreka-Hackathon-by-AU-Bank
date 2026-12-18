@@ -1,16 +1,22 @@
 from collections import OrderedDict
 from collections.abc import Callable
+import hashlib
+import logging
 import re
 from uuid import uuid4
 
 from langchain_core.chat_history import BaseChatMessageHistory, InMemoryChatMessageHistory
 from langchain_core.messages import BaseMessage
 
+from db.repositories import record_chat_feedback
+
 from .config import RetrievalConfig
-from .generator import GroundedGenerator
+from .generator import DEFAULT_SUGGESTIONS, OFFICIAL_SUPPORT_CITATION, GroundedGenerator
 from .retriever import HybridRetriever
 from .schemas import ChatRequest, ChatResponse, FeedbackRequest
+from .security import GENERAL_INFO_DISCLAIMER, PRIVACY_REDACTION_NOTICE, SecurityGuardrails
 
+logger = logging.getLogger(__name__)
 MAX_IN_MEMORY_SESSIONS = 1000
 
 
@@ -23,7 +29,6 @@ class InMemorySessionStore:
     def __init__(self, max_sessions: int = MAX_IN_MEMORY_SESSIONS) -> None:
         self._max_sessions = max_sessions
         self._sessions: OrderedDict[str, BaseChatMessageHistory] = OrderedDict()
-        self.feedback_log: list[dict[str, str | None]] = []
 
     def get_history(self, session_id: str) -> BaseChatMessageHistory:
         if session_id in self._sessions:
@@ -37,12 +42,10 @@ class InMemorySessionStore:
         return history
 
     def record_feedback(self, feedback: FeedbackRequest) -> None:
-        self.feedback_log.append(
-            {
-                "message_id": feedback.message_id,
-                "session_id": feedback.session_id,
-                "rating": feedback.rating,
-            }
+        record_chat_feedback(
+            message_id=feedback.message_id,
+            session_id=feedback.session_id,
+            rating=feedback.rating,
         )
 
 
@@ -67,7 +70,7 @@ def _contextualize_query(query: str, history: list[BaseMessage]) -> str:
 
 
 class RagOrchestrator:
-    """End-to-end RAG orchestrator with clean hooks for guardrails, cache, and reranking."""
+    """End-to-end RAG orchestrator with layered guardrails, cache, and reranking hooks."""
 
     def __init__(
         self,
@@ -77,10 +80,12 @@ class RagOrchestrator:
         generator: GroundedGenerator | None = None,
         session_store: InMemorySessionStore | None = None,
         pre_check: Callable[[str], str] | None = None,
+        guardrails: SecurityGuardrails | None = None,
     ) -> None:
         self.cfg = cfg
         self.retriever = retriever or HybridRetriever(cfg)
-        self.generator = generator or GroundedGenerator(cfg)
+        self.guardrails = guardrails or SecurityGuardrails()
+        self.generator = generator or GroundedGenerator(cfg, guardrails=self.guardrails)
         self.session_store = session_store or InMemorySessionStore()
         self._pre_check = pre_check
 
@@ -89,9 +94,35 @@ class RagOrchestrator:
         self.retriever.initialize()
 
     async def handle_chat(self, request: ChatRequest) -> ChatResponse:
-        """Process a customer question from input to cited, session-aware response."""
+        """Process a customer question through layered security, retrieval, and citation gates."""
         session_id = request.session_id or f"aura_{uuid4()}"
-        clean_query = self._pre_check(request.message) if self._pre_check else request.message
+        session_hash = hashlib.sha256(session_id.encode("utf-8")).hexdigest()[:12]
+
+        inspection = self.guardrails.inspect_input(request.message, request.language)
+        if not inspection.allowed:
+            logger.warning(
+                "Chat input blocked session_hash=%s reason=%s flags=%s",
+                session_hash,
+                inspection.block_reason,
+                inspection.safety_flags,
+            )
+            return ChatResponse(
+                answer=inspection.refusal_message or "",
+                sources=[OFFICIAL_SUPPORT_CITATION],
+                suggested_questions=list(DEFAULT_SUGGESTIONS[request.language]),
+                status="blocked",
+                session_id=session_id,
+                disclaimer=inspection.disclaimer or GENERAL_INFO_DISCLAIMER[request.language],
+                safety_flags=list(inspection.safety_flags),
+            )
+
+        clean_query = self._pre_check(inspection.clean_query) if self._pre_check else inspection.clean_query
+        if inspection.safety_flags:
+            logger.info(
+                "Chat input sanitized session_hash=%s flags=%s",
+                session_hash,
+                inspection.safety_flags,
+            )
 
         history_store = self.session_store.get_history(session_id)
         recent_history = (
@@ -104,20 +135,64 @@ class RagOrchestrator:
         retrieval_query = _contextualize_query(clean_query, recent_history)
         docs = await self.retriever.aretrieve(retrieval_query)
 
-        answer, sources, suggestions, cannot_answer = await self.generator.agenerate(
-            query=clean_query,
-            language=request.language,
-            history=recent_history,
-            docs=docs,
+        if hasattr(self.generator, "agenerate_checked"):
+            answer, sources, suggestions, cannot_answer, gen_flags = await self.generator.agenerate_checked(
+                query=clean_query,
+                language=request.language,
+                history=recent_history,
+                docs=docs,
+            )
+        else:
+            answer, sources, suggestions, cannot_answer = await self.generator.agenerate(
+                query=clean_query,
+                language=request.language,
+                history=recent_history,
+                docs=docs,
+            )
+            gen_flags = []
+
+        # Defense-in-depth post-check in case a custom/mock generator bypassed GroundedGenerator
+        output_check = self.guardrails.validate_output(
+            answer,
+            suggestions,
+            request.language,
+            default_suggestions=DEFAULT_SUGGESTIONS[request.language],
         )
+        answer = output_check.answer
+        suggestions = output_check.suggested_questions
+        output_blocked = output_check.blocked or any(flag.endswith("_blocked") for flag in gen_flags)
+        if output_check.blocked:
+            cannot_answer = True
+            sources = [OFFICIAL_SUPPORT_CITATION]
+
+        combined_flags = list(
+            dict.fromkeys([*inspection.safety_flags, *gen_flags, *output_check.safety_flags])
+        )
+        if gen_flags or output_check.safety_flags:
+            logger.warning(
+                "Chat output adjusted session_hash=%s flags=%s",
+                session_hash,
+                [*gen_flags, *output_check.safety_flags],
+            )
+
+        if not output_blocked:
+            if inspection.advice_mode == "hybrid" and not cannot_answer:
+                answer = f"{answer}\n\n**Note:** {GENERAL_INFO_DISCLAIMER[request.language]}"
+            if "pii_redacted" in inspection.safety_flags:
+                answer = f"**Privacy Notice:** {PRIVACY_REDACTION_NOTICE[request.language]}\n\n{answer}"
 
         history_store.add_user_message(clean_query)
         history_store.add_ai_message(answer)
+
+        status = "blocked" if output_blocked else ("abstained" if cannot_answer else "success")
+        disclaimer = inspection.disclaimer or GENERAL_INFO_DISCLAIMER[request.language]
 
         return ChatResponse(
             answer=answer,
             sources=sources,
             suggested_questions=suggestions,
-            status="abstained" if cannot_answer else "success",
+            status=status,
             session_id=session_id,
+            disclaimer=disclaimer,
+            safety_flags=combined_flags,
         )

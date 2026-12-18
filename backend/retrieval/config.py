@@ -29,6 +29,7 @@ def _clean_env_value(value: object) -> object:
 CleanStr = Annotated[str, BeforeValidator(_clean_env_value)]
 CleanInt = Annotated[int, BeforeValidator(_clean_env_value)]
 CleanFloat = Annotated[float, BeforeValidator(_clean_env_value)]
+CleanBool = Annotated[bool, BeforeValidator(_clean_env_value)]
 
 
 class RetrievalConfig(BaseSettings):
@@ -56,6 +57,12 @@ class RetrievalConfig(BaseSettings):
         default="http://localhost:5173,http://127.0.0.1:5173",
         alias="CORS_ORIGINS",
     )
+    rate_limit_enabled: CleanBool = Field(default=True, alias="RATE_LIMIT_ENABLED")
+    rate_limit_chat_per_min: CleanInt = Field(default=20, ge=0, alias="RATE_LIMIT_CHAT_PER_MIN")
+    rate_limit_session_per_min: CleanInt = Field(default=30, ge=0, alias="RATE_LIMIT_SESSION_PER_MIN")
+    rate_limit_feedback_per_min: CleanInt = Field(default=60, ge=0, alias="RATE_LIMIT_FEEDBACK_PER_MIN")
+    trust_proxy_headers: CleanBool = Field(default=False, alias="TRUST_PROXY_HEADERS")
+    max_attachment_bytes: CleanInt = Field(default=4096, ge=256, alias="MAX_ATTACHMENT_BYTES")
 
     @property
     def http_auth(self) -> tuple[str, str]:

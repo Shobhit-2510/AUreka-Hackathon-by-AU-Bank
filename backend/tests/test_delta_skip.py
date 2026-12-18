@@ -4,6 +4,7 @@ import json
 from langchain_core.documents import Document
 
 from conftest import make_test_config
+from db import repositories as db_repo
 from ingestion.crawler import batch_loader, policy
 from ingestion.indexing import opensearch_store
 from ingestion.pipeline import runner
@@ -15,8 +16,7 @@ def test_delta_refresh_skips_unchanged_without_loading_embeddings(monkeypatch, t
     record_file = tmp_path / "vectorized_links.json"
     old_ts = (datetime.now().astimezone() - timedelta(hours=30)).isoformat()
     url = "https://www.au.bank.in/savings"
-    json_store.save_json_atomic(
-        record_file,
+    db_repo.upsert_tracked_urls(
         {
             url: {
                 "vectorized_at": old_ts,
@@ -29,6 +29,7 @@ def test_delta_refresh_skips_unchanged_without_loading_embeddings(monkeypatch, t
                 "content_sha256": "same-hash",
             }
         },
+        state_dir=record_file.parent,
     )
 
     monkeypatch.setattr(sitemap, "load_sitemap_entries", lambda: {url: None})
@@ -64,6 +65,6 @@ def test_delta_refresh_skips_unchanged_without_loading_embeddings(monkeypatch, t
     assert summary.urls_failed == 0
     assert summary.chunks_stored == 0
 
-    saved = json.loads(record_file.read_text(encoding="utf-8"))
+    saved = db_repo.load_all_tracked_urls(state_dir=record_file.parent)
     assert saved[url]["is_active"] is True
     assert saved[url]["last_checked_at"] != old_ts

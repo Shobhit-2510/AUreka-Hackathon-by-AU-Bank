@@ -1,6 +1,7 @@
 from datetime import datetime, timedelta
 from pathlib import Path
 
+from db.repositories import clear_tracked_urls, delete_tracked_urls, load_all_tracked_urls
 from ingestion.config import (
     BLOCKED_TITLE_MARKERS,
     DEFAULT_RECORD_FILE,
@@ -9,7 +10,7 @@ from ingestion.config import (
     DEFAULT_RESPECT_SITEMAP_LASTMOD,
     MIN_PAGE_CHARS,
 )
-from ingestion.tracking.json_store import parse_iso_datetime, read_json_dict, save_json_atomic
+from ingestion.tracking.json_store import parse_iso_datetime
 
 
 def is_valid_vectorized_entry(entry: object) -> bool:
@@ -26,21 +27,26 @@ def load_valid_vectorized_links(
     record_file: Path = DEFAULT_RECORD_FILE,
     reset_index: bool = DEFAULT_RESET_INDEX,
 ) -> dict[str, dict]:
-    """Load persisted vectorized URL records, discarding stale challenge/stub entries."""
+    """Load persisted vectorized URL records from SQL, discarding stale challenge/stub entries."""
+    state_dir = record_file.parent
     if reset_index:
-        if record_file.exists():
-            save_json_atomic(record_file, {})
+        clear_tracked_urls(state_dir=state_dir)
         return {}
 
-    raw_record = read_json_dict(record_file)
+    raw_record = load_all_tracked_urls(state_dir=state_dir)
     if not raw_record:
         return {}
 
-    valid_links = {url: meta for url, meta in raw_record.items() if is_valid_vectorized_entry(meta)}
-    if len(valid_links) < len(raw_record):
-        removed = len(raw_record) - len(valid_links)
-        print(f"Discarded {removed} invalid/challenge entries from {record_file.name}", flush=True)
-        save_json_atomic(record_file, valid_links)
+    valid_links: dict[str, dict] = {}
+    invalid_urls: list[str] = []
+    for url, meta in raw_record.items():
+        if is_valid_vectorized_entry(meta):
+            valid_links[url] = meta
+        else:
+            invalid_urls.append(url)
+    if invalid_urls:
+        print(f"Discarded {len(invalid_urls)} invalid/challenge entries from tracked_urls", flush=True)
+        delete_tracked_urls(invalid_urls, state_dir=state_dir)
     return valid_links
 
 
