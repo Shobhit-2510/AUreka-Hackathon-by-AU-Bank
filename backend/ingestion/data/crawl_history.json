@@ -1,6 +1,18 @@
 {
-  "last_successful_at": "2026-12-17T04:39:33.315592+00:00",
+  "last_successful_at": "2026-12-18T14:22:14.433795+05:30",
   "runs": [
+    {
+      "urls_scanned": 0,
+      "urls_updated": 0,
+      "urls_skipped": 0,
+      "urls_failed": 0,
+      "chunks_stored": 0,
+      "errors": [],
+      "urls_deactivated": 0,
+      "conflicts": [],
+      "started_at": "2026-12-18T14:22:11.313186+05:30",
+      "finished_at": "2026-12-18T14:22:14.433795+05:30"
+    },
     {
       "urls_scanned": 3403,
       "urls_updated": 0,

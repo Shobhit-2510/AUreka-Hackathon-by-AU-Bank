@@ -17,6 +17,7 @@ def mark_links_checked(
     checked_at: str | None = None,
     persist: bool = True,
     sitemap_lastmods: dict[str, str | None] | None = None,
+    mark_pdf_links_scanned: bool = False,
 ) -> bool:
     """Update last_checked_at, is_active, and optional sitemap_lastmod for tracked URLs."""
     timestamp = checked_at or datetime.now().astimezone().isoformat()
@@ -27,8 +28,32 @@ def mark_links_checked(
             continue
         entry["last_checked_at"] = timestamp
         entry["is_active"] = is_active
+        if mark_pdf_links_scanned:
+            entry["pdf_links_scanned_at"] = timestamp
         if sitemap_lastmods and (lm := sitemap_lastmods.get(url)):
             entry["sitemap_lastmod"] = lm
+        changed = True
+    if changed and persist:
+        save_json_atomic(record_file, vectorized_links)
+    return changed
+
+
+def mark_pdf_scan_attempted(
+    vectorized_links: dict[str, dict],
+    urls: list[str],
+    record_file: Path = DEFAULT_RECORD_FILE,
+    *,
+    attempted_at: str | None = None,
+    persist: bool = True,
+) -> bool:
+    """Record pdf_links_scanned_at for existing HTML entries whose fetch failed transiently."""
+    timestamp = attempted_at or datetime.now().astimezone().isoformat()
+    changed = False
+    for url in urls:
+        entry = vectorized_links.get(url)
+        if not isinstance(entry, dict) or not entry.get("is_active", True):
+            continue
+        entry["pdf_links_scanned_at"] = timestamp
         changed = True
     if changed and persist:
         save_json_atomic(record_file, vectorized_links)
@@ -41,6 +66,8 @@ def record_batch(
     chunks: list[Document],
     record_file: Path = DEFAULT_RECORD_FILE,
     checked_at: str | None = None,
+    *,
+    mark_pdf_links_scanned: bool = False,
 ) -> None:
     """Update and atomically persist timestamped metadata for a batch of indexed chunks."""
     timestamp = checked_at or datetime.now().astimezone().isoformat()
@@ -56,7 +83,7 @@ def record_batch(
 
     for source, chunk_count in chunks_per_url.items():
         char_count, meta = doc_stats.get(source, (0, {}))
-        vectorized_links[source] = {
+        entry = {
             "vectorized_at": timestamp,
             "last_checked_at": timestamp,
             "is_active": True,
@@ -64,5 +91,8 @@ def record_batch(
             "characters": char_count,
             **meta,
         }
+        if mark_pdf_links_scanned and meta.get("content_type") != "pdf":
+            entry["pdf_links_scanned_at"] = timestamp
+        vectorized_links[source] = entry
 
     save_json_atomic(record_file, vectorized_links)

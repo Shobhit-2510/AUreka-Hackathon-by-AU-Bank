@@ -16,6 +16,7 @@ def make_test_config(record_file: Path, **overrides) -> config.IngestConfig:
         opensearch_url="https://example.es.amazonaws.com",
         http_auth=("user", "pass"),
         record_file=record_file,
+        pdf_links_file=record_file.parent / "pdf_links.json",
         crawl_history_file=record_file.parent / "crawl_history.json",
         delta_refresh=True,
         ingest_linked_pdfs=False,

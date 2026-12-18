@@ -3,6 +3,7 @@ import json
 import os
 from pathlib import Path
 import tempfile
+import time
 
 
 def save_json_atomic(path: Path, data: dict) -> None:
@@ -19,7 +20,15 @@ def save_json_atomic(path: Path, data: dict) -> None:
             tmp_file.close()
             tmp_path.unlink(missing_ok=True)
             raise
-    os.replace(tmp_path, path)
+    for attempt in range(5):
+        try:
+            os.replace(tmp_path, path)
+            return
+        except PermissionError:
+            if attempt == 4:
+                tmp_path.unlink(missing_ok=True)
+                raise
+            time.sleep(0.05 * (attempt + 1))
 
 
 def read_json_dict(path: Path) -> dict:

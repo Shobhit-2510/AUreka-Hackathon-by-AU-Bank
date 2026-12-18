@@ -10,9 +10,9 @@ Crawls public `au.bank.in` sitemaps and linked PDFs, deduplicates content, chunk
 | `ingest_urls.py` | Entrypoint (`python backend/ingestion/ingest_urls.py`) calling `pipeline.runner.run_ingestion()` |
 | `crawler/` | `sitemap.py` (recursive `<sitemapindex>` + `<urlset>`), `policy.py` (`au.bank.in` + `robots.txt` + retries), `fetcher.py` & `batch_loader.py` (concurrent `ThreadPoolExecutor`), `html_parser.py` (boilerplate removal + leaf `<table>` to Markdown), `metadata.py` (`canonical_url`, `content_sha256`, Cloudflare/error detection, linked `.pdf` discovery), `pdf_extractor.py` (`pymupdf` + `pymupdf4llm` with `10 MiB` cap) |
 | `indexing/` | `table_chunker.py` (keeps tables intact up to `2000` chars, repeats headers on splits), `chunker.py` (`800`/`150` prose chunks + deterministic `sha256(url#idx)` IDs), `opensearch_store.py` (`EmbeddingNandi-450M` CPU `float32` + index setup), `uploader.py` (exponential backoff retries), `cleanup.py` (soft-deactivate `is_active=False` or hard-delete) |
-| `pipeline/` | `runner.py` (`run_ingestion() -> IngestRunSummary`), `url_planner.py` (backfill / delta / force-reindex selection), `batch_runner.py`, `dedup.py` & `minhash_lsh.py` (canonical URL + SHA-256 + `datasketch` MinHash LSH `0.90`), `conflict_detector.py` (flags conflicting `%`/INR claims across same-title pages), `stale_cleanup.py` (deactivates `404`/`410`/disappeared URLs) |
-| `tracking/` | `json_store.py` (atomic temp-file + `os.replace`), `freshness.py` (`24h` + `<lastmod>` check), `link_state.py`, `crawl_history.py` (last `30` runs), `alerter.py` (`stale_index`, `crawl_failure`, `content_conflict` alerts + webhook) |
-| `data/` | `vectorized_links.json`, `crawl_history.json`, `sitemaps/sitemap.xml`, `sitemaps/blog-sitemap.xml` |
+| `pipeline/` | `runner.py` (`run_ingestion() -> IngestRunSummary`, Task 1 HTML + Task 2 page-sorted PDFs), `url_planner.py` (backfill / delta / force-reindex + ascending `page_count` PDF selection), `batch_runner.py`, `dedup.py` & `minhash_lsh.py` (canonical URL + SHA-256 + `datasketch` MinHash LSH `0.90`), `conflict_detector.py` (flags conflicting `%`/INR claims across same-title pages), `stale_cleanup.py` (deactivates `404`/`410`/disappeared URLs) |
+| `tracking/` | `json_store.py` (atomic temp-file + `os.replace`), `freshness.py` (`24h` + `<lastmod>` check), `link_state.py`, `pdf_state.py` (stores discovered PDF URLs, `page_count`, and `vectorized` status sorted by page count), `crawl_history.py` (last `30` runs), `alerter.py` (`stale_index`, `crawl_failure`, `content_conflict` alerts + webhook) |
+| `data/` | `vectorized_links.json`, `pdf_links.json`, `crawl_history.json`, `sitemaps/sitemap.xml`, `sitemaps/blog-sitemap.xml` |
 
 ## Running Ingestion
 
@@ -36,6 +36,14 @@ Remove-Item Env:INGEST_REFRESH_SITEMAPS, Env:INGEST_DELTA_REFRESH
 # Re-crawl & re-embed all URLs without deleting the index
 $env:INGEST_FORCE_REINDEX='true'; python backend\ingestion\ingest_urls.py
 Remove-Item Env:INGEST_FORCE_REINDEX
+
+# Discover PDFs from HTML pages without embedding/indexing any HTML, then extract & index PDFs
+$env:INGEST_EMBED_HTML='false'; python backend\ingestion\ingest_urls.py
+Remove-Item Env:INGEST_EMBED_HTML
+
+# PDF-only ingestion (skip HTML crawling/embedding completely, process pending PDFs from pdf_links.json)
+$env:INGEST_HTML='false'; python backend\ingestion\ingest_urls.py
+Remove-Item Env:INGEST_HTML
 ```
 
 > [!WARNING]
