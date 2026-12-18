@@ -1,293 +1,293 @@
 {
   "https://www.au.bank.in/assets/banner-text-table/pdf/unauthorised-forex-transactions.pdf": {
     "page_count": 1,
-    "vectorized": false,
-    "status": "pending",
+    "vectorized": true,
+    "status": "vectorized",
     "source_urls": [
       "https://www.au.bank.in/unauthorised-forex-transactions"
     ],
     "discovered_at": "2026-12-18T14:31:55.266630+05:30",
-    "last_checked_at": "2026-12-18T14:51:04.868899+05:30",
-    "vectorized_at": null,
-    "chunks": 0,
-    "characters": 0,
-    "content_sha256": null,
+    "last_checked_at": "2026-12-18T16:09:55.150215+05:30",
+    "vectorized_at": "2026-12-18T16:09:55.150215+05:30",
+    "chunks": 3,
+    "characters": 1154,
+    "content_sha256": "2b87886b071fa4b9af67fb5b92ef96935c3ab72f46c559281bf4ce057e0c60ad",
     "reason": null
   },
   "https://www.au.bank.in/assets/csr-pdf/CSR-Projects-approved-by-board.pdf": {
     "page_count": 1,
-    "vectorized": false,
-    "status": "pending",
+    "vectorized": true,
+    "status": "vectorized",
     "source_urls": [
       "https://www.au.bank.in/csr"
     ],
     "discovered_at": "2026-12-18T14:31:40.444346+05:30",
-    "last_checked_at": "2026-12-18T14:48:27.946745+05:30",
-    "vectorized_at": null,
-    "chunks": 0,
-    "characters": 0,
-    "content_sha256": null,
+    "last_checked_at": "2026-12-18T16:09:55.150215+05:30",
+    "vectorized_at": "2026-12-18T16:09:55.150215+05:30",
+    "chunks": 2,
+    "characters": 704,
+    "content_sha256": "f819dbdced37fb0b5a41d171b06b5d424ff02ea4448c8cb6236b2b945de9bfc1",
     "reason": null
   },
   "https://www.au.bank.in/assets/service-request-guarantee-program/sr-list.pdf": {
     "page_count": 1,
-    "vectorized": false,
-    "status": "pending",
+    "vectorized": true,
+    "status": "vectorized",
     "source_urls": [
       "https://www.au.bank.in/premium-banking/service-response-guarantee-program"
     ],
     "discovered_at": "2026-12-18T14:23:29.779751+05:30",
-    "last_checked_at": "2026-12-18T15:01:05.629343+05:30",
-    "vectorized_at": null,
-    "chunks": 0,
-    "characters": 0,
-    "content_sha256": null,
+    "last_checked_at": "2026-12-18T16:09:55.150215+05:30",
+    "vectorized_at": "2026-12-18T16:09:55.150215+05:30",
+    "chunks": 3,
+    "characters": 906,
+    "content_sha256": "0c6b0b7cd8a0ce771c37a2ebbd814e5ef2fe0204170fed142bf26cf1e1424057",
     "reason": null
   },
   "https://www.au.bank.in/au-insights/AUSFB-AIIB-PPM.pdf": {
     "page_count": 1,
-    "vectorized": false,
-    "status": "pending",
+    "vectorized": true,
+    "status": "vectorized",
     "source_urls": [
       "https://www.au.bank.in/sustainability/reporting"
     ],
     "discovered_at": "2026-12-18T14:31:40.444346+05:30",
-    "last_checked_at": "2026-12-18T14:48:47.808420+05:30",
-    "vectorized_at": null,
-    "chunks": 0,
-    "characters": 0,
-    "content_sha256": null,
+    "last_checked_at": "2026-12-18T16:09:55.150215+05:30",
+    "vectorized_at": "2026-12-18T16:09:55.150215+05:30",
+    "chunks": 2,
+    "characters": 961,
+    "content_sha256": "d6a89291ddbd272192cc45d4411310328a20ef6891bc05febf9180d1ca145f9c",
     "reason": null
   },
   "https://www.au.bank.in/au-insights/under-regulation-of-the-listing-regulations.pdf": {
     "page_count": 1,
-    "vectorized": false,
-    "status": "pending",
+    "vectorized": true,
+    "status": "vectorized",
     "source_urls": [
       "https://www.au.bank.in/investors/secretarial-policies"
     ],
     "discovered_at": "2026-12-18T14:31:45.485381+05:30",
-    "last_checked_at": "2026-12-18T14:50:42.787306+05:30",
-    "vectorized_at": null,
-    "chunks": 0,
-    "characters": 0,
-    "content_sha256": null,
+    "last_checked_at": "2026-12-18T16:09:55.150215+05:30",
+    "vectorized_at": "2026-12-18T16:09:55.150215+05:30",
+    "chunks": 5,
+    "characters": 1835,
+    "content_sha256": "a25fc45fb1cf3e9d462c1e239901c6b772bddc6325766e913e1c1a3fa69c05bc",
     "reason": null
   },
   "https://www.au.bank.in/content-fragmnets/disclosure/100-days-campaign-saksham-niveshak/Intimation%20for%20100%20days%20Campaign%20-%20Saksham%20Niveshak.pdf": {
     "page_count": 1,
-    "vectorized": false,
-    "status": "pending",
+    "vectorized": true,
+    "status": "vectorized",
     "source_urls": [
       "https://www.au.bank.in/reports/disclosures"
     ],
     "discovered_at": "2026-12-18T14:31:55.266630+05:30",
-    "last_checked_at": "2026-12-18T15:01:08.293310+05:30",
-    "vectorized_at": null,
-    "chunks": 0,
-    "characters": 0,
-    "content_sha256": null,
+    "last_checked_at": "2026-12-18T16:09:55.150215+05:30",
+    "vectorized_at": "2026-12-18T16:09:55.150215+05:30",
+    "chunks": 4,
+    "characters": 2585,
+    "content_sha256": "a2be083139913ff93d3b7d63669774eb1997d788e4c317222494a2a345786dc9",
     "reason": null
   },
   "https://www.au.bank.in/content-fragmnets/disclosure/100-days-campaign-saksham-niveshak/letter%20of%20application%20to%20claim%20Unclaimed%20dividend.pdf": {
     "page_count": 1,
-    "vectorized": false,
-    "status": "pending",
+    "vectorized": true,
+    "status": "vectorized",
     "source_urls": [
       "https://www.au.bank.in/reports/disclosures"
     ],
     "discovered_at": "2026-12-18T14:31:55.266630+05:30",
-    "last_checked_at": "2026-12-18T15:01:08.293310+05:30",
-    "vectorized_at": null,
-    "chunks": 0,
-    "characters": 0,
-    "content_sha256": null,
+    "last_checked_at": "2026-12-18T16:09:55.150215+05:30",
+    "vectorized_at": "2026-12-18T16:09:55.150215+05:30",
+    "chunks": 4,
+    "characters": 2005,
+    "content_sha256": "507ab5199a65ee286f604057b968e50302f84ff58c1b66e9de436e3721fd2a5a",
     "reason": null
   },
   "https://www.au.bank.in/content-fragmnets/disclosure/2015-2016/et-fy1516.pdf": {
     "page_count": 1,
-    "vectorized": false,
-    "status": "pending",
+    "vectorized": true,
+    "status": "vectorized",
     "source_urls": [
       "https://www.au.bank.in/reports/disclosures"
     ],
     "discovered_at": "2026-12-18T14:31:55.266630+05:30",
-    "last_checked_at": "2026-12-18T15:01:10.889485+05:30",
-    "vectorized_at": null,
-    "chunks": 0,
-    "characters": 0,
-    "content_sha256": null,
+    "last_checked_at": "2026-12-18T16:09:55.150215+05:30",
+    "vectorized_at": "2026-12-18T16:09:55.150215+05:30",
+    "chunks": 6,
+    "characters": 2188,
+    "content_sha256": "adc3b06846447faa5da16342020b17ace3ebe15ed3e510803631242b0da75ba6",
     "reason": null
   },
   "https://www.au.bank.in/content-fragmnets/disclosure/2015-2016/results_fy15-16.pdf": {
     "page_count": 1,
-    "vectorized": false,
-    "status": "pending",
+    "vectorized": true,
+    "status": "vectorized",
     "source_urls": [
       "https://www.au.bank.in/reports/disclosures"
     ],
     "discovered_at": "2026-12-18T14:31:55.266630+05:30",
-    "last_checked_at": "2026-12-18T15:01:10.889485+05:30",
-    "vectorized_at": null,
-    "chunks": 0,
-    "characters": 0,
-    "content_sha256": null,
+    "last_checked_at": "2026-12-18T16:09:55.150215+05:30",
+    "vectorized_at": "2026-12-18T16:09:55.150215+05:30",
+    "chunks": 41,
+    "characters": 24654,
+    "content_sha256": "c5452de9359342eb276e21263db424b1c417906fc862235424a2e94da610c280",
     "reason": null
   },
   "https://www.au.bank.in/content-fragmnets/disclosure/2017-2018/lcr_disclosure_dec_18_1.pdf": {
     "page_count": 1,
-    "vectorized": false,
-    "status": "pending",
+    "vectorized": true,
+    "status": "vectorized",
     "source_urls": [
       "https://www.au.bank.in/reports/disclosures"
     ],
     "discovered_at": "2026-12-18T14:31:55.266630+05:30",
-    "last_checked_at": "2026-12-18T15:01:17.049008+05:30",
-    "vectorized_at": null,
-    "chunks": 0,
-    "characters": 0,
-    "content_sha256": null,
+    "last_checked_at": "2026-12-18T16:09:55.150215+05:30",
+    "vectorized_at": "2026-12-18T16:09:55.150215+05:30",
+    "chunks": 4,
+    "characters": 2156,
+    "content_sha256": "6400f100a980b755f0575d7bae980c1f3aff4a52cd7886870bb1c1284c3d877b",
     "reason": null
   },
   "https://www.au.bank.in/content-fragmnets/disclosure/au-and-fincare-amalgamation/appointed-date-for-amalgamation%20(1).pdf": {
     "page_count": 1,
-    "vectorized": false,
-    "status": "pending",
+    "vectorized": true,
+    "status": "vectorized",
     "source_urls": [
       "https://www.au.bank.in/reports/disclosures"
     ],
     "discovered_at": "2026-12-18T14:31:55.266630+05:30",
-    "last_checked_at": "2026-12-18T15:01:43.358846+05:30",
-    "vectorized_at": null,
-    "chunks": 0,
-    "characters": 0,
-    "content_sha256": null,
+    "last_checked_at": "2026-12-18T16:16:10.352514+05:30",
+    "vectorized_at": "2026-12-18T16:16:10.352514+05:30",
+    "chunks": 5,
+    "characters": 2217,
+    "content_sha256": "6149cd8e58245067af20f0f86c306e7c6ef758acde76dca8726fe8efc9b2479e",
     "reason": null
   },
   "https://www.au.bank.in/content-fragmnets/disclosure/au-and-fincare-amalgamation/approval-from-competition-commission-of-india.pdf": {
     "page_count": 1,
-    "vectorized": false,
-    "status": "pending",
+    "vectorized": true,
+    "status": "vectorized",
     "source_urls": [
       "https://www.au.bank.in/reports/disclosures"
     ],
     "discovered_at": "2026-12-18T14:31:55.266630+05:30",
-    "last_checked_at": "2026-12-18T15:01:43.358846+05:30",
-    "vectorized_at": null,
-    "chunks": 0,
-    "characters": 0,
-    "content_sha256": null,
+    "last_checked_at": "2026-12-18T16:16:10.352514+05:30",
+    "vectorized_at": "2026-12-18T16:16:10.352514+05:30",
+    "chunks": 5,
+    "characters": 2089,
+    "content_sha256": "8fa5aa3922747eb5c1e7dc94e7ac7cce21c9ad1f72a7888c6d7d94d4912e6b28",
     "reason": null
   },
   "https://www.au.bank.in/content-fragmnets/disclosure/au-and-fincare-amalgamation/record-date-intimation.pdf": {
     "page_count": 1,
-    "vectorized": false,
-    "status": "pending",
+    "vectorized": true,
+    "status": "vectorized",
     "source_urls": [
       "https://www.au.bank.in/reports/disclosures"
     ],
     "discovered_at": "2026-12-18T14:31:55.266630+05:30",
-    "last_checked_at": "2026-12-18T15:01:46.678700+05:30",
-    "vectorized_at": null,
-    "chunks": 0,
-    "characters": 0,
-    "content_sha256": null,
+    "last_checked_at": "2026-12-18T16:16:10.352514+05:30",
+    "vectorized_at": "2026-12-18T16:16:10.352514+05:30",
+    "chunks": 5,
+    "characters": 1930,
+    "content_sha256": "af88017a09987a31a1f317d35ec62326f25e87a020027dfff3288734782131b8",
     "reason": null
   },
   "https://www.au.bank.in/content-fragmnets/disclosure/dividend/Dividend-history-of-AU-Small-Finance%20Bank%20Ltd.pdf": {
     "page_count": 1,
-    "vectorized": false,
-    "status": "pending",
+    "vectorized": true,
+    "status": "vectorized",
     "source_urls": [
       "https://www.au.bank.in/reports/disclosures"
     ],
     "discovered_at": "2026-12-18T14:31:55.266630+05:30",
-    "last_checked_at": "2026-12-18T15:01:46.678700+05:30",
-    "vectorized_at": null,
-    "chunks": 0,
-    "characters": 0,
-    "content_sha256": null,
+    "last_checked_at": "2026-12-18T16:16:10.352514+05:30",
+    "vectorized_at": "2026-12-18T16:16:10.352514+05:30",
+    "chunks": 3,
+    "characters": 1303,
+    "content_sha256": "8b5f13b5fd67415f635808d5a1a9302255e825e8882b9218dac7f56343883224",
     "reason": null
   },
   "https://www.au.bank.in/content-fragmnets/disclosure/information-and-forms-for-physical-shareholders/form-isr-2-major-signature-mismatch.pdf": {
     "page_count": 1,
-    "vectorized": false,
-    "status": "pending",
+    "vectorized": true,
+    "status": "vectorized",
     "source_urls": [
       "https://www.au.bank.in/reports/disclosures"
     ],
     "discovered_at": "2026-12-18T14:31:55.266630+05:30",
-    "last_checked_at": "2026-12-18T15:01:46.678700+05:30",
-    "vectorized_at": null,
-    "chunks": 0,
-    "characters": 0,
-    "content_sha256": null,
+    "last_checked_at": "2026-12-18T16:16:10.352514+05:30",
+    "vectorized_at": "2026-12-18T16:16:10.352514+05:30",
+    "chunks": 3,
+    "characters": 1107,
+    "content_sha256": "67787fc5eaa4ed877f6fd2e623992f211c06b07d41d9081302660da3faf130c5",
     "reason": null
   },
   "https://www.au.bank.in/content-fragmnets/disclosure/information-and-forms-for-physical-shareholders/form-isr-3-nomination-opt-out.pdf": {
     "page_count": 1,
-    "vectorized": false,
-    "status": "pending",
+    "vectorized": true,
+    "status": "vectorized",
     "source_urls": [
       "https://www.au.bank.in/reports/disclosures"
     ],
     "discovered_at": "2026-12-18T14:31:55.266630+05:30",
-    "last_checked_at": "2026-12-18T15:01:46.678700+05:30",
-    "vectorized_at": null,
-    "chunks": 0,
-    "characters": 0,
-    "content_sha256": null,
+    "last_checked_at": "2026-12-18T16:16:10.352514+05:30",
+    "vectorized_at": "2026-12-18T16:16:10.352514+05:30",
+    "chunks": 5,
+    "characters": 2295,
+    "content_sha256": "09855811975e48977dda2da16213f695bc33396464273804fddc27c49d244359",
     "reason": null
   },
   "https://www.au.bank.in/content-fragmnets/disclosure/information-and-forms-for-physical-shareholders/mandate_form_for-shareholders-holding-shares-in-physical-form.pdf": {
     "page_count": 1,
-    "vectorized": false,
-    "status": "pending",
+    "vectorized": true,
+    "status": "vectorized",
     "source_urls": [
       "https://www.au.bank.in/reports/disclosures"
     ],
     "discovered_at": "2026-12-18T14:31:55.266630+05:30",
-    "last_checked_at": "2026-12-18T15:01:50.496886+05:30",
-    "vectorized_at": null,
-    "chunks": 0,
-    "characters": 0,
-    "content_sha256": null,
+    "last_checked_at": "2026-12-18T16:16:10.352514+05:30",
+    "vectorized_at": "2026-12-18T16:16:10.352514+05:30",
+    "chunks": 2,
+    "characters": 1250,
+    "content_sha256": "75adb186fc119196be2858ae6a998b9e8721ddf04412d6c45d178ab9d1e80be5",
     "reason": null
   },
   "https://www.au.bank.in/content-fragmnets/disclosure/information-and-forms-for-physical-shareholders/mandatory-dematerialization-of-shares.pdf": {
     "page_count": 1,
-    "vectorized": false,
-    "status": "pending",
+    "vectorized": true,
+    "status": "vectorized",
     "source_urls": [
       "https://www.au.bank.in/reports/disclosures"
     ],
     "discovered_at": "2026-12-18T14:31:55.266630+05:30",
-    "last_checked_at": "2026-12-18T15:01:50.496886+05:30",
-    "vectorized_at": null,
-    "chunks": 0,
-    "characters": 0,
-    "content_sha256": null,
+    "last_checked_at": "2026-12-18T16:16:10.352514+05:30",
+    "vectorized_at": "2026-12-18T16:16:10.352514+05:30",
+    "chunks": 5,
+    "characters": 2983,
+    "content_sha256": "5297a8d129b9460f2a9f671ef68ae9913c7ca343418bd53db4c99119f325c40a",
     "reason": null
   },
   "https://www.au.bank.in/content-fragmnets/disclosure/information-and-forms-for-physical-shareholders/mandatory-updation-of-KYC-documents-of-physical-security-holders-of-the-company.pdf": {
     "page_count": 1,
-    "vectorized": false,
-    "status": "pending",
+    "vectorized": true,
+    "status": "vectorized",
     "source_urls": [
       "https://www.au.bank.in/reports/disclosures"
     ],
     "discovered_at": "2026-12-18T14:31:55.266630+05:30",
-    "last_checked_at": "2026-12-18T15:01:50.496886+05:30",
-    "vectorized_at": null,
-    "chunks": 0,
-    "characters": 0,
-    "content_sha256": null,
+    "last_checked_at": "2026-12-18T16:16:10.352514+05:30",
+    "vectorized_at": "2026-12-18T16:16:10.352514+05:30",
+    "chunks": 3,
+    "characters": 2072,
+    "content_sha256": "f98ce4eebf52810e1189c980c1a7aab2f92e252213c7fd0d1309329577d2e1d4",
     "reason": null
   },
   "https://www.au.bank.in/content-fragmnets/footer-pdf/noc-signatories.pdf": {
     "page_count": 1,
-    "vectorized": false,
-    "status": "pending",
+    "vectorized": true,
+    "status": "vectorized",
     "source_urls": [
       "https://www.au.bank.in",
       "https://www.au.bank.in/",
@@ -3514,17 +3514,17 @@
       "https://www.au.bank.in/unauthorised-forex-transactions"
     ],
     "discovered_at": "2026-12-18T14:23:19.750065+05:30",
-    "last_checked_at": "2026-12-18T14:40:59.768285+05:30",
-    "vectorized_at": null,
-    "chunks": 0,
-    "characters": 0,
-    "content_sha256": null,
+    "last_checked_at": "2026-12-18T16:16:10.352514+05:30",
+    "vectorized_at": "2026-12-18T16:16:10.352514+05:30",
+    "chunks": 1,
+    "characters": 643,
+    "content_sha256": "beb7bb3f8d8ecc4b4b5c2740dc199dbdd08d39bc7585efd14b7806350455d545",
     "reason": null
   },
   "https://www.au.bank.in/content-fragmnets/footer-pdf/relocation-of-existing-branches.pdf": {
     "page_count": 1,
-    "vectorized": false,
-    "status": "pending",
+    "vectorized": true,
+    "status": "vectorized",
     "source_urls": [
       "https://www.au.bank.in",
       "https://www.au.bank.in/",
@@ -6751,17 +6751,17 @@
       "https://www.au.bank.in/unauthorised-forex-transactions"
     ],
     "discovered_at": "2026-12-18T14:23:19.750065+05:30",
-    "last_checked_at": "2026-12-18T14:40:59.768285+05:30",
-    "vectorized_at": null,
-    "chunks": 0,
-    "characters": 0,
-    "content_sha256": null,
+    "last_checked_at": "2026-12-18T16:18:00.124141+05:30",
+    "vectorized_at": "2026-12-18T16:18:00.124141+05:30",
+    "chunks": 4,
+    "characters": 1308,
+    "content_sha256": "8323a883a567620f8d7ef254afbd64b0da0c7e5b46bec46ce2098437243f9af8",
     "reason": null
   },
   "https://www.au.bank.in/content-fragmnets/pdf/au-royale-world/domestic-airport-lounge-list.pdf": {
     "page_count": 1,
-    "vectorized": false,
-    "status": "pending",
+    "vectorized": true,
+    "status": "vectorized",
     "source_urls": [
       "https://www.au.bank.in/personal-banking/current-account/au-royale-business-current-accounts-company-secretaries",
       "https://www.au.bank.in/personal-banking/debit-cards/au-royale-business-debit-card",
@@ -6772,283 +6772,283 @@
       "https://www.au.bank.in/premium-banking/savings-account/royale-world"
     ],
     "discovered_at": "2026-12-18T14:23:19.750065+05:30",
-    "last_checked_at": "2026-12-18T14:41:02.482088+05:30",
-    "vectorized_at": null,
-    "chunks": 0,
-    "characters": 0,
-    "content_sha256": null,
+    "last_checked_at": "2026-12-18T16:18:00.124141+05:30",
+    "vectorized_at": "2026-12-18T16:18:00.124141+05:30",
+    "chunks": 3,
+    "characters": 4329,
+    "content_sha256": "91efdb1436572fb915c28a3822a15b7e5010de9a4fd236933f6da37927f511a4",
     "reason": null
   },
   "https://www.au.bank.in/content-fragmnets/pdf/service-fees/current-account/AU-FCRA-Utilization-Savings-Account-AU-FCRA-Utilization-Savings-Account.pdf": {
     "page_count": 1,
-    "vectorized": false,
-    "status": "pending",
+    "vectorized": true,
+    "status": "vectorized",
     "source_urls": [
       "https://www.au.bank.in/investment/au-select",
       "https://www.au.bank.in/service-fee"
     ],
     "discovered_at": "2026-12-18T14:30:59.969855+05:30",
-    "last_checked_at": "2026-12-18T14:41:30.825888+05:30",
-    "vectorized_at": null,
-    "chunks": 0,
-    "characters": 0,
-    "content_sha256": null,
+    "last_checked_at": "2026-12-18T16:18:00.124141+05:30",
+    "vectorized_at": "2026-12-18T16:18:00.124141+05:30",
+    "chunks": 12,
+    "characters": 5600,
+    "content_sha256": "aa029b2367ea1f0739c32905e19d3e7c3738372e8eba8d5876fcf8ec1cf34221",
     "reason": null
   },
   "https://www.au.bank.in/content-fragmnets/pdf/service-fees/current-account/old/MANGALAM_BANKING_CA_JUL_19_02_07_2019.pdf": {
     "page_count": 1,
-    "vectorized": false,
-    "status": "pending",
+    "vectorized": true,
+    "status": "vectorized",
     "source_urls": [
       "https://www.au.bank.in/service-fee"
     ],
     "discovered_at": "2026-12-18T14:31:55.266630+05:30",
-    "last_checked_at": "2026-12-18T14:52:55.242011+05:30",
-    "vectorized_at": null,
-    "chunks": 0,
-    "characters": 0,
-    "content_sha256": null,
+    "last_checked_at": "2026-12-18T16:18:00.124141+05:30",
+    "vectorized_at": "2026-12-18T16:18:00.124141+05:30",
+    "chunks": 5,
+    "characters": 3517,
+    "content_sha256": "6efe2b0f62fb0da3a9a9d376f7bcadb67dec215519d19877cd6de00bdd35fd62",
     "reason": null
   },
   "https://www.au.bank.in/content-fragmnets/pdf/service-fees/current-account/old/SOC%20OD%20Build%20Up%20Program.pdf": {
     "page_count": 1,
-    "vectorized": false,
-    "status": "pending",
+    "vectorized": true,
+    "status": "vectorized",
     "source_urls": [
       "https://www.au.bank.in/service-fee"
     ],
     "discovered_at": "2026-12-18T14:31:55.266630+05:30",
-    "last_checked_at": "2026-12-18T14:52:59.525360+05:30",
-    "vectorized_at": null,
-    "chunks": 0,
-    "characters": 0,
-    "content_sha256": null,
+    "last_checked_at": "2026-12-18T16:18:00.124141+05:30",
+    "vectorized_at": "2026-12-18T16:18:00.124141+05:30",
+    "chunks": 4,
+    "characters": 3328,
+    "content_sha256": "9c75723c97d4cffb8b60107a02c8ab68095f1ea6610e3b7a963ad9e22dd4bfa9",
     "reason": null
   },
   "https://www.au.bank.in/content-fragmnets/pdf/service-fees/current-account/old/SOC-AU-Current-Account-Banks.pdf": {
     "page_count": 1,
-    "vectorized": false,
-    "status": "pending",
+    "vectorized": true,
+    "status": "vectorized",
     "source_urls": [
       "https://www.au.bank.in/service-fee"
     ],
     "discovered_at": "2026-12-18T14:31:55.266630+05:30",
-    "last_checked_at": "2026-12-18T14:52:55.242011+05:30",
-    "vectorized_at": null,
-    "chunks": 0,
-    "characters": 0,
-    "content_sha256": null,
+    "last_checked_at": "2026-12-18T16:18:00.124141+05:30",
+    "vectorized_at": "2026-12-18T16:18:00.124141+05:30",
+    "chunks": 6,
+    "characters": 4150,
+    "content_sha256": "42db4141fdc09459cd415ea2deb76e309bab6a89fea24f6e49c34c1d3348bf12",
     "reason": null
   },
   "https://www.au.bank.in/content-fragmnets/pdf/service-fees/current-account/old/SOC-AU-Vishesh-Current-Account.pdf": {
     "page_count": 1,
-    "vectorized": false,
-    "status": "pending",
+    "vectorized": true,
+    "status": "vectorized",
     "source_urls": [
       "https://www.au.bank.in/service-fee"
     ],
     "discovered_at": "2026-12-18T14:31:55.266630+05:30",
-    "last_checked_at": "2026-12-18T14:52:55.242011+05:30",
-    "vectorized_at": null,
-    "chunks": 0,
-    "characters": 0,
-    "content_sha256": null,
+    "last_checked_at": "2026-12-18T16:18:00.124141+05:30",
+    "vectorized_at": "2026-12-18T16:18:00.124141+05:30",
+    "chunks": 6,
+    "characters": 5417,
+    "content_sha256": "f6f05627067572815d88d58e3a1d5940f4fc0d5cd202563d259ece19b63db19c",
     "reason": null
   },
   "https://www.au.bank.in/content-fragmnets/pdf/service-fees/current-account/old/SOC-AU-Vyapar-Current-Account.pdf": {
     "page_count": 1,
-    "vectorized": false,
-    "status": "pending",
+    "vectorized": true,
+    "status": "vectorized",
     "source_urls": [
       "https://www.au.bank.in/service-fee"
     ],
     "discovered_at": "2026-12-18T14:31:55.266630+05:30",
-    "last_checked_at": "2026-12-18T14:52:55.242011+05:30",
-    "vectorized_at": null,
-    "chunks": 0,
-    "characters": 0,
-    "content_sha256": null,
+    "last_checked_at": "2026-12-18T16:18:00.124141+05:30",
+    "vectorized_at": "2026-12-18T16:18:00.124141+05:30",
+    "chunks": 6,
+    "characters": 5471,
+    "content_sha256": "90ab939de79b4915772bedfb5d928067c1e9a62e71ffe3f078f6e2d7a5603653",
     "reason": null
   },
   "https://www.au.bank.in/content-fragmnets/pdf/service-fees/current-account/old/soc_nri-current-account.pdf": {
     "page_count": 1,
-    "vectorized": false,
-    "status": "pending",
+    "vectorized": true,
+    "status": "vectorized",
     "source_urls": [
       "https://www.au.bank.in/service-fee"
     ],
     "discovered_at": "2026-12-18T14:31:55.266630+05:30",
-    "last_checked_at": "2026-12-18T14:52:11.581442+05:30",
-    "vectorized_at": null,
-    "chunks": 0,
-    "characters": 0,
-    "content_sha256": null,
+    "last_checked_at": "2026-12-18T16:18:00.124141+05:30",
+    "vectorized_at": "2026-12-18T16:18:00.124141+05:30",
+    "chunks": 13,
+    "characters": 7397,
+    "content_sha256": "ce5084ca53fc4c5c1ee854bb6460acc654e6c8c9d2d180e79481ac4730ba15a8",
     "reason": null
   },
   "https://www.au.bank.in/content-fragmnets/pdf/service-fees/current-account/soc_od%20build%20up%20program_new_pdf_17-soc%20od%20build%20up%20program_0.pdf": {
     "page_count": 1,
     "vectorized": false,
-    "status": "pending",
+    "status": "skipped_duplicate",
     "source_urls": [
       "https://www.au.bank.in/investment/au-select",
       "https://www.au.bank.in/service-fee"
     ],
     "discovered_at": "2026-12-18T14:30:59.969855+05:30",
-    "last_checked_at": "2026-12-18T14:41:36.197932+05:30",
+    "last_checked_at": "2026-12-18T16:18:00.124141+05:30",
     "vectorized_at": null,
     "chunks": 0,
     "characters": 0,
     "content_sha256": null,
-    "reason": null
+    "reason": "duplicate or near-duplicate content"
   },
   "https://www.au.bank.in/content-fragmnets/pdf/service-fees/fincare/loansandfinance/charges-fees-Institutional-Finance.pdf": {
     "page_count": 1,
-    "vectorized": false,
-    "status": "pending",
+    "vectorized": true,
+    "status": "vectorized",
     "source_urls": [
       "https://www.au.bank.in/fincare-service-fee"
     ],
     "discovered_at": "2026-12-18T14:32:01.633834+05:30",
-    "last_checked_at": "2026-12-18T15:02:01.299227+05:30",
-    "vectorized_at": null,
-    "chunks": 0,
-    "characters": 0,
-    "content_sha256": null,
+    "last_checked_at": "2026-12-18T16:21:28.485206+05:30",
+    "vectorized_at": "2026-12-18T16:21:28.485206+05:30",
+    "chunks": 2,
+    "characters": 769,
+    "content_sha256": "c8400fef71d5c04b9b08303539e7433702c70a071ce8adf97a29d31fcd79c8a4",
     "reason": null
   },
   "https://www.au.bank.in/content-fragmnets/pdf/service-fees/fincare/loansandfinance/charges-fees-Rural-Small-Business-Loans.pdf": {
     "page_count": 1,
-    "vectorized": false,
-    "status": "pending",
+    "vectorized": true,
+    "status": "vectorized",
     "source_urls": [
       "https://www.au.bank.in/fincare-service-fee"
     ],
     "discovered_at": "2026-12-18T14:32:01.633834+05:30",
-    "last_checked_at": "2026-12-18T15:02:01.299227+05:30",
-    "vectorized_at": null,
-    "chunks": 0,
-    "characters": 0,
-    "content_sha256": null,
+    "last_checked_at": "2026-12-18T16:21:28.485206+05:30",
+    "vectorized_at": "2026-12-18T16:21:28.485206+05:30",
+    "chunks": 3,
+    "characters": 537,
+    "content_sha256": "431fff79ec3c816c3506575fe3cbf2e9261b4a34352302aa51ad80783c3ceff1",
     "reason": null
   },
   "https://www.au.bank.in/content-fragmnets/pdf/service-fees/fincare/loansandfinance/charges-fees-Supply-Chain-Finance.pdf": {
     "page_count": 1,
-    "vectorized": false,
-    "status": "pending",
+    "vectorized": true,
+    "status": "vectorized",
     "source_urls": [
       "https://www.au.bank.in/fincare-service-fee"
     ],
     "discovered_at": "2026-12-18T14:32:01.633834+05:30",
-    "last_checked_at": "2026-12-18T15:02:01.299227+05:30",
-    "vectorized_at": null,
-    "chunks": 0,
-    "characters": 0,
-    "content_sha256": null,
+    "last_checked_at": "2026-12-18T16:21:28.485206+05:30",
+    "vectorized_at": "2026-12-18T16:21:28.485206+05:30",
+    "chunks": 2,
+    "characters": 597,
+    "content_sha256": "aabb712fd557812df4cf5b4f2cee4b593ec33b93fa96eed952877277bbdb0c6b",
     "reason": null
   },
   "https://www.au.bank.in/content-fragmnets/pdf/service-fees/fincare/loansandfinance/charges-fees-Two-Wheeler-Loan.pdf": {
     "page_count": 1,
-    "vectorized": false,
-    "status": "pending",
+    "vectorized": true,
+    "status": "vectorized",
     "source_urls": [
       "https://www.au.bank.in/fincare-service-fee"
     ],
     "discovered_at": "2026-12-18T14:32:01.633834+05:30",
-    "last_checked_at": "2026-12-18T15:02:01.299227+05:30",
-    "vectorized_at": null,
-    "chunks": 0,
-    "characters": 0,
-    "content_sha256": null,
+    "last_checked_at": "2026-12-18T16:21:28.485206+05:30",
+    "vectorized_at": "2026-12-18T16:21:28.485206+05:30",
+    "chunks": 3,
+    "characters": 479,
+    "content_sha256": "4fabf77d21c1f817eb99e1dcfa6c1ade1e5e5da1838bc57ea35cdcf42cdafdd6",
     "reason": null
   },
   "https://www.au.bank.in/content-fragmnets/pdf/service-fees/fincare/others/charges-fees-OD-against-FDs.pdf": {
     "page_count": 1,
-    "vectorized": false,
-    "status": "pending",
+    "vectorized": true,
+    "status": "vectorized",
     "source_urls": [
       "https://www.au.bank.in/fincare-service-fee"
     ],
     "discovered_at": "2026-12-18T14:32:01.633834+05:30",
-    "last_checked_at": "2026-12-18T15:02:01.299227+05:30",
-    "vectorized_at": null,
-    "chunks": 0,
-    "characters": 0,
-    "content_sha256": null,
+    "last_checked_at": "2026-12-18T16:21:28.485206+05:30",
+    "vectorized_at": "2026-12-18T16:21:28.485206+05:30",
+    "chunks": 3,
+    "characters": 334,
+    "content_sha256": "86d516621023c5e234daa98fbec8f5f813d11b4c607ac3f4b793a1af40bfd6d9",
     "reason": null
   },
   "https://www.au.bank.in/content-fragmnets/pdf/service-fees/fincare/others/charges-fees-Over-Draft-Against-Property.pdf": {
     "page_count": 1,
-    "vectorized": false,
-    "status": "pending",
+    "vectorized": true,
+    "status": "vectorized",
     "source_urls": [
       "https://www.au.bank.in/fincare-service-fee"
     ],
     "discovered_at": "2026-12-18T14:32:01.633834+05:30",
-    "last_checked_at": "2026-12-18T15:02:01.299227+05:30",
-    "vectorized_at": null,
-    "chunks": 0,
-    "characters": 0,
-    "content_sha256": null,
+    "last_checked_at": "2026-12-18T16:21:28.485206+05:30",
+    "vectorized_at": "2026-12-18T16:21:28.485206+05:30",
+    "chunks": 3,
+    "characters": 747,
+    "content_sha256": "ff8912b57566f334fa7a0189642a1fc1af8e79b593ca4843ac5f6e19062d7eca",
     "reason": null
   },
   "https://www.au.bank.in/content-fragmnets/pdf/service-fees/fincare/others/charges-fees-Prepaid-Gift-Cards.pdf": {
     "page_count": 1,
-    "vectorized": false,
-    "status": "pending",
+    "vectorized": true,
+    "status": "vectorized",
     "source_urls": [
       "https://www.au.bank.in/fincare-service-fee"
     ],
     "discovered_at": "2026-12-18T14:32:01.633834+05:30",
-    "last_checked_at": "2026-12-18T15:02:01.299227+05:30",
-    "vectorized_at": null,
-    "chunks": 0,
-    "characters": 0,
-    "content_sha256": null,
+    "last_checked_at": "2026-12-18T16:21:28.485206+05:30",
+    "vectorized_at": "2026-12-18T16:21:28.485206+05:30",
+    "chunks": 3,
+    "characters": 895,
+    "content_sha256": "b3c389600c6625135dd41746e42bd3c100ac36d82b1154aff734230fea1e30a0",
     "reason": null
   },
   "https://www.au.bank.in/content-fragmnets/pdf/service-fees/fincare/savings-account/Family-Savings-Program.pdf": {
     "page_count": 1,
-    "vectorized": false,
-    "status": "pending",
+    "vectorized": true,
+    "status": "vectorized",
     "source_urls": [
       "https://www.au.bank.in/fincare-service-fee"
     ],
     "discovered_at": "2026-12-18T14:32:01.633834+05:30",
-    "last_checked_at": "2026-12-18T15:02:05.269806+05:30",
-    "vectorized_at": null,
-    "chunks": 0,
-    "characters": 0,
-    "content_sha256": null,
+    "last_checked_at": "2026-12-18T16:21:28.485206+05:30",
+    "vectorized_at": "2026-12-18T16:21:28.485206+05:30",
+    "chunks": 3,
+    "characters": 1065,
+    "content_sha256": "b6e695682dc65aeb27ba2cb5eb4a751b00b16c200c038c5385d489d99e83c8a9",
     "reason": null
   },
   "https://www.au.bank.in/content-fragmnets/pdf/service-fees/loan/old/Personal_Loans_SOC.pdf": {
     "page_count": 1,
-    "vectorized": false,
-    "status": "pending",
+    "vectorized": true,
+    "status": "vectorized",
     "source_urls": [
       "https://www.au.bank.in/service-fee"
     ],
     "discovered_at": "2026-12-18T14:31:55.266630+05:30",
-    "last_checked_at": "2026-12-18T15:02:10.053514+05:30",
-    "vectorized_at": null,
-    "chunks": 0,
-    "characters": 0,
-    "content_sha256": null,
+    "last_checked_at": "2026-12-18T16:21:28.485206+05:30",
+    "vectorized_at": "2026-12-18T16:21:28.485206+05:30",
+    "chunks": 3,
+    "characters": 1991,
+    "content_sha256": "19fba9f72a9b6eeda968411d0b3ffd51655c8fd59572cbcfe3bd1d3ed9603088",
     "reason": null
   },
   "https://www.au.bank.in/content-fragmnets/pdf/service-fees/loan/old/SOC%20AGRI%20BUSINESS%20LOAN_0.pdf": {
     "page_count": 1,
-    "vectorized": false,
-    "status": "pending",
+    "vectorized": true,
+    "status": "vectorized",
     "source_urls": [
       "https://www.au.bank.in/service-fee"
     ],
     "discovered_at": "2026-12-18T14:31:55.266630+05:30",
-    "last_checked_at": "2026-12-18T15:02:10.053514+05:30",
-    "vectorized_at": null,
-    "chunks": 0,
-    "characters": 0,
-    "content_sha256": null,
+    "last_checked_at": "2026-12-18T16:21:28.485206+05:30",
+    "vectorized_at": "2026-12-18T16:21:28.485206+05:30",
+    "chunks": 5,
+    "characters": 3088,
+    "content_sha256": "fdfbe8e09e5a9f8aa330d4901f8e6da34559b2ea642d1e3e5d538562aa7018d5",
     "reason": null
   },
   "https://www.au.bank.in/content-fragmnets/pdf/service-fees/loan/old/SOC%20AGRI%20BUSINESS%20LOAN_ACC%20Level.pdf": {
@@ -91393,7 +91393,7 @@
       "https://www.au.bank.in/blogs/au-heart-to-cart-shopping-festival-2025"
     ],
     "discovered_at": "2026-12-18T14:33:21.590576+05:30",
-    "last_checked_at": "2026-12-18T15:01:05.629343+05:30",
+    "last_checked_at": "2026-12-18T16:09:41.469426+05:30",
     "vectorized_at": null,
     "chunks": 0,
     "characters": 0,
@@ -91408,7 +91408,7 @@
       "https://www.au.bank.in/csr"
     ],
     "discovered_at": "2026-12-18T14:31:40.444346+05:30",
-    "last_checked_at": "2026-12-18T15:01:05.629343+05:30",
+    "last_checked_at": "2026-12-18T16:09:41.469426+05:30",
     "vectorized_at": null,
     "chunks": 0,
     "characters": 0,
@@ -91423,7 +91423,7 @@
       "https://www.au.bank.in/csr"
     ],
     "discovered_at": "2026-12-18T14:31:40.444346+05:30",
-    "last_checked_at": "2026-12-18T15:01:05.629343+05:30",
+    "last_checked_at": "2026-12-18T16:09:41.469426+05:30",
     "vectorized_at": null,
     "chunks": 0,
     "characters": 0,
@@ -91438,7 +91438,7 @@
       "https://www.au.bank.in/csr"
     ],
     "discovered_at": "2026-12-18T14:31:40.444346+05:30",
-    "last_checked_at": "2026-12-18T15:01:05.629343+05:30",
+    "last_checked_at": "2026-12-18T16:09:41.469426+05:30",
     "vectorized_at": null,
     "chunks": 0,
     "characters": 0,
@@ -91453,7 +91453,7 @@
       "https://www.au.bank.in/csr"
     ],
     "discovered_at": "2026-12-18T14:31:40.444346+05:30",
-    "last_checked_at": "2026-12-18T15:01:05.629343+05:30",
+    "last_checked_at": "2026-12-18T16:09:41.469426+05:30",
     "vectorized_at": null,
     "chunks": 0,
     "characters": 0,
@@ -91469,7 +91469,7 @@
       "https://www.au.bank.in/service-fee/au-insights"
     ],
     "discovered_at": "2026-12-18T14:31:45.485381+05:30",
-    "last_checked_at": "2026-12-18T15:01:05.629343+05:30",
+    "last_checked_at": "2026-12-18T16:09:41.469426+05:30",
     "vectorized_at": null,
     "chunks": 0,
     "characters": 0,
@@ -91484,7 +91484,7 @@
       "https://www.au.bank.in/personal-banking/credit-cards/lit-credit-card"
     ],
     "discovered_at": "2026-12-18T14:25:55.411136+05:30",
-    "last_checked_at": "2026-12-18T15:01:05.629343+05:30",
+    "last_checked_at": "2026-12-18T16:09:41.469426+05:30",
     "vectorized_at": null,
     "chunks": 0,
     "characters": 0,
@@ -91499,7 +91499,7 @@
       "https://www.au.bank.in/reports/disclosures"
     ],
     "discovered_at": "2026-12-18T14:31:55.266630+05:30",
-    "last_checked_at": "2026-12-18T15:01:19.939592+05:30",
+    "last_checked_at": "2026-12-18T16:09:41.469426+05:30",
     "vectorized_at": null,
     "chunks": 0,
     "characters": 0,
@@ -94736,7 +94736,7 @@
       "https://www.au.bank.in/unauthorised-forex-transactions"
     ],
     "discovered_at": "2026-12-18T14:23:19.750065+05:30",
-    "last_checked_at": "2026-12-18T15:01:54.006151+05:30",
+    "last_checked_at": "2026-12-18T16:09:41.469426+05:30",
     "vectorized_at": null,
     "chunks": 0,
     "characters": 0,
@@ -94751,7 +94751,7 @@
       "https://www.au.bank.in/investors/annual-reports"
     ],
     "discovered_at": "2026-12-18T14:31:45.485381+05:30",
-    "last_checked_at": "2026-12-18T15:01:54.006151+05:30",
+    "last_checked_at": "2026-12-18T16:09:41.469426+05:30",
     "vectorized_at": null,
     "chunks": 0,
     "characters": 0,
@@ -94768,7 +94768,7 @@
       "https://www.au.bank.in/reports-and-presentation"
     ],
     "discovered_at": "2026-12-18T14:31:40.444346+05:30",
-    "last_checked_at": "2026-12-18T15:01:54.006151+05:30",
+    "last_checked_at": "2026-12-18T16:09:44.177053+05:30",
     "vectorized_at": null,
     "chunks": 0,
     "characters": 0,
@@ -94784,7 +94784,7 @@
       "https://www.au.bank.in/investors/annual-reports-old"
     ],
     "discovered_at": "2026-12-18T14:31:45.485381+05:30",
-    "last_checked_at": "2026-12-18T15:01:54.006151+05:30",
+    "last_checked_at": "2026-12-18T16:09:44.177053+05:30",
     "vectorized_at": null,
     "chunks": 0,
     "characters": 0,
@@ -94800,7 +94800,7 @@
       "https://www.au.bank.in/investors/annual-reports-old"
     ],
     "discovered_at": "2026-12-18T14:31:45.485381+05:30",
-    "last_checked_at": "2026-12-18T15:01:54.006151+05:30",
+    "last_checked_at": "2026-12-18T16:09:44.177053+05:30",
     "vectorized_at": null,
     "chunks": 0,
     "characters": 0,
@@ -94816,7 +94816,7 @@
       "https://www.au.bank.in/investors/annual-reports-old"
     ],
     "discovered_at": "2026-12-18T14:31:45.485381+05:30",
-    "last_checked_at": "2026-12-18T15:01:57.280861+05:30",
+    "last_checked_at": "2026-12-18T16:09:44.177053+05:30",
     "vectorized_at": null,
     "chunks": 0,
     "characters": 0,
@@ -94832,7 +94832,7 @@
       "https://www.au.bank.in/investors/annual-reports-old"
     ],
     "discovered_at": "2026-12-18T14:31:45.485381+05:30",
-    "last_checked_at": "2026-12-18T15:01:57.280861+05:30",
+    "last_checked_at": "2026-12-18T16:09:44.177053+05:30",
     "vectorized_at": null,
     "chunks": 0,
     "characters": 0,
@@ -94848,7 +94848,7 @@
       "https://www.au.bank.in/investors/annual-reports-old"
     ],
     "discovered_at": "2026-12-18T14:31:45.485381+05:30",
-    "last_checked_at": "2026-12-18T15:01:57.280861+05:30",
+    "last_checked_at": "2026-12-18T16:09:44.177053+05:30",
     "vectorized_at": null,
     "chunks": 0,
     "characters": 0,
@@ -94864,7 +94864,7 @@
       "https://www.au.bank.in/investors/annual-reports-old"
     ],
     "discovered_at": "2026-12-18T14:31:45.485381+05:30",
-    "last_checked_at": "2026-12-18T15:01:57.280861+05:30",
+    "last_checked_at": "2026-12-18T16:09:44.177053+05:30",
     "vectorized_at": null,
     "chunks": 0,
     "characters": 0,
@@ -94880,7 +94880,7 @@
       "https://www.au.bank.in/investors/annual-reports-old"
     ],
     "discovered_at": "2026-12-18T14:31:45.485381+05:30",
-    "last_checked_at": "2026-12-18T15:01:57.280861+05:30",
+    "last_checked_at": "2026-12-18T16:09:44.177053+05:30",
     "vectorized_at": null,
     "chunks": 0,
     "characters": 0,
@@ -94895,7 +94895,7 @@
       "https://www.au.bank.in/service-fee"
     ],
     "discovered_at": "2026-12-18T14:31:55.266630+05:30",
-    "last_checked_at": "2026-12-18T15:01:57.280861+05:30",
+    "last_checked_at": "2026-12-18T16:09:44.177053+05:30",
     "vectorized_at": null,
     "chunks": 0,
     "characters": 0,
@@ -94910,7 +94910,7 @@
       "https://www.au.bank.in/service-fee"
     ],
     "discovered_at": "2026-12-18T14:31:55.266630+05:30",
-    "last_checked_at": "2026-12-18T15:02:22.422470+05:30",
+    "last_checked_at": "2026-12-18T16:09:44.177053+05:30",
     "vectorized_at": null,
     "chunks": 0,
     "characters": 0,
@@ -94925,7 +94925,7 @@
       "https://www.au.bank.in/service-fee"
     ],
     "discovered_at": "2026-12-18T14:31:55.266630+05:30",
-    "last_checked_at": "2026-12-18T15:02:22.422470+05:30",
+    "last_checked_at": "2026-12-18T16:09:46.436974+05:30",
     "vectorized_at": null,
     "chunks": 0,
     "characters": 0,
@@ -94940,7 +94940,7 @@
       "https://www.au.bank.in/service-fee"
     ],
     "discovered_at": "2026-12-18T14:31:55.266630+05:30",
-    "last_checked_at": "2026-12-18T15:02:22.422470+05:30",
+    "last_checked_at": "2026-12-18T16:09:46.436974+05:30",
     "vectorized_at": null,
     "chunks": 0,
     "characters": 0,
@@ -94955,7 +94955,7 @@
       "https://www.au.bank.in/service-fee"
     ],
     "discovered_at": "2026-12-18T14:31:55.266630+05:30",
-    "last_checked_at": "2026-12-18T15:02:22.422470+05:30",
+    "last_checked_at": "2026-12-18T16:09:46.436974+05:30",
     "vectorized_at": null,
     "chunks": 0,
     "characters": 0,
@@ -94970,7 +94970,7 @@
       "https://www.au.bank.in/service-fee"
     ],
     "discovered_at": "2026-12-18T14:31:55.266630+05:30",
-    "last_checked_at": "2026-12-18T15:02:22.422470+05:30",
+    "last_checked_at": "2026-12-18T16:09:46.436974+05:30",
     "vectorized_at": null,
     "chunks": 0,
     "characters": 0,
@@ -94985,7 +94985,7 @@
       "https://www.au.bank.in/service-fee"
     ],
     "discovered_at": "2026-12-18T14:31:55.266630+05:30",
-    "last_checked_at": "2026-12-18T15:02:22.422470+05:30",
+    "last_checked_at": "2026-12-18T16:09:46.436974+05:30",
     "vectorized_at": null,
     "chunks": 0,
     "characters": 0,
@@ -95000,7 +95000,7 @@
       "https://www.au.bank.in/service-fee"
     ],
     "discovered_at": "2026-12-18T14:31:55.266630+05:30",
-    "last_checked_at": "2026-12-18T15:02:22.422470+05:30",
+    "last_checked_at": "2026-12-18T16:09:46.436974+05:30",
     "vectorized_at": null,
     "chunks": 0,
     "characters": 0,
@@ -95015,7 +95015,7 @@
       "https://www.au.bank.in/service-fee"
     ],
     "discovered_at": "2026-12-18T14:31:55.266630+05:30",
-    "last_checked_at": "2026-12-18T15:02:22.422470+05:30",
+    "last_checked_at": "2026-12-18T16:09:46.436974+05:30",
     "vectorized_at": null,
     "chunks": 0,
     "characters": 0,
@@ -95030,7 +95030,7 @@
       "https://www.au.bank.in/service-fee"
     ],
     "discovered_at": "2026-12-18T14:31:55.266630+05:30",
-    "last_checked_at": "2026-12-18T15:02:22.422470+05:30",
+    "last_checked_at": "2026-12-18T16:09:46.436974+05:30",
     "vectorized_at": null,
     "chunks": 0,
     "characters": 0,
@@ -95045,7 +95045,7 @@
       "https://www.au.bank.in/service-fee"
     ],
     "discovered_at": "2026-12-18T14:31:55.266630+05:30",
-    "last_checked_at": "2026-12-18T15:02:22.422470+05:30",
+    "last_checked_at": "2026-12-18T16:09:46.436974+05:30",
     "vectorized_at": null,
     "chunks": 0,
     "characters": 0,
@@ -95060,7 +95060,7 @@
       "https://www.au.bank.in/service-fee"
     ],
     "discovered_at": "2026-12-18T14:31:55.266630+05:30",
-    "last_checked_at": "2026-12-18T15:02:25.063221+05:30",
+    "last_checked_at": "2026-12-18T16:09:46.436974+05:30",
     "vectorized_at": null,
     "chunks": 0,
     "characters": 0,
@@ -95093,7 +95093,7 @@
       "https://www.au.bank.in/premium-banking/credit-cards/traverse-credit-card"
     ],
     "discovered_at": "2026-12-18T14:23:19.750065+05:30",
-    "last_checked_at": "2026-12-18T15:02:25.063221+05:30",
+    "last_checked_at": "2026-12-18T16:09:48.856650+05:30",
     "vectorized_at": null,
     "chunks": 0,
     "characters": 0,
@@ -95108,7 +95108,7 @@
       "https://www.au.bank.in/csr"
     ],
     "discovered_at": "2026-12-18T14:31:40.444346+05:30",
-    "last_checked_at": "2026-12-18T15:02:25.063221+05:30",
+    "last_checked_at": "2026-12-18T16:09:48.856650+05:30",
     "vectorized_at": null,
     "chunks": 0,
     "characters": 0,
@@ -95123,7 +95123,7 @@
       "https://www.au.bank.in/cards/commercial-credit-card/documents"
     ],
     "discovered_at": "2026-12-18T14:30:59.969855+05:30",
-    "last_checked_at": "2026-12-18T15:02:25.063221+05:30",
+    "last_checked_at": "2026-12-18T16:09:48.856650+05:30",
     "vectorized_at": null,
     "chunks": 0,
     "characters": 0,
@@ -95138,7 +95138,7 @@
       "https://www.au.bank.in/personal-banking/forex-card"
     ],
     "discovered_at": "2026-12-18T14:27:13.760378+05:30",
-    "last_checked_at": "2026-12-18T15:02:51.643805+05:30",
+    "last_checked_at": "2026-12-18T16:09:48.856650+05:30",
     "vectorized_at": null,
     "chunks": 0,
     "characters": 0,
@@ -95153,7 +95153,7 @@
       "https://www.au.bank.in/personal-banking/forex-card"
     ],
     "discovered_at": "2026-12-18T14:27:13.760378+05:30",
-    "last_checked_at": "2026-12-18T15:02:51.643805+05:30",
+    "last_checked_at": "2026-12-18T16:09:48.856650+05:30",
     "vectorized_at": null,
     "chunks": 0,
     "characters": 0,
@@ -95168,7 +95168,7 @@
       "https://www.au.bank.in/cards/commercial-credit-card/documents"
     ],
     "discovered_at": "2026-12-18T14:30:59.969855+05:30",
-    "last_checked_at": "2026-12-18T15:02:54.936009+05:30",
+    "last_checked_at": "2026-12-18T16:09:48.856650+05:30",
     "vectorized_at": null,
     "chunks": 0,
     "characters": 0,
@@ -95183,7 +95183,7 @@
       "https://www.au.bank.in/notice-board"
     ],
     "discovered_at": "2026-12-18T14:31:55.266630+05:30",
-    "last_checked_at": "2026-12-18T15:03:30.760636+05:30",
+    "last_checked_at": "2026-12-18T16:09:48.856650+05:30",
     "vectorized_at": null,
     "chunks": 0,
     "characters": 0,
@@ -95198,7 +95198,7 @@
       "https://www.au.bank.in/notice-board"
     ],
     "discovered_at": "2026-12-18T14:31:55.266630+05:30",
-    "last_checked_at": "2026-12-18T15:05:29.592616+05:30",
+    "last_checked_at": "2026-12-18T16:09:48.856650+05:30",
     "vectorized_at": null,
     "chunks": 0,
     "characters": 0,
@@ -95213,7 +95213,7 @@
       "https://www.au.bank.in/blogs/au-heart-to-cart-shopping-festival-offers"
     ],
     "discovered_at": "2026-12-18T14:40:47.365291+05:30",
-    "last_checked_at": "2026-12-18T15:05:39.816454+05:30",
+    "last_checked_at": "2026-12-18T16:09:48.856650+05:30",
     "vectorized_at": null,
     "chunks": 0,
     "characters": 0,
@@ -95228,7 +95228,7 @@
       "https://www.au.bank.in/investors/annual-reports"
     ],
     "discovered_at": "2026-12-18T14:31:45.485381+05:30",
-    "last_checked_at": "2026-12-18T15:05:44.766965+05:30",
+    "last_checked_at": "2026-12-18T16:09:48.856650+05:30",
     "vectorized_at": null,
     "chunks": 0,
     "characters": 0,
@@ -95243,7 +95243,7 @@
       "https://www.au.bank.in/blogs/all-about-zenith-credit-card-by-au-small-finance-bank"
     ],
     "discovered_at": "2026-12-18T14:35:08.278622+05:30",
-    "last_checked_at": "2026-12-18T15:05:50.662301+05:30",
+    "last_checked_at": "2026-12-18T16:09:51.245017+05:30",
     "vectorized_at": null,
     "chunks": 0,
     "characters": 0,
@@ -95258,7 +95258,7 @@
       "https://www.au.bank.in/investors/employee-benefit-scheme-documents"
     ],
     "discovered_at": "2026-12-18T14:31:45.485381+05:30",
-    "last_checked_at": "2026-12-18T15:05:53.778882+05:30",
+    "last_checked_at": "2026-12-18T16:09:51.245017+05:30",
     "vectorized_at": null,
     "chunks": 0,
     "characters": 0,
@@ -95273,7 +95273,7 @@
       "https://www.au.bank.in/investors/employee-benefit-scheme-documents"
     ],
     "discovered_at": "2026-12-18T14:31:45.485381+05:30",
-    "last_checked_at": "2026-12-18T15:05:53.778882+05:30",
+    "last_checked_at": "2026-12-18T16:09:51.245017+05:30",
     "vectorized_at": null,
     "chunks": 0,
     "characters": 0,
@@ -95288,7 +95288,7 @@
       "https://www.au.bank.in/investment/market-insights-and-investment-strategy"
     ],
     "discovered_at": "2026-12-18T14:30:59.969855+05:30",
-    "last_checked_at": "2026-12-18T15:05:57.609830+05:30",
+    "last_checked_at": "2026-12-18T16:09:51.245017+05:30",
     "vectorized_at": null,
     "chunks": 0,
     "characters": 0,
@@ -95303,7 +95303,7 @@
       "https://www.au.bank.in/personal-banking/mutual-funds"
     ],
     "discovered_at": "2026-12-18T14:25:14.231603+05:30",
-    "last_checked_at": "2026-12-18T15:05:57.609830+05:30",
+    "last_checked_at": "2026-12-18T16:09:51.245017+05:30",
     "vectorized_at": null,
     "chunks": 0,
     "characters": 0,
@@ -95318,7 +95318,7 @@
       "https://www.au.bank.in/sustainability/reporting"
     ],
     "discovered_at": "2026-12-18T14:31:40.444346+05:30",
-    "last_checked_at": "2026-12-18T15:06:01.057054+05:30",
+    "last_checked_at": "2026-12-18T16:09:51.245017+05:30",
     "vectorized_at": null,
     "chunks": 0,
     "characters": 0,
@@ -95333,7 +95333,7 @@
       "https://www.au.bank.in/sustainability/reporting"
     ],
     "discovered_at": "2026-12-18T14:31:40.444346+05:30",
-    "last_checked_at": "2026-12-18T15:06:01.057054+05:30",
+    "last_checked_at": "2026-12-18T16:09:51.245017+05:30",
     "vectorized_at": null,
     "chunks": 0,
     "characters": 0,
@@ -95348,7 +95348,7 @@
       "https://www.au.bank.in/sustainability/reporting"
     ],
     "discovered_at": "2026-12-18T14:31:40.444346+05:30",
-    "last_checked_at": "2026-12-18T15:06:01.057054+05:30",
+    "last_checked_at": "2026-12-18T16:09:51.245017+05:30",
     "vectorized_at": null,
     "chunks": 0,
     "characters": 0,
@@ -95363,7 +95363,7 @@
       "https://www.au.bank.in/sustainability/reporting"
     ],
     "discovered_at": "2026-12-18T14:31:40.444346+05:30",
-    "last_checked_at": "2026-12-18T15:06:04.571442+05:30",
+    "last_checked_at": "2026-12-18T16:09:51.245017+05:30",
     "vectorized_at": null,
     "chunks": 0,
     "characters": 0,
@@ -95378,7 +95378,7 @@
       "https://www.au.bank.in/stock-exchange-disclosures"
     ],
     "discovered_at": "2026-12-18T14:31:55.266630+05:30",
-    "last_checked_at": "2026-12-18T15:07:05.111103+05:30",
+    "last_checked_at": "2026-12-18T16:09:51.245017+05:30",
     "vectorized_at": null,
     "chunks": 0,
     "characters": 0,
@@ -95393,7 +95393,7 @@
       "https://www.au.bank.in/stock-exchange-disclosures"
     ],
     "discovered_at": "2026-12-18T14:31:55.266630+05:30",
-    "last_checked_at": "2026-12-18T15:07:08.994369+05:30",
+    "last_checked_at": "2026-12-18T16:09:53.312687+05:30",
     "vectorized_at": null,
     "chunks": 0,
     "characters": 0,
@@ -95408,7 +95408,7 @@
       "https://www.au.bank.in/stock-exchange-disclosures"
     ],
     "discovered_at": "2026-12-18T14:31:55.266630+05:30",
-    "last_checked_at": "2026-12-18T15:07:21.734122+05:30",
+    "last_checked_at": "2026-12-18T16:09:53.312687+05:30",
     "vectorized_at": null,
     "chunks": 0,
     "characters": 0,
@@ -95425,7 +95425,7 @@
       "https://www.au.bank.in/investors/quarterly-reports"
     ],
     "discovered_at": "2026-12-18T14:31:45.485381+05:30",
-    "last_checked_at": "2026-12-18T15:08:19.664490+05:30",
+    "last_checked_at": "2026-12-18T16:09:53.312687+05:30",
     "vectorized_at": null,
     "chunks": 0,
     "characters": 0,
@@ -95442,7 +95442,7 @@
       "https://www.au.bank.in/investors/quarterly-reports"
     ],
     "discovered_at": "2026-12-18T14:31:45.485381+05:30",
-    "last_checked_at": "2026-12-18T15:08:19.664490+05:30",
+    "last_checked_at": "2026-12-18T16:09:53.312687+05:30",
     "vectorized_at": null,
     "chunks": 0,
     "characters": 0,
@@ -95459,7 +95459,7 @@
       "https://www.au.bank.in/investors/quarterly-reports"
     ],
     "discovered_at": "2026-12-18T14:31:45.485381+05:30",
-    "last_checked_at": "2026-12-18T15:08:21.825725+05:30",
+    "last_checked_at": "2026-12-18T16:09:53.312687+05:30",
     "vectorized_at": null,
     "chunks": 0,
     "characters": 0,
@@ -95474,7 +95474,7 @@
       "https://www.au.bank.in/stock-exchange-disclosures"
     ],
     "discovered_at": "2026-12-18T14:31:55.266630+05:30",
-    "last_checked_at": "2026-12-18T15:13:36.200138+05:30",
+    "last_checked_at": "2026-12-18T16:09:53.312687+05:30",
     "vectorized_at": null,
     "chunks": 0,
     "characters": 0,
@@ -95489,7 +95489,7 @@
       "https://www.au.bank.in/stock-exchange-disclosures"
     ],
     "discovered_at": "2026-12-18T14:31:55.266630+05:30",
-    "last_checked_at": "2026-12-18T15:15:56.757134+05:30",
+    "last_checked_at": "2026-12-18T16:09:53.312687+05:30",
     "vectorized_at": null,
     "chunks": 0,
     "characters": 0,
@@ -95504,7 +95504,7 @@
       "https://www.au.bank.in/stock-exchange-disclosures"
     ],
     "discovered_at": "2026-12-18T14:31:55.266630+05:30",
-    "last_checked_at": "2026-12-18T15:16:54.408922+05:30",
+    "last_checked_at": "2026-12-18T16:09:53.312687+05:30",
     "vectorized_at": null,
     "chunks": 0,
     "characters": 0,
@@ -95519,7 +95519,7 @@
       "https://www.au.bank.in/stock-exchange-disclosures"
     ],
     "discovered_at": "2026-12-18T14:31:55.266630+05:30",
-    "last_checked_at": "2026-12-18T15:17:42.646012+05:30",
+    "last_checked_at": "2026-12-18T16:09:53.312687+05:30",
     "vectorized_at": null,
     "chunks": 0,
     "characters": 0,
@@ -95534,7 +95534,7 @@
       "https://www.au.bank.in/stock-exchange-disclosures"
     ],
     "discovered_at": "2026-12-18T14:31:55.266630+05:30",
-    "last_checked_at": "2026-12-18T15:17:42.646012+05:30",
+    "last_checked_at": "2026-12-18T16:09:53.312687+05:30",
     "vectorized_at": null,
     "chunks": 0,
     "characters": 0,
@@ -95549,7 +95549,7 @@
       "https://www.au.bank.in/stock-exchange-disclosures"
     ],
     "discovered_at": "2026-12-18T14:31:55.266630+05:30",
-    "last_checked_at": "2026-12-18T15:17:42.646012+05:30",
+    "last_checked_at": "2026-12-18T16:09:55.019280+05:30",
     "vectorized_at": null,
     "chunks": 0,
     "characters": 0,
@@ -95564,7 +95564,7 @@
       "https://www.au.bank.in/stock-exchange-disclosures"
     ],
     "discovered_at": "2026-12-18T14:31:55.266630+05:30",
-    "last_checked_at": "2026-12-18T15:17:42.646012+05:30",
+    "last_checked_at": "2026-12-18T16:09:55.019280+05:30",
     "vectorized_at": null,
     "chunks": 0,
     "characters": 0,
@@ -95580,7 +95580,7 @@
       "https://www.au.bank.in/personal-banking/forex-card/vas"
     ],
     "discovered_at": "2026-12-18T14:27:13.760378+05:30",
-    "last_checked_at": "2026-12-18T15:18:09.606664+05:30",
+    "last_checked_at": "2026-12-18T16:09:55.019280+05:30",
     "vectorized_at": null,
     "chunks": 0,
     "characters": 0,
@@ -95595,7 +95595,7 @@
       "https://www.au.bank.in/personal-banking/credit-cards/convert-to-emi"
     ],
     "discovered_at": "2026-12-18T14:26:01.375418+05:30",
-    "last_checked_at": "2026-12-18T15:18:09.606664+05:30",
+    "last_checked_at": "2026-12-18T16:09:55.019280+05:30",
     "vectorized_at": null,
     "chunks": 0,
     "characters": 0,
