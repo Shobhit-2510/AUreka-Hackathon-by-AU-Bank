@@ -95,5 +95,19 @@ jobs:
             --resource-group "$AZURE_RESOURCE_GROUP" \
             --query properties.configuration.ingress.fqdn -o tsv)
           echo "Deployed FQDN: https://${FQDN}"
-          curl -fsS --retry 6 --retry-delay 10 "https://${FQDN}/health"
-          echo ""
+          for i in $(seq 1 24); do
+            BODY=$(curl -fsS --max-time 10 "https://${FQDN}/health" || true)
+            echo "Attempt $i/24: ${BODY:-<no response>}"
+            STATUS=$(echo "$BODY" | jq -r '.status // empty' 2>/dev/null || true)
+            READY=$(echo "$BODY" | jq -r '.retriever_ready // false' 2>/dev/null || true)
+            if [ "$STATUS" = "error" ]; then
+              echo "::error::Backend startup failed: $BODY"
+              exit 1
+            fi
+            if [ "$STATUS" = "ok" ] && [ "$READY" = "true" ]; then
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::Backend retriever did not become ready within 240s."
+          exit 1

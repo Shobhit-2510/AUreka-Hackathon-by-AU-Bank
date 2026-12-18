@@ -3,16 +3,17 @@ FROM python:3.11-slim
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     HF_HOME=/home/user/.cache/huggingface \
+    NON_BLOCKING_WARMUP=true \
     PORT=7860
 
 RUN useradd -m -u 1000 user
 WORKDIR /app
 
-COPY --chown=user:user requirements.txt .
+COPY --chown=user:user requirements-retrieval.txt .
 
 # Install CPU-only PyTorch first to avoid multi-GB CUDA dependencies on CPU Spaces
 RUN pip install --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu \
-    && pip install --no-cache-dir -r requirements.txt
+    && pip install --no-cache-dir -r requirements-retrieval.txt
 
 COPY --chown=user:user . .
 

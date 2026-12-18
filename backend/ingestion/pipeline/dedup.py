@@ -4,6 +4,19 @@ from ingestion.pipeline import conflict_detector, minhash_lsh
 from ingestion.pipeline.models import BatchState
 
 
+def collect_linked_pdfs(documents: list, state: BatchState) -> None:
+    """Extract linked_pdf_urls from fetched HTML Documents into BatchState."""
+    for doc in documents:
+        source_url = doc.metadata.get("source", "")
+        for pdf_url in doc.metadata.pop("linked_pdf_urls", []) or []:
+            sources = state.discovered_pdf_sources.setdefault(pdf_url, [])
+            if source_url and source_url not in sources:
+                sources.append(source_url)
+            if pdf_url not in state.seen_pdfs:
+                state.seen_pdfs.add(pdf_url)
+                state.discovered_pdfs.append(pdf_url)
+
+
 def classify_documents(
     documents: list,
     vectorized_links: dict[str, dict],
@@ -18,12 +31,9 @@ def classify_documents(
     changed_docs = []
     ts = checked_at or datetime.now().astimezone().isoformat()
 
+    collect_linked_pdfs(documents, state)
     for doc in documents:
         source_url = doc.metadata.get("source", "")
-        for pdf_url in doc.metadata.pop("linked_pdf_urls", []) or []:
-            if pdf_url not in state.seen_pdfs:
-                state.seen_pdfs.add(pdf_url)
-                state.discovered_pdfs.append(pdf_url)
 
         if lastmod := state.sitemap_lastmods.get(source_url):
             doc.metadata["sitemap_lastmod"] = lastmod

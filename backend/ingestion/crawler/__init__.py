@@ -1,7 +1,7 @@
 """Public au.bank.in HTTP fetching, HTML cleaning, metadata, and PDF extraction."""
 
-from .batch_loader import load_public_documents
-from .fetcher import fetch_public_webpage
+from .batch_loader import load_public_documents, probe_public_pdfs
+from .fetcher import fetch_public_webpage, probe_public_pdf
 from .html_parser import extract_clean_text
 from .metadata import (
     compute_content_sha256,
@@ -28,4 +28,6 @@ __all__ = [
     "is_blocked_or_error_page",
     "load_public_documents",
     "load_robots_parser",
+    "probe_public_pdf",
+    "probe_public_pdfs",
 ]

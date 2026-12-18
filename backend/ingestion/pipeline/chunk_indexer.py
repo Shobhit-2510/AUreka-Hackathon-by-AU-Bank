@@ -41,7 +41,12 @@ def index_changed_docs(
     )
     state.chunks_stored += len(chunks)
     link_state.record_batch(
-        vectorized_links, changed_docs, chunks, cfg.record_file, checked_at=batch_ts
+        vectorized_links,
+        changed_docs,
+        chunks,
+        cfg.record_file,
+        checked_at=batch_ts,
+        mark_pdf_links_scanned=cfg.ingest_linked_pdfs,
     )
     state.urls_updated += len({u for chunk in chunks if (u := chunk.metadata.get("source"))})
     return True

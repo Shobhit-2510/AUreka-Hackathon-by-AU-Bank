@@ -12,11 +12,12 @@ AI-powered conversational search assistant built for **AUreka: Hackathon by AU S
 | Document | What It Covers |
 |---|---|
 | [ARCHITECTURE.md](ARCHITECTURE.md) | End-to-end system diagram, design tradeoffs, RAM/hosting constraints, deferred Redis/PostgreSQL extension hooks, and CI/CD topology |
+| [SECURITY.md](SECURITY.md) | Layered prompt-injection, jailbreak, leakage, rate-limiting, credential/PII protection, responsible AI boundaries, and known limitations |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Git & branch workflow, dev setup, pre-PR verification checklist, and known gotchas/troubleshooting |
 | [backend/README.md](backend/README.md) | Backend overview, shared `backend/.env` reference, Docker setup, and backend test commands |
 | [backend/retrieval/README.md](backend/retrieval/README.md) | Hybrid RAG pipeline (`BM25` + dense `k-NN` + RRF), LiteLLM grounded generator, FastAPI chat/session/feedback endpoints |
 | [backend/ingestion/README.md](backend/ingestion/README.md) | Sitemap & PDF ingestion pipeline, MinHash LSH dedup, conflict detection, delta refresh, and env-var configuration |
-| [backend/app/README.md](backend/app/README.md) | Standalone Admin API (`/api/admin/crawl-status`, `/api/admin/refresh`) with `X-Admin-Key` auth and single-flight locking |
+| [backend/app/README.md](backend/app/README.md) | Standalone Admin API (`/api/admin/crawl-status`, `/api/admin/refresh`, `/api/admin/failures`, `/api/admin/jobs`, `/api/admin/conflicts`) with fail-closed `X-Admin-Key` auth, single-flight locking, and job audit tracking |
 | [backend/tests/README.md](backend/tests/README.md) | Ingestion & Admin API pytest suite (20 offline tests) |
 | [backend/retrieval/tests/README.md](backend/retrieval/tests/README.md) | Retrieval & FastAPI contract pytest suite (9 offline tests) |
 | [.github/workflows/README.md](.github/workflows/README.md) | GitHub Actions CI/CD (GHCR + Azure Container Apps deploy) and 24h auto-ingestion workflows |

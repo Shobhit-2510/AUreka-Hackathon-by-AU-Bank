@@ -30,6 +30,7 @@ class BatchState:
     lsh_index: MinHashLSHIndex = field(default_factory=MinHashLSHIndex)
     discovered_pdfs: list[str] = field(default_factory=list)
     seen_pdfs: set[str] = field(default_factory=set)
+    discovered_pdf_sources: dict[str, list[str]] = field(default_factory=dict)
     embeddings: object = None
     vectorstore: object = None
     urls_updated: int = 0

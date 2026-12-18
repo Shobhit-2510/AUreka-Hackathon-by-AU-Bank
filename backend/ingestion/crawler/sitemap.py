@@ -55,6 +55,11 @@ def _download_sitemap_tree(
     try:
         response = session.get(url, timeout=SITEMAP_TIMEOUT)
         response.raise_for_status()
+        root = ET.fromstring(response.content)
+        root_name = root.tag.rsplit("}", 1)[-1].lower()
+        if root_name not in {"urlset", "sitemapindex"}:
+            print(f"Unexpected sitemap root tag '{root.tag}' for {url}; keeping existing file")
+            return saved
         output_file.parent.mkdir(parents=True, exist_ok=True)
         output_file.write_bytes(response.content)
         saved.append(output_file)
@@ -62,9 +67,6 @@ def _download_sitemap_tree(
     except requests.exceptions.RequestException as error:
         print(f"Request failed for {url}: {error}")
         return saved
-
-    try:
-        root = ET.fromstring(response.content)
     except ET.ParseError as error:
         print(f"XML parse failed for {url}: {error}")
         return saved

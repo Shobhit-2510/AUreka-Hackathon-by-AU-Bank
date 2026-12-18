@@ -5,6 +5,7 @@ from unittest.mock import Mock
 from bs4 import BeautifulSoup
 from langchain_core.documents import Document
 
+from db import repositories as db_repo
 from ingestion.crawler import fetcher, metadata, policy
 from test_html_parser import SAMPLE_HTML
 from ingestion.tracking import link_state
@@ -67,7 +68,7 @@ def test_canonical_ignores_invalid_href_and_persists_metadata(tmp_path):
     tracked: dict[str, dict] = {}
 
     link_state.record_batch(tracked, [doc], [chunk], record_file)
-    saved = json.loads(record_file.read_text(encoding="utf-8"))
+    saved = db_repo.load_all_tracked_urls(state_dir=record_file.parent)
     entry = saved["https://www.au.bank.in/test"]
     assert entry["canonical_url"] == "https://www.au.bank.in/test"
     assert entry["content_sha256"] == "abc123"

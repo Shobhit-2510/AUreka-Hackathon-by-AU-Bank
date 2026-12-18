@@ -14,6 +14,7 @@ ENV_FILE = BACKEND_DIR / ".env"
 DATA_DIR = INGESTION_DIR / "data"
 SITEMAPS_DIR = DATA_DIR / "sitemaps"
 DEFAULT_RECORD_FILE = DATA_DIR / "vectorized_links.json"
+DEFAULT_PDF_LINKS_FILE = DATA_DIR / "pdf_links.json"
 DEFAULT_CRAWL_HISTORY_FILE = DATA_DIR / "crawl_history.json"
 
 # --- Sitemap, Domain & HTTP Crawl Settings ---
@@ -44,6 +45,7 @@ PDF_CONTENT_TYPES = frozenset({"application/pdf"})
 BOILERPLATE_TAGS = ("script", "style", "noscript", "svg", "header", "footer", "nav")
 TABLE_MAX_COLSPAN = 20
 MAX_PDF_BYTES = 10 * 1024 * 1024
+MAX_PDF_PAGES = 200
 MAX_LINKED_PDFS_PER_RUN = 200
 MIN_PAGE_CHARS = 100
 BLOCKED_TEXT_MAX_CHARS = 2000
@@ -96,6 +98,7 @@ DEACTIVATE_CHUNK_SCRIPT = (
 
 # --- Shared Runtime Defaults ---
 DEFAULT_URL_BATCH_SIZE = 50
+DEFAULT_PDF_BATCH_SIZE = 10
 DEFAULT_REFRESH_INTERVAL_HOURS = 24
 DEFAULT_RESET_INDEX = False
 DEFAULT_RESPECT_SITEMAP_LASTMOD = True
@@ -141,6 +144,12 @@ def resolve_repo_path(raw_path: str, default: Path, repo_root: Path = REPO_ROOT)
     return candidate if candidate.is_absolute() else (repo_root / posix_path.lstrip("/")).resolve()
 
 
+def _resolve_pdf_links_path(value: object) -> object:
+    if isinstance(value, str):
+        return resolve_repo_path(value, DEFAULT_PDF_LINKS_FILE)
+    return value
+
+
 StrippedStr = Annotated[str, BeforeValidator(_strip_whitespace)]
 CleanStr = Annotated[str, BeforeValidator(_strip_comment)]
 OptPosInt = Annotated[int | None, BeforeValidator(_parse_optional_pos_int)]
@@ -158,6 +167,9 @@ class IngestConfig(BaseSettings):
 
     url_batch_size: Annotated[int, BeforeValidator(_strip_comment)] = Field(
         default=DEFAULT_URL_BATCH_SIZE, ge=1, alias="INGEST_URL_BATCH_SIZE"
+    )
+    pdf_batch_size: Annotated[int, BeforeValidator(_strip_comment)] = Field(
+        default=DEFAULT_PDF_BATCH_SIZE, ge=1, alias="INGEST_PDF_BATCH_SIZE"
     )
     fetch_concurrency: Annotated[int, BeforeValidator(_strip_comment)] = Field(
         default=5, ge=1, alias="INGEST_FETCH_CONCURRENCY"
@@ -181,8 +193,17 @@ class IngestConfig(BaseSettings):
     delta_refresh: Annotated[bool, BeforeValidator(_parse_bool)] = Field(
         default=False, alias="INGEST_DELTA_REFRESH"
     )
+    ingest_html: Annotated[bool, BeforeValidator(_parse_bool)] = Field(
+        default=True, alias="INGEST_HTML"
+    )
+    embed_html: Annotated[bool, BeforeValidator(_parse_bool)] = Field(
+        default=True, alias="INGEST_EMBED_HTML"
+    )
     ingest_linked_pdfs: Annotated[bool, BeforeValidator(_parse_bool)] = Field(
         default=True, alias="INGEST_LINKED_PDFS"
+    )
+    max_pdf_pages: Annotated[int, BeforeValidator(_strip_comment)] = Field(
+        default=MAX_PDF_PAGES, ge=1, alias="INGEST_MAX_PDF_PAGES"
     )
     respect_sitemap_lastmod: Annotated[bool, BeforeValidator(_parse_bool)] = Field(
         default=DEFAULT_RESPECT_SITEMAP_LASTMOD, alias="INGEST_RESPECT_SITEMAP_LASTMOD"
@@ -190,6 +211,9 @@ class IngestConfig(BaseSettings):
     alert_webhook_url: CleanStr = Field(default="", alias="ALERT_WEBHOOK_URL")
 
     record_file: Path = DEFAULT_RECORD_FILE
+    pdf_links_file: Annotated[Path, BeforeValidator(_resolve_pdf_links_path)] = (
+        DEFAULT_PDF_LINKS_FILE
+    )
     crawl_history_file: Path = DEFAULT_CRAWL_HISTORY_FILE
 
     @model_validator(mode="after")
@@ -203,6 +227,9 @@ class IngestConfig(BaseSettings):
         if raw_rec := os.getenv("VECTORIZED_LINKS_FILE", ""):
             if self.record_file == DEFAULT_RECORD_FILE:
                 self.record_file = resolve_repo_path(raw_rec, DEFAULT_RECORD_FILE)
+        if raw_pdf := os.getenv("PDF_LINKS_FILE", ""):
+            if self.pdf_links_file == DEFAULT_PDF_LINKS_FILE:
+                self.pdf_links_file = resolve_repo_path(raw_pdf, DEFAULT_PDF_LINKS_FILE)
         if raw_hist := os.getenv("CRAWL_HISTORY_FILE", ""):
             if self.crawl_history_file == DEFAULT_CRAWL_HISTORY_FILE:
                 self.crawl_history_file = resolve_repo_path(raw_hist, DEFAULT_CRAWL_HISTORY_FILE)

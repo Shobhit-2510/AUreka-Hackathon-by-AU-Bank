@@ -10,8 +10,9 @@ The Hybrid RAG + FastAPI service powering AUra's `/api/chat`, `/api/session`, `/
 | `schemas.py` | Request/response Pydantic models (`ChatRequest`, `ChatResponse`, `SessionCreateResponse`, `FeedbackRequest`, `GroundedAnswer`) and `normalize_language()` (`en`/`hi`/`hinglish` -> `English`/`Hindi`/`Hinglish`) |
 | `retriever.py` | `HybridRetriever`: `EmbeddingNandi-450M` (`float32` CPU), OpenSearch BM25 (`OpenSearchRetriever`) + Dense k-NN (`OpenSearchVectorSearch`) fused via `EnsembleRetriever` RRF (`c=60`), optional `CrossEncoderReranker`, and `tenacity` retries |
 | `generator.py` | `GroundedGenerator`: `litellm.acompletion(..., response_format=GroundedAnswer)`, safety/abstention rules, `au.bank.in` citation allowlist (`resolve_citations`) |
-| `orchestrator.py` | `RagOrchestrator` & `InMemorySessionStore` (`OrderedDict` capped at `1000` sessions), short-query contextualizer (`<= 10` words), `pre_check` & Redis extension hooks |
-| `api.py` | `create_app()` & `router` (`prefix="/api"`), FastAPI `lifespan` warmup, `CORSMiddleware` |
+| `orchestrator.py` | `RagOrchestrator` & `InMemorySessionStore` (`OrderedDict` capped at `1000` sessions), short-query contextualizer (`<= 10` words), `SecurityGuardrails` integration & Redis extension hooks |
+| `security/` | Layered `pii.py` (Luhn/Verhoeff credential & PII shield), `guardrails.py` (injection/jailbreak/transaction/advice & output validation), and `rate_limiter.py` (bounded sliding-window `429` limiter) |
+| `api.py` | `create_app()` & `router` (`prefix="/api"`), FastAPI `lifespan` warmup, `CORSMiddleware`, security headers, sanitized `/health` & error handlers, and rate limiting |
 
 ## Request Flow
 
