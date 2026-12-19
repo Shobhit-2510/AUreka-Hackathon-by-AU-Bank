@@ -1,10 +1,11 @@
 node_modules
 dist
+dist-lib
 .env
 .env.local
 *.tgz
 .DS_Store
 coverage
-.vscode
-package.json
-package-lock.json
+
+.vercel
+.env*

@@ -1,6 +1,11 @@
 import { apiRequest, resolveApiConfig } from './api.js';
 
-const SESSION_STORAGE_KEY = 'aura_assistant_session_id';
+const BASE_SESSION_STORAGE_KEY = 'aura_assistant_session_id';
+
+function buildSessionStorageKey(namespace) {
+  const cleaned = String(namespace || '').trim().replace(/[^a-zA-Z0-9_-]/g, '_');
+  return cleaned ? `aura_assistant_${cleaned}_session_id` : BASE_SESSION_STORAGE_KEY;
+}
 
 /**
  * Generates a unique client-side session ID until backend-assigned sessions are enabled.
@@ -12,22 +17,24 @@ export function generateSessionId() {
   return `aura_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
 }
 
-export function getOrCreateSessionId() {
+export function getOrCreateSessionId(namespace) {
+  const key = buildSessionStorageKey(namespace);
   try {
-    const existing = window.sessionStorage?.getItem(SESSION_STORAGE_KEY);
+    const existing = window.sessionStorage?.getItem(key);
     if (existing) return existing;
     const next = generateSessionId();
-    window.sessionStorage?.setItem(SESSION_STORAGE_KEY, next);
+    window.sessionStorage?.setItem(key, next);
     return next;
   } catch {
     return generateSessionId();
   }
 }
 
-export function resetSessionId() {
+export function resetSessionId(namespace) {
+  const key = buildSessionStorageKey(namespace);
   const next = generateSessionId();
   try {
-    window.sessionStorage?.setItem(SESSION_STORAGE_KEY, next);
+    window.sessionStorage?.setItem(key, next);
   } catch {
     // Ignore storage unavailability (e.g. restricted embedded contexts)
   }

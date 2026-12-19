@@ -42,6 +42,7 @@ const MessageInput = forwardRef(function MessageInput(
     onSendMessage,
     isLoading,
     onVoiceDictationError,
+    placeholder,
   },
   ref
 ) {
@@ -566,8 +567,8 @@ const MessageInput = forwardRef(function MessageInput(
           value={text}
           onChange={(e) => updateText(e.target.value)}
           onKeyDown={handleTextareaKeyDown}
-          placeholder={copy.inputPlaceholder}
-          aria-label={copy.inputPlaceholder}
+          placeholder={placeholder || copy.inputPlaceholder}
+          aria-label={placeholder || copy.inputPlaceholder}
           disabled={isLoading}
         />
 

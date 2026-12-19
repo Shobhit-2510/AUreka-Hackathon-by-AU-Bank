@@ -3,7 +3,7 @@
  * Scoped on :host and .aura-shell for Shadow DOM compatibility.
  */
 
-:host {
+:host(:not([mode='floating'])) {
   display: block;
   width: 100%;
   height: 100%;
@@ -11,8 +11,25 @@
   contain: layout style;
 }
 
+:host([mode='floating']) {
+  display: block;
+  width: 0;
+  height: 0;
+  min-height: 0;
+  position: fixed;
+  bottom: 0;
+  right: 0;
+  z-index: 2147483000;
+  pointer-events: none;
+  contain: style;
+}
+
 :host,
 .aura-shell {
+  --aura-brand-primary: #713b8e;
+  --aura-brand-primary-hover: #5b2e73;
+  --aura-brand-tint: rgba(113, 59, 142, 0.09);
+  --aura-brand-border: rgba(113, 59, 142, 0.28);
   --aura-black: #000000;
   --aura-black-hover: #222222;
   --aura-white: #ffffff;
@@ -69,13 +86,6 @@
 .aura-shell *::before,
 .aura-shell *::after {
   box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  padding: 0;
-  background-color: #ffffff;
-  color: #222222;
 }
 
 .aura-shell button,

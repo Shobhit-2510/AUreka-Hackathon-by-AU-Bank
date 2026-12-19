@@ -1,0 +1,211 @@
+/* AUra Floating Widget Launcher & Panel Container Styles
+ * Isolated inside Shadow DOM or explicit widget shell without altering host page layout.
+ */
+
+.aura-widget-root {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2147483000;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.aura-launcher-wrap {
+  position: fixed;
+  bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  pointer-events: none;
+  z-index: 2147483002;
+}
+
+.aura-launcher-wrap--bottom-right {
+  right: 24px;
+  flex-direction: row;
+}
+
+.aura-launcher-wrap--bottom-left {
+  left: 24px;
+  flex-direction: row-reverse;
+}
+
+.aura-launcher-tooltip {
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(2px);
+  padding: 6px 12px;
+  border-radius: 9999px;
+  background: #111827;
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+
+.aura-launcher-wrap:hover .aura-launcher-tooltip,
+.aura-launcher-wrap:focus-within .aura-launcher-tooltip {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.aura-launcher-btn {
+  pointer-events: auto;
+  width: 62px;
+  height: 62px;
+  border-radius: 9999px;
+  border: none;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 10px 26px rgba(113, 59, 142, 0.42), 0 3px 10px rgba(0, 0, 0, 0.18);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+}
+
+.aura-launcher-btn:hover {
+  transform: translateY(-2px) scale(1.03);
+  filter: brightness(1.06);
+  box-shadow: 0 14px 32px rgba(113, 59, 142, 0.48), 0 4px 12px rgba(0, 0, 0, 0.22);
+}
+
+.aura-launcher-btn:active {
+  transform: scale(0.97);
+}
+
+.aura-launcher-btn:focus-visible {
+  outline: 3px solid #ffffff;
+  box-shadow: 0 0 0 5px rgba(113, 59, 142, 0.55);
+}
+
+/* Floating Dialog Container */
+.aura-widget-panel {
+  pointer-events: auto;
+  position: fixed;
+  bottom: 98px;
+  width: min(420px, calc(100vw - 32px));
+  height: min(620px, calc(100vh - 122px));
+  border-radius: 18px;
+  border: 1px solid #d0d0d0;
+  background: #ffffff;
+  box-shadow: 0 22px 54px rgba(15, 23, 42, 0.26);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  z-index: 2147483001;
+  animation: auraPanelIn 0.18s ease-out;
+}
+
+.aura-widget-panel--bottom-right {
+  right: 24px;
+}
+
+.aura-widget-panel--bottom-left {
+  left: 24px;
+}
+
+.aura-widget-panel--hidden {
+  display: none !important;
+  pointer-events: none;
+}
+
+.aura-widget-config-error {
+  margin: 24px;
+  padding: 16px;
+  border-radius: 12px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.aura-widget-config-error__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.aura-widget-config-error__close {
+  border: 1px solid #fca5a5;
+  background: #ffffff;
+  color: #991b1b;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.aura-widget-config-error p {
+  margin: 8px 0 0;
+}
+
+.aura-widget-config-error__hint {
+  font-size: 12.5px;
+  color: #7f1d1d;
+}
+
+.aura-widget-config-error code {
+  background: rgba(153, 27, 27, 0.08);
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+@keyframes auraPanelIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 640px) {
+  .aura-launcher-wrap {
+    bottom: 16px;
+  }
+
+  .aura-launcher-wrap--bottom-right {
+    right: 16px;
+  }
+
+  .aura-launcher-wrap--bottom-left {
+    left: 16px;
+  }
+
+  .aura-launcher-tooltip {
+    display: none;
+  }
+
+  .aura-widget-panel {
+    inset: 0 !important;
+    width: 100vw;
+    height: 100dvh;
+    max-width: 100vw;
+    max-height: 100dvh;
+    border-radius: 0;
+    border: none;
+    z-index: 2147483005;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aura-launcher-btn,
+  .aura-launcher-tooltip,
+  .aura-widget-panel {
+    animation: none !important;
+    transition: none !important;
+  }
+}
