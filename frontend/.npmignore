@@ -1,0 +1,20 @@
+# Only publish dist-lib/, types/, and README.md
+src/
+widget/
+public/
+dist/
+reports/
+demo/
+tests/
+.vercel/
+.env
+.env.*
+!.env.example
+index.html
+vite.config.js
+vite.lib.config.js
+vite.react.config.js
+vite.voice.config.js
+*.tgz
+*.log
+coverage/

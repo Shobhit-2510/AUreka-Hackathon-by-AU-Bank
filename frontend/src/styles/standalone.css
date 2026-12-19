@@ -1,0 +1,10 @@
+/* Standalone App Only - Host Page Body Defaults
+ * Excluded from npm library CSS (dist-lib/react/aura-react.css) and Shadow DOM widget bundles
+ * so embedding AUra never mutates a host website's body styles.
+ */
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #ffffff;
+  color: #222222;
+}

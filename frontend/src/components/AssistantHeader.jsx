@@ -1,18 +1,27 @@
 import React from 'react';
-import { ShieldCheck } from 'lucide-react';
+import { Home, Minus, RotateCcw, ShieldCheck, X } from 'lucide-react';
 import LanguageSelector from './LanguageSelector.jsx';
 
 /**
- * Full-width Black AUra Assistant Header with AU emblem,
- * Source-Grounded status indicator, and Language dropdown.
+ * Full-width AUra Assistant Header with AU emblem/custom logo,
+ * Source-Grounded status indicator, Language dropdown, and optional widget controls.
  */
 export default function AssistantHeader({
   copy,
   brandTitle,
+  logoUrl,
   language,
   onLanguageChange,
   languageOpenSignal = 0,
   languageHighlighted = false,
+  showHomeButton = false,
+  onHomeClick,
+  showResetButton = false,
+  onResetChat,
+  showMinimizeButton = false,
+  onMinimize,
+  showCloseButton = false,
+  onClose,
 }) {
   return (
     <div className="aura-assistant-header">
@@ -40,9 +49,17 @@ export default function AssistantHeader({
       </div>
 
       <div className="aura-assistant-header__left">
-        <span className="aura-au-badge aura-au-badge--lg" aria-hidden="true">
-          AU
-        </span>
+        {logoUrl ? (
+          <img
+            src={logoUrl}
+            alt=""
+            className="aura-au-badge aura-au-badge--lg aura-au-badge--logo"
+          />
+        ) : (
+          <span className="aura-au-badge aura-au-badge--lg" aria-hidden="true">
+            AU
+          </span>
+        )}
         <div className="aura-assistant-header__titles">
           <h1 className="aura-assistant-header__title">
             {brandTitle || copy.assistantTitle}
@@ -66,6 +83,54 @@ export default function AssistantHeader({
           openSignal={languageOpenSignal}
           highlighted={languageHighlighted}
         />
+
+        {showHomeButton && onHomeClick && (
+          <button
+            type="button"
+            className="aura-header-icon-btn"
+            onClick={onHomeClick}
+            aria-label={copy.homeAria}
+            title={copy.homeAria}
+          >
+            <Home size={15} />
+          </button>
+        )}
+
+        {showResetButton && onResetChat && (
+          <button
+            type="button"
+            className="aura-header-icon-btn"
+            onClick={onResetChat}
+            aria-label={copy.resetChat}
+            title={copy.resetChat}
+          >
+            <RotateCcw size={14} />
+          </button>
+        )}
+
+        {showMinimizeButton && onMinimize && (
+          <button
+            type="button"
+            className="aura-header-icon-btn"
+            onClick={onMinimize}
+            aria-label={copy.minimizeWidget}
+            title={copy.minimizeWidget}
+          >
+            <Minus size={15} />
+          </button>
+        )}
+
+        {showCloseButton && onClose && (
+          <button
+            type="button"
+            className="aura-header-icon-btn"
+            onClick={onClose}
+            aria-label={copy.closeWidget}
+            title={copy.closeWidget}
+          >
+            <X size={15} />
+          </button>
+        )}
       </div>
     </div>
   );

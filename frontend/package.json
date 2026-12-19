@@ -1,54 +1,81 @@
 {
-  "name": "aura-chatbot",
+  "name": "aureka-ai-assistant",
   "version": "1.0.0",
   "private": false,
-  "description": "AUra – Intelligent Banking Discovery Assistant for AU Small Finance Bank with Text Chat, Live Voice, Shadow DOM Web Component, and FastAPI integration.",
+  "description": "AUra – Embeddable floating AU Bank AI Discovery Assistant with Banking Services Dashboard, Guided Journeys, Shadow DOM Web Component, and FastAPI RAG integration.",
   "type": "module",
-  "main": "./dist/lib/aura-widget.js",
-  "module": "./dist/lib/aura-widget.es.js",
+  "main": "./dist-lib/aura-widget.js",
+  "module": "./dist-lib/aura-widget.es.js",
+  "types": "./types/index.d.ts",
   "exports": {
     ".": {
-      "import": "./dist/lib/aura-widget.es.js",
-      "require": "./dist/lib/aura-widget.js"
+      "types": "./types/index.d.ts",
+      "import": "./dist-lib/aura-widget.es.js",
+      "require": "./dist-lib/aura-widget.js"
     },
     "./widget": {
-      "import": "./dist/lib/aura-widget.es.js",
-      "script": "./dist/lib/aura-widget.js"
+      "types": "./types/index.d.ts",
+      "import": "./dist-lib/aura-widget.es.js",
+      "script": "./dist-lib/aura-widget.js"
     },
     "./react": {
-      "import": "./dist/react/aura-react.js",
-      "require": "./dist/react/aura-react.cjs"
+      "types": "./types/react.d.ts",
+      "import": "./dist-lib/react/aura-react.js",
+      "require": "./dist-lib/react/aura-react.cjs"
     },
-    "./style.css": "./dist/react/aura-react.css"
+    "./style.css": "./dist-lib/react/aura-react.css",
+    "./voice": {
+      "types": "./types/voice.d.ts",
+      "import": "./dist-lib/voice/aura-voice.js",
+      "require": "./dist-lib/voice/aura-voice.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "engines": {
+    "node": ">=18.0.0"
   },
   "files": [
-    "dist",
+    "dist-lib",
+    "types",
     "README.md"
   ],
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "build:lib": "vite build --config vite.lib.config.js && vite build --config vite.react.config.js",
+    "build:lib": "vite build --config vite.lib.config.js && vite build --config vite.react.config.js && vite build --config vite.voice.config.js",
     "build:all": "npm run build && npm run build:lib",
     "preview": "vite preview",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "pack:check": "npm pack --dry-run",
+    "prepublishOnly": "npm test -- --run && npm run build:lib"
   },
   "keywords": [
     "aura",
+    "aureka",
     "au-bank",
     "banking-assistant",
     "ai-chatbot",
-    "voice-assistant",
+    "floating-widget",
     "web-component",
     "shadow-dom",
     "react"
   ],
   "license": "MIT",
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    }
+  },
   "dependencies": {
-    "lucide-react": "^0.511.0",
-    "react": "^19.1.0",
-    "react-dom": "^19.1.0"
+    "lucide-react": "^0.511.0"
   },
   "devDependencies": {
     "@testing-library/jest-dom": "^6.6.3",
@@ -56,6 +83,8 @@
     "@testing-library/user-event": "^14.6.1",
     "@vitejs/plugin-react": "^4.4.1",
     "jsdom": "^26.1.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
     "vite": "^6.3.5",
     "vitest": "^3.1.3"
   }

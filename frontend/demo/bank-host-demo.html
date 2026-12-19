@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Independent Host Banking Prototype – AUra Widget Embed Demo</title>
+    <!-- Hostile global CSS to prove Shadow DOM & CSS isolation of the AUra floating widget -->
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: Georgia, 'Times New Roman', serif;
+        background: #f8fafc;
+        color: #1e293b;
+        line-height: 1.6;
+      }
+      /* Aggressive global element rules that must NOT break <aura-assistant> */
+      button {
+        background: #84cc16 !important;
+        color: #0f172a !important;
+        border-radius: 0 !important;
+        font-family: Georgia, serif !important;
+        letter-spacing: 0.04em;
+      }
+      a {
+        color: #dc2626 !important;
+        text-decoration: underline !important;
+      }
+      h1, h2 {
+        color: #0f172a;
+      }
+      .proto-banner {
+        background: #fffbeb;
+        border-bottom: 1px solid #fde68a;
+        color: #92400e;
+        padding: 8px 24px;
+        font-family: system-ui, sans-serif;
+        font-size: 13px;
+        text-align: center;
+      }
+      .host-header {
+        background: #ffffff;
+        border-bottom: 1px solid #e2e8f0;
+        padding: 16px 32px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+      .host-logo {
+        font-family: system-ui, sans-serif;
+        font-weight: 800;
+        font-size: 20px;
+        color: #1e293b;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .host-logo-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 34px;
+        background: #1e293b;
+        color: #ffffff;
+        border-radius: 8px;
+        font-size: 14px;
+      }
+      .host-nav {
+        display: flex;
+        gap: 20px;
+        align-items: center;
+        font-family: system-ui, sans-serif;
+        font-size: 14px;
+      }
+      .host-main {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 40px 24px 120px;
+      }
+      .host-hero {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 16px;
+        padding: 32px;
+        margin-bottom: 32px;
+      }
+      .host-hero h1 {
+        margin: 0 0 12px;
+        font-size: 32px;
+      }
+      .host-cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 20px;
+      }
+      .host-card {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 14px;
+        padding: 22px;
+      }
+      .host-card h3 {
+        margin: 0 0 8px;
+        font-family: system-ui, sans-serif;
+      }
+      .host-actions {
+        margin-top: 24px;
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="proto-banner" role="note">
+      <strong>PROTOTYPE INTEGRATION DEMO ONLY:</strong> Independent third-party banking-style host website verifying the built <code>aureka-ai-assistant</code> UMD bundle (<code>dist-lib/aura-widget.js</code>). Not an official AU Small Finance Bank website.
+    </div>
+
+    <header class="host-header">
+      <div class="host-logo">
+        <span class="host-logo-badge">HB</span>
+        <span>Horizon Retail Banking (Host Prototype)</span>
+      </div>
+      <nav class="host-nav" aria-label="Host website navigation">
+        <a href="#accounts">Accounts</a>
+        <a href="#deposits">Deposits</a>
+        <a href="#cards">Cards</a>
+        <a href="#loans">Loans</a>
+        <button type="button" onclick="window.hostAuraWidget && window.hostAuraWidget.open()">
+          Open Assistant
+        </button>
+      </nav>
+    </header>
+
+    <main class="host-main">
+      <section class="host-hero">
+        <h1>Everyday Retail &amp; Wealth Banking Services</h1>
+        <p>
+          Explore savings accounts, term deposits, payment channels, and digital banking tools on this independent host site. Hostile global styles (<code>button &#123; background: #84cc16 !important &#125;</code>, Georgia serif, red links) remain active on this document while the embedded AUra floating assistant stays isolated inside Shadow DOM.
+        </p>
+        <div class="host-actions">
+          <button type="button" onclick="window.hostAuraWidget && window.hostAuraWidget.toggle()">
+            Host Page Toggle Button
+          </button>
+          <button type="button" onclick="window.hostAuraWidget && window.hostAuraWidget.resetChat()">
+            Reset Widget Session
+          </button>
+        </div>
+      </section>
+
+      <section class="host-cards" id="accounts" aria-label="Sample host banking products">
+        <article class="host-card">
+          <h3>Savings &amp; Salary Accounts</h3>
+          <p>Review digital onboarding, monthly average balance requirements, and lifestyle benefits.</p>
+        </article>
+        <article class="host-card" id="deposits">
+          <h3>Fixed &amp; Recurring Deposits</h3>
+          <p>Ask the AUra floating widget for official deposit tenures, premature withdrawal, and RD details.</p>
+        </article>
+        <article class="host-card" id="cards">
+          <h3>Credit &amp; Debit Cards</h3>
+          <p>Discover card variants, lounge privileges, charges, and lost-card reporting guides.</p>
+        </article>
+        <article class="host-card" id="loans">
+          <h3>Home, Personal &amp; Gold Loans</h3>
+          <p>Check eligibility criteria and required KYC documentation via grounded RAG search.</p>
+        </article>
+      </section>
+    </main>
+
+    <!-- Consumes ONLY the compiled self-contained UMD library artifact (zero src/ imports) -->
+    <script src="../dist-lib/aura-widget.js"></script>
+    <script>
+      (function () {
+        var params = new URLSearchParams(window.location.search);
+        var backendUrl = params.get('apiUrl') || 'http://localhost:8000';
+        var position = params.get('position') || 'bottom-right';
+        var language = params.get('language') || 'English';
+
+        window.hostAuraWidget = window.AuraAssistantWidget.initAuraWidget({
+          apiUrl: backendUrl,
+          mode: 'floating',
+          position: position,
+          primaryColor: '#713B8E',
+          brandTitle: 'AUra Assistant',
+          language: language,
+          defaultOpen: false,
+          widgetId: 'host-bank-demo',
+        });
+      })();
+    </script>
+  </body>
+</html>

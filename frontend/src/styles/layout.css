@@ -16,6 +16,112 @@
   min-height: 620px;
 }
 
+.aura-shell--compact {
+  height: 100%;
+  min-height: 0;
+}
+
+.aura-shell--embedded .aura-modal-backdrop {
+  position: absolute;
+}
+
+/* Compact floating widget layout adapts regardless of viewport width */
+.aura-shell--compact .aura-workspace-frame {
+  padding: 0;
+}
+
+.aura-shell--compact .aura-workspace-card {
+  border-radius: 0;
+  border: none;
+  box-shadow: none;
+}
+
+.aura-shell--compact .aura-assistant-header {
+  padding: 10px 12px;
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+
+.aura-shell--compact .aura-assistant-header__left {
+  gap: 9px;
+  min-width: 0;
+  flex: 1;
+}
+
+.aura-shell--compact .aura-au-badge--lg {
+  width: 32px;
+  height: 32px;
+  font-size: 12px;
+}
+
+.aura-shell--compact .aura-assistant-header__title {
+  font-size: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.aura-shell--compact .aura-assistant-header__subtitle {
+  font-size: 10.5px;
+}
+
+.aura-shell--compact .aura-assistant-header__right {
+  gap: 5px;
+  flex-wrap: nowrap;
+  flex-shrink: 0;
+}
+
+.aura-shell--compact .aura-lang-trigger {
+  padding: 4px 8px;
+  gap: 4px;
+  font-size: 11.5px;
+}
+
+.aura-shell--compact .aura-header-icon-btn {
+  width: 26px;
+  height: 26px;
+}
+
+.aura-shell--compact .aura-status-badge {
+  display: none;
+}
+
+.aura-shell--compact .aura-sidebar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  z-index: 35;
+  transform: translateX(-100%);
+  transition: transform 0.22s ease;
+  box-shadow: var(--aura-shadow-lg);
+}
+
+.aura-shell--compact .aura-sidebar--open {
+  transform: translateX(0);
+}
+
+.aura-shell--compact .aura-sidebar-backdrop--visible {
+  display: block;
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  z-index: 30;
+}
+
+.aura-shell--compact .aura-chat-scroll {
+  padding: 14px 14px 12px;
+  gap: 12px;
+}
+
+.aura-shell--compact .aura-user-bubble {
+  max-width: 86%;
+}
+
+.aura-shell--compact .aura-bottom-dock {
+  padding: 8px 14px 12px;
+}
+
 /* ========== Top Navigation Bar (White + Black Branding) ========== */
 .aura-navbar {
   display: flex;
@@ -234,6 +340,35 @@
   color: #ffffff;
   font-size: 12.5px;
   font-weight: 500;
+}
+
+.aura-header-icon-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.15s ease;
+  flex-shrink: 0;
+}
+
+.aura-header-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.aura-header-icon-btn:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+.aura-au-badge--logo {
+  object-fit: cover;
+  padding: 2px;
+  background: #ffffff;
 }
 
 /* Language Dropdown */
@@ -571,5 +706,17 @@
 
   .aura-assistant-header__subtitle {
     font-size: 11.5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aura-spin,
+  .aura-sidebar,
+  .aura-btn,
+  .aura-lang-trigger,
+  .aura-suggested-item,
+  .aura-composer__send-btn {
+    animation: none !important;
+    transition: none !important;
   }
 }

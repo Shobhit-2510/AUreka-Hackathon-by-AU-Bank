@@ -21,25 +21,39 @@ export default function LanguageSelector({
   }, [openSignal]);
 
   useEffect(() => {
+    const getEventRoot = () => containerRef.current?.getRootNode?.() || document;
+
     const handleOutsideClick = (event) => {
-      if (containerRef.current && !containerRef.current.contains(event.target)) {
-        setIsOpen(false);
+      const container = containerRef.current;
+      if (!container) return;
+      const path = typeof event.composedPath === 'function' ? event.composedPath() : [];
+      if (path.includes(container) || container.contains(event.target)) {
+        return;
       }
+      setIsOpen(false);
     };
 
     const handleEscape = (event) => {
-      if (event.key === 'Escape') {
+      if (event.key === 'Escape' && isOpen) {
+        event.stopPropagation();
         setIsOpen(false);
       }
     };
 
-    document.addEventListener('mousedown', handleOutsideClick);
-    document.addEventListener('keydown', handleEscape);
+    const rootNode = getEventRoot();
+    rootNode.addEventListener('mousedown', handleOutsideClick);
+    if (rootNode !== document) {
+      document.addEventListener('mousedown', handleOutsideClick);
+    }
+    rootNode.addEventListener('keydown', handleEscape);
     return () => {
-      document.removeEventListener('mousedown', handleOutsideClick);
-      document.removeEventListener('keydown', handleEscape);
+      rootNode.removeEventListener('mousedown', handleOutsideClick);
+      if (rootNode !== document) {
+        document.removeEventListener('mousedown', handleOutsideClick);
+      }
+      rootNode.removeEventListener('keydown', handleEscape);
     };
-  }, []);
+  }, [isOpen]);
 
   const current =
     SUPPORTED_LANGUAGES.find((item) => item.code === language) || SUPPORTED_LANGUAGES[0];

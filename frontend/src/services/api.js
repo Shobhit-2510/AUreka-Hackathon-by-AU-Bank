@@ -1,29 +1,18 @@
+import {
+  DEFAULT_API_TIMEOUT_MS,
+  DEFAULT_RUNTIME_CONFIG,
+  IS_WIDGET_BUILD,
+  parseTimeoutMs,
+} from '@aura-runtime-defaults';
+
 /**
  * Central HTTP & Endpoint Configuration for AUra FastAPI Backend.
  * Supports environment variables as well as runtime overrides (e.g. Web Component attributes).
  */
 
-export const DEFAULT_API_TIMEOUT_MS = 40000;
+export { DEFAULT_API_TIMEOUT_MS, parseTimeoutMs };
 
-export function parseTimeoutMs(value, fallback = DEFAULT_API_TIMEOUT_MS) {
-  const parsed = Number(value);
-  return Number.isFinite(parsed) && parsed > 0 ? parsed : fallback;
-}
-
-const DEFAULT_CONFIG = {
-  baseUrl: import.meta.env?.VITE_API_BASE_URL || 'http://localhost:8000',
-  chatEndpoint: import.meta.env?.VITE_CHAT_ENDPOINT || '/api/chat',
-  sessionEndpoint: import.meta.env?.VITE_SESSION_ENDPOINT || '/api/session',
-  feedbackEndpoint: import.meta.env?.VITE_FEEDBACK_ENDPOINT || '/api/feedback',
-  timeoutMs: parseTimeoutMs(
-    import.meta.env?.VITE_API_TIMEOUT_MS,
-    DEFAULT_API_TIMEOUT_MS
-  ),
-  voiceProtocol: import.meta.env?.VITE_VOICE_PROTOCOL || 'websocket',
-  voiceWsUrl: import.meta.env?.VITE_VOICE_WS_URL || 'ws://localhost:8000/ws/voice',
-  voiceWebRtcUrl:
-    import.meta.env?.VITE_VOICE_WEBRTC_URL || 'http://localhost:8000/api/voice/offer',
-};
+const DEFAULT_CONFIG = DEFAULT_RUNTIME_CONFIG;
 
 export class ApiRequestError extends Error {
   constructor(
@@ -59,32 +48,86 @@ function cleanOverrides(overrides = {}) {
   return cleaned;
 }
 
+function isLocalHostname(hostname) {
+  const host = String(hostname || '').toLowerCase();
+  return host === 'localhost' || host === '127.0.0.1' || host === '[::1]' || host === '::1';
+}
+
+export function validateApiBaseUrl(rawUrl, { required = false } = {}) {
+  const trimmed = String(rawUrl || '').trim().replace(/\/+$/, '');
+  if (!trimmed) {
+    if (required) {
+      return {
+        valid: false,
+        reason:
+          'Backend API URL (apiUrl) is required. Pass an HTTPS backend URL (or http://localhost:<port> for local development).',
+      };
+    }
+    return { valid: true, normalized: '' };
+  }
+  if (trimmed.startsWith('/')) {
+    if (trimmed.startsWith('//')) {
+      return { valid: false, reason: 'Protocol-relative API URLs are not permitted.' };
+    }
+    return { valid: true, normalized: trimmed };
+  }
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol === 'https:') {
+      return { valid: true, normalized: trimmed };
+    }
+    if (parsed.protocol === 'http:' && isLocalHostname(parsed.hostname)) {
+      return { valid: true, normalized: trimmed };
+    }
+    return {
+      valid: false,
+      reason: 'HTTPS is required for non-local backend API URLs.',
+    };
+  } catch {
+    return { valid: false, reason: 'Invalid backend API URL format.' };
+  }
+}
+
 export function resolveApiConfig(overrides = {}) {
   const safeOverrides = cleanOverrides(overrides);
-  const baseUrl = (safeOverrides.apiUrl || DEFAULT_CONFIG.baseUrl || '').replace(/\/+$/, '');
+  const requireApiUrl = Boolean(safeOverrides.requireApiUrl) || IS_WIDGET_BUILD;
+  const fallbackBaseUrl = requireApiUrl ? '' : DEFAULT_CONFIG.baseUrl;
+  const candidateBaseUrl = String(
+    safeOverrides.apiUrl ?? safeOverrides.baseUrl ?? fallbackBaseUrl ?? ''
+  )
+    .trim()
+    .replace(/\/+$/, '');
+
+  const urlCheck = validateApiBaseUrl(candidateBaseUrl, { required: requireApiUrl });
+  const baseUrl = urlCheck.valid ? urlCheck.normalized : '';
+  const baseUrlErrorCode = urlCheck.valid
+    ? ''
+    : !candidateBaseUrl
+      ? 'MISSING_URL'
+      : 'INSECURE_URL';
 
   const derivedVoiceWsUrl =
     safeOverrides.voiceWsUrl ||
-    (safeOverrides.apiUrl ? deriveWebSocketUrl(baseUrl, '/ws/voice') : DEFAULT_CONFIG.voiceWsUrl);
+    (baseUrl ? deriveWebSocketUrl(baseUrl, '/ws/voice') : DEFAULT_CONFIG.voiceWsUrl);
 
   const derivedVoiceWebRtcUrl =
     safeOverrides.voiceWebRtcUrl ||
-    (safeOverrides.apiUrl
-      ? `${baseUrl}/api/voice/offer`
-      : DEFAULT_CONFIG.voiceWebRtcUrl);
+    (baseUrl ? `${baseUrl}/api/voice/offer` : DEFAULT_CONFIG.voiceWebRtcUrl);
 
   return {
     ...DEFAULT_CONFIG,
     ...safeOverrides,
     timeoutMs: parseTimeoutMs(safeOverrides.timeoutMs, DEFAULT_CONFIG.timeoutMs),
     baseUrl,
+    baseUrlError: urlCheck.valid ? '' : urlCheck.reason,
+    baseUrlErrorCode,
     voiceWsUrl: derivedVoiceWsUrl,
     voiceWebRtcUrl: derivedVoiceWebRtcUrl,
   };
 }
 
 export function buildApiUrl(baseUrl, path) {
-  const normalizedBase = (baseUrl || DEFAULT_CONFIG.baseUrl).replace(/\/+$/, '');
+  const normalizedBase = (baseUrl || DEFAULT_CONFIG.baseUrl || '').replace(/\/+$/, '');
   const normalizedPath = path.startsWith('/') ? path : `/${path}`;
   return `${normalizedBase}${normalizedPath}`;
 }
@@ -114,6 +157,18 @@ function classifyHttpError(status) {
  */
 export async function apiRequest(path, options = {}, configOverrides = {}) {
   const config = resolveApiConfig(configOverrides);
+  if (config.baseUrlError) {
+    const isMissingUrl = config.baseUrlErrorCode === 'MISSING_URL';
+    throw new ApiRequestError(
+      isMissingUrl
+        ? config.baseUrlError
+        : 'Backend connection configuration is invalid. A secure HTTPS URL is required.',
+      {
+        technicalMessage: config.baseUrlError,
+        code: isMissingUrl ? 'MISSING_URL' : 'INSECURE_URL',
+      }
+    );
+  }
   const url = buildApiUrl(config.baseUrl, path);
   const timeoutMs = parseTimeoutMs(options.timeoutMs, config.timeoutMs);
   const externalSignal = options.signal;

@@ -29,6 +29,9 @@ function resolveFriendlyErrorMessage(error, copy) {
       return copy.errorNetwork || copy.apiUnavailableError;
     case 'HTTP_ERROR':
       return copy.apiUnavailableError;
+    case 'MISSING_URL':
+    case 'INSECURE_URL':
+      return error?.message || copy.apiUnavailableError;
     default:
       return copy.errorNetwork || copy.apiUnavailableError;
   }
@@ -38,11 +41,22 @@ function resolveFriendlyErrorMessage(error, copy) {
  * Custom hook encapsulating AUra text chat state, strict session generation isolation,
  * AbortController lifecycle cleanup, recent questions history, and friendly error handling.
  */
-export function useChat({ apiUrl, initialLanguage } = {}) {
+export function useChat({
+  apiUrl,
+  chatEndpoint,
+  sessionEndpoint,
+  feedbackEndpoint,
+  timeoutMs,
+  requireApiUrl = false,
+  initialLanguage,
+  storageNamespace,
+} = {}) {
   const [language, setLanguageState] = useState(() =>
-    getInitialLanguage(initialLanguage)
+    getInitialLanguage(initialLanguage, storageNamespace)
   );
-  const [sessionId, setSessionId] = useState(() => getOrCreateSessionId());
+  const [sessionId, setSessionId] = useState(() =>
+    getOrCreateSessionId(storageNamespace)
+  );
   const [messages, setMessages] = useState([]);
   const [inputText, setInputText] = useState('');
   const [recentQuestions, setRecentQuestions] = useState(DEFAULT_RECENT_QUESTIONS);
@@ -82,10 +96,13 @@ export function useChat({ apiUrl, initialLanguage } = {}) {
     }
   }, [initialLanguage]);
 
-  const setLanguage = useCallback((nextLang) => {
-    const normalized = persistLanguage(nextLang);
-    setLanguageState(normalized);
-  }, []);
+  const setLanguage = useCallback(
+    (nextLang) => {
+      const normalized = persistLanguage(nextLang, storageNamespace);
+      setLanguageState(normalized);
+    },
+    [storageNamespace]
+  );
 
   const addToRecentQuestions = useCallback((question) => {
     const cleaned = question.trim();
@@ -121,7 +138,7 @@ export function useChat({ apiUrl, initialLanguage } = {}) {
             language,
             signal: abortController.signal,
           },
-          { apiUrl }
+          { apiUrl, chatEndpoint, timeoutMs, requireApiUrl }
         );
 
         if (
@@ -192,7 +209,7 @@ export function useChat({ apiUrl, initialLanguage } = {}) {
         }
       }
     },
-    [apiUrl, language]
+    [apiUrl, chatEndpoint, language, requireApiUrl, timeoutMs]
   );
 
   const sendMessage = useCallback(
@@ -236,13 +253,13 @@ export function useChat({ apiUrl, initialLanguage } = {}) {
       activeAbortRef.current = null;
     }
     isSubmittingRef.current = false;
-    const nextSessionId = resetSessionId();
+    const nextSessionId = resetSessionId(storageNamespace);
     sessionIdRef.current = nextSessionId;
     setSessionId(nextSessionId);
     setMessages([]);
     setInputText('');
     setIsLoading(false);
-  }, []);
+  }, [storageNamespace]);
 
   const setFeedback = useCallback(
     (messageId, rating) => {
@@ -253,14 +270,14 @@ export function useChat({ apiUrl, initialLanguage } = {}) {
           if (nextRating) {
             submitMessageFeedback(
               { messageId, sessionId: sessionIdRef.current, rating: nextRating },
-              { apiUrl }
+              { apiUrl, feedbackEndpoint, timeoutMs, requireApiUrl }
             );
           }
           return { ...msg, feedback: nextRating };
         })
       );
     },
-    [apiUrl]
+    [apiUrl, feedbackEndpoint, requireApiUrl, timeoutMs]
   );
 
   return {
