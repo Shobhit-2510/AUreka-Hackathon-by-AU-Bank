@@ -48,6 +48,7 @@ export function useChat({
   feedbackEndpoint,
   timeoutMs,
   requireApiUrl = false,
+  useWidgetDefault = false,
   initialLanguage,
   storageNamespace,
 } = {}) {
@@ -138,7 +139,7 @@ export function useChat({
             language,
             signal: abortController.signal,
           },
-          { apiUrl, chatEndpoint, timeoutMs, requireApiUrl }
+          { apiUrl, chatEndpoint, timeoutMs, requireApiUrl, useWidgetDefault }
         );
 
         if (
@@ -209,7 +210,7 @@ export function useChat({
         }
       }
     },
-    [apiUrl, chatEndpoint, language, requireApiUrl, timeoutMs]
+    [apiUrl, chatEndpoint, language, requireApiUrl, timeoutMs, useWidgetDefault]
   );
 
   const sendMessage = useCallback(
@@ -270,14 +271,14 @@ export function useChat({
           if (nextRating) {
             submitMessageFeedback(
               { messageId, sessionId: sessionIdRef.current, rating: nextRating },
-              { apiUrl, feedbackEndpoint, timeoutMs, requireApiUrl }
+              { apiUrl, feedbackEndpoint, timeoutMs, requireApiUrl, useWidgetDefault }
             );
           }
           return { ...msg, feedback: nextRating };
         })
       );
     },
-    [apiUrl, feedbackEndpoint, requireApiUrl, timeoutMs]
+    [apiUrl, feedbackEndpoint, requireApiUrl, timeoutMs, useWidgetDefault]
   );
 
   return {

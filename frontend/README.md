@@ -30,10 +30,10 @@ npm pack
 Then inside an independent host project:
 
 ```bash
-npm install /absolute/path/to/aureka-ai-assistant-1.0.0.tgz
+npm install /absolute/path/to/aureka-ai-assistant-1.0.1.tgz
 ```
 
-### 2. npm Registry Installation *(After Explicit Approval & Publishing)*
+### 2. npm Registry Installation
 
 ```bash
 npm install aureka-ai-assistant
@@ -45,13 +45,12 @@ npm install aureka-ai-assistant
 
 ### Option A: Programmatic Floating Widget (Framework-Agnostic npm Package)
 
-No host React setup required; React is bundled inside `aura-widget.*.js`:
+No host React setup required; React is bundled inside `aura-widget.*.js` and connects to the deployed AUreka Azure RAG backend by default (`apiUrl` override optional):
 
 ```javascript
 import { initAuraWidget } from 'aureka-ai-assistant';
 
 const widget = initAuraWidget({
-  apiUrl: 'https://YOUR-BACKEND-URL',
   mode: 'floating',
   position: 'bottom-right',
   primaryColor: '#713B8E',
@@ -73,6 +72,9 @@ const widget = initAuraWidget({
   ],
 });
 
+// Optional: target a custom HTTPS backend or http://localhost:8000 for local development:
+// initAuraWidget({ apiUrl: 'http://localhost:8000' });
+
 // Imperative controls:
 // widget.open();
 // widget.close();
@@ -90,7 +92,6 @@ Host `dist-lib/aura-widget.js` on your authorized static host or CDN:
 <script src="/path/to/dist-lib/aura-widget.js"></script>
 <script>
   window.AuraAssistantWidget.initAuraWidget({
-    apiUrl: 'https://YOUR-BACKEND-URL',
     position: 'bottom-right',
     primaryColor: '#713B8E',
     brandTitle: 'AUra Assistant',
@@ -98,13 +99,12 @@ Host `dist-lib/aura-widget.js` on your authorized static host or CDN:
 </script>
 ```
 
-Declarative single-tag auto-initialization is also supported:
+Declarative single-tag auto-initialization is also supported (omit `data-api-url` to use the default Azure backend, or pass `data-api-url="https://..."` to override):
 
 ```html
 <script
   src="/path/to/dist-lib/aura-widget.js"
   data-aura-auto-init
-  data-api-url="https://YOUR-BACKEND-URL"
   data-position="bottom-right"
   data-primary-color="#713B8E"
   data-brand-title="AUra Assistant"
@@ -112,7 +112,7 @@ Declarative single-tag auto-initialization is also supported:
 ></script>
 ```
 
-*(Note: Replace `/path/to/dist-lib/aura-widget.js` with your actual hosted URL; no public CDN URL is live until deployed.)*
+*(Note: Replace `/path/to/dist-lib/aura-widget.js` with your hosted script path or CDN asset.)*
 
 ### Option C: Declarative `<aura-assistant>` Web Component
 
@@ -122,7 +122,6 @@ Declarative single-tag auto-initialization is also supported:
 </script>
 
 <aura-assistant
-  api-url="https://YOUR-BACKEND-URL"
   mode="floating"
   position="bottom-right"
   primary-color="#713B8E"
@@ -131,7 +130,7 @@ Declarative single-tag auto-initialization is also supported:
 ></aura-assistant>
 ```
 
-*(Note: Omitting `mode` preserves legacy inline embedding (`mode="inline"`) for backward compatibility.)*
+*(Note: Omitting `mode` preserves legacy inline embedding (`mode="inline"`) for backward compatibility, and omitting `api-url` uses the deployed Azure HTTPS backend automatically.)*
 
 ### Option D: Direct React Integration (`aureka-ai-assistant/react`)
 
@@ -144,7 +143,6 @@ import 'aureka-ai-assistant/style.css';
 export function BankSupportHost() {
   return (
     <AuraChatWidget
-      apiUrl="https://YOUR-BACKEND-URL"
       mode="floating"
       position="bottom-right"
       primaryColor="#713B8E"
@@ -161,7 +159,7 @@ export function BankSupportHost() {
 
 | Option / JS Property | HTML Attribute | Default (`initAuraWidget`) | Description |
 | --- | --- | --- | --- |
-| `apiUrl` | `api-url` | **Required** *(no localhost default in widget bundle)* | Backend FastAPI base URL (`https://` required; `http://localhost:<port>` / `127.0.0.1` permitted for local dev; same-origin `/proxy` paths supported) |
+| `apiUrl` | `api-url` | `'https://aura-backend.livelymoss-14e85e59.uaenorth.azurecontainerapps.io'` | Optional override for backend FastAPI base URL (`https://` required for remote URLs; `http://localhost:<port>` / `127.0.0.1` permitted for local dev; same-origin `/proxy` paths supported) |
 | `mode` | `mode` | `'floating'` (`'inline'` for legacy bare `<aura-assistant>`) | `'floating'` \| `'inline'` |
 | `position` | `position` | `'bottom-right'` | `'bottom-right'` \| `'bottom-left'` |
 | `primaryColor` | `primary-color` | `'#713B8E'` | Brand accent color (`#RGB`, `#RRGGBB`, `rgb(...)`, `hsl(...)`) |
@@ -187,10 +185,10 @@ export function BankSupportHost() {
 ## Backend Integration, CORS & Security Requirements
 
 1. **API Contract (`POST /api/chat`):** Sends `{ message, session_id, language }` and expects `{ answer, sources: [{ title, url }], suggested_questions: string[], status, session_id }`.
-2. **CORS Configuration (`backend/retrieval/config.py` & `.env`):** Set `CORS_ORIGINS` explicitly to exact host origins (e.g. `https://www.au.bank.in,https://your-host-site.com`). Avoid wildcard `*` origins; CORS enforces browser origin isolation and **is not authentication**.
-3. **Production Backend Security Considerations:** The current hackathon retrieval API does not enforce client API tokens or FastAPI rate limiting on `/api/chat`. Before public production rollout, place `/api/chat` behind an authenticated API gateway / WAF with per-IP rate limiting, Redis session backing, API path versioning (`/api/v1/chat`), and non-empty `ADMIN_API_KEY` protection on the separate admin service (`backend/app/admin.py`).
-4. **HTTPS & CSP Compatibility:** Non-local HTTP `apiUrl` values are blocked client-side. Host CSP policies should permit:
-   - `connect-src`: Host backend `https://YOUR-BACKEND-URL`
+2. **CORS Configuration (`backend/retrieval/config.py` & Azure Container Apps):** The widget defaults to `https://aura-backend.livelymoss-14e85e59.uaenorth.azurecontainerapps.io`. Ensure the host website's exact origin (e.g. `https://www.au.bank.in`, `https://your-host-site.com`) is permitted by the backend's `CORS_ORIGINS` setting (`HTTP 400 Disallowed CORS origin` otherwise). Because widget requests do not use cookies, backend `CORSMiddleware` can safely configure `allow_credentials=False` if opening CORS to arbitrary third-party host websites, paired with rate limiting.
+3. **Production Backend Security Considerations:** Backend retrieval on Azure applies layered guardrails, PII protection, HTTP security headers, and sliding-window per-IP rate limits on `/api/chat`, `/api/session`, and `/api/feedback`. Keep `ADMIN_API_KEY` fail-closed on the separate admin service (`backend/app/admin.py`).
+4. **HTTPS & CSP Compatibility:** Non-local HTTP `apiUrl` overrides are blocked client-side. Host CSP policies should permit:
+   - `connect-src`: `https://aura-backend.livelymoss-14e85e59.uaenorth.azurecontainerapps.io` (or your custom `apiUrl`)
    - `script-src`: Script host origin (or nonce/hash)
    - `style-src`: Modern browsers use Shadow DOM `adoptedStyleSheets` automatically without requiring `'unsafe-inline'`; older browsers or `<style>` fallbacks can supply `<aura-assistant nonce="...">`.
 5. **No Sensitive Data Collection:** Keep guided banking journeys informational only; never collect passwords, PINs, OTPs, CVVs, Aadhaar, or PAN numbers in client inputs or modals.
@@ -207,9 +205,9 @@ export function BankSupportHost() {
 
 ## Troubleshooting
 
-- **`AUra Configuration Error: Backend API URL (apiUrl) is required...`:** The published npm widget bundle intentionally omits any implicit `localhost:8000` fallback. Pass `apiUrl: 'https://your-backend-url'` (or `'http://localhost:8000'` during local backend testing) to `initAuraWidget()`, `<aura-assistant api-url="...">`, or `<AuraChatWidget apiUrl="..." />`.
-- **`HTTPS is required for non-local backend API URLs.`:** Non-local `http://` URLs are rejected client-side. Always serve the FastAPI backend over `https://` in staging and production (use `http://localhost` or `http://127.0.0.1` only locally).
-- **Browser shows `"Unable to connect. Please check your internet connection."`:** Verify the backend `/health` endpoint returns HTTP `200`, inspect the browser Network tab for `OPTIONS` / `POST /api/chat` CORS preflight failures, and ensure the host site's exact origin (`https://...`) is listed in backend `CORS_ORIGINS`.
+- **Browser shows `"Unable to connect. Please check your internet connection."` or `OPTIONS /api/chat` returns `400 Disallowed CORS origin`:** Verify the host website's origin (`https://...` or `http://localhost:...`) is allowed by the Azure backend's `CORS_ORIGINS` configuration, or pass `apiUrl: 'http://localhost:8000'` when running a local FastAPI instance.
+- **`HTTPS is required for non-local backend API URLs.`:** Non-local `http://` overrides are rejected client-side. Always serve custom remote backends over `https://` (`http://localhost` and `http://127.0.0.1` are allowed locally).
+- **Custom strict validation (`requireApiUrl: true`):** Callers explicitly passing `{ requireApiUrl: true }` to `validateWidgetConfig` or `resolveApiConfig` will see `AUra Configuration Error` if `apiUrl` is blank.
 - **`"Too many requests right now..."` (`HTTP 429`):** Host/client requests exceeded backend sliding-window rate limits; wait for the `Retry-After` window before retrying.
 - **Voice dictation disabled in embedded pages:** Ensure browser `SpeechRecognition` / `webkitSpeechRecognition` is supported and that any enclosing `<iframe>` grants `allow="microphone"`.
 

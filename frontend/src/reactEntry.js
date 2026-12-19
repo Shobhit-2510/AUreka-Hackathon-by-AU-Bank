@@ -17,6 +17,9 @@ export {
 } from './config/bankingServices.js';
 export { validateWidgetConfig } from './config/widgetConfig.js';
 export { useChat } from './hooks/useChat.js';
+export {
+  DEFAULT_PRODUCTION_BACKEND_URL,
+} from './services/api.js';
 export { sendChatMessage, normalizeChatResponse } from './services/chatService.js';
 export { useVoice } from './hooks/useVoice.js';
 export { AuraVoiceClient } from './services/voiceService.js';

@@ -179,12 +179,11 @@
     <script>
       (function () {
         var params = new URLSearchParams(window.location.search);
-        var backendUrl = params.get('apiUrl') || 'http://localhost:8000';
+        var customApiUrl = params.get('apiUrl');
         var position = params.get('position') || 'bottom-right';
         var language = params.get('language') || 'English';
 
-        window.hostAuraWidget = window.AuraAssistantWidget.initAuraWidget({
-          apiUrl: backendUrl,
+        var widgetOptions = {
           mode: 'floating',
           position: position,
           primaryColor: '#713B8E',
@@ -192,7 +191,12 @@
           language: language,
           defaultOpen: false,
           widgetId: 'host-bank-demo',
-        });
+        };
+        if (customApiUrl) {
+          widgetOptions.apiUrl = customApiUrl;
+        }
+
+        window.hostAuraWidget = window.AuraAssistantWidget.initAuraWidget(widgetOptions);
       })();
     </script>
   </body>

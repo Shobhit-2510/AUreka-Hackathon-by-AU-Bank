@@ -67,6 +67,7 @@ export interface AuraWidgetController {
   destroy(): void;
 }
 
+export declare const DEFAULT_PRODUCTION_BACKEND_URL: string;
 export declare const DEFAULT_BANKING_SERVICES: BankingServiceDefinition[];
 export declare const VALID_SERVICE_IDS: string[];
 
@@ -101,7 +102,7 @@ export declare class AuraAssistantElement extends HTMLElement {
   resetChat(): void;
 }
 
-export declare function initAuraWidget(options: AuraWidgetOptions): AuraWidgetController | null;
+export declare function initAuraWidget(options?: AuraWidgetOptions): AuraWidgetController | null;
 export declare function getAuraWidget(widgetId?: string): AuraWidgetController | null;
 export declare function destroyAllAuraWidgets(): void;
 export declare function registerAuraAssistant(tagName?: string): typeof AuraAssistantElement;

@@ -76,7 +76,7 @@ export default function App({
     sessionEndpoint,
     feedbackEndpoint,
     timeoutMs,
-    requireApiUrl: Boolean(isWidget),
+    useWidgetDefault: Boolean(isWidget),
     initialLanguage,
     storageNamespace: widgetId,
   });

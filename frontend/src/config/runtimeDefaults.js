@@ -1,3 +1,6 @@
+export const DEFAULT_PRODUCTION_BACKEND_URL =
+  'https://aura-backend.livelymoss-14e85e59.uaenorth.azurecontainerapps.io';
+
 export const IS_WIDGET_BUILD = false;
 
 export const DEFAULT_API_TIMEOUT_MS = 40000;
