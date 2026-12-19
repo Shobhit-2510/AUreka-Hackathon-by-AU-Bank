@@ -1,0 +1,17 @@
+{
+  "bm25": {
+    "avg_latency_ms": 165.21,
+    "p50_latency_ms": 108.41,
+    "p95_latency_ms": 318.48
+  },
+  "dense": {
+    "avg_latency_ms": 2596.77,
+    "p50_latency_ms": 1263.27,
+    "p95_latency_ms": 7077.55
+  },
+  "hybrid_rrf": {
+    "avg_latency_ms": 861.61,
+    "p50_latency_ms": 911.06,
+    "p95_latency_ms": 1074.28
+  }
+}

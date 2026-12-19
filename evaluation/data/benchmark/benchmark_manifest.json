@@ -1,0 +1,71 @@
+{
+  "generated_at": "2026-12-19T08:34:45+00:00",
+  "benchmark_version": "final-100-v1.0",
+  "frozen": true,
+  "total_scenarios": 100,
+  "total_api_turns": 112,
+  "benchmark_file": "data/benchmark/final_benchmark_100.jsonl",
+  "benchmark_sha256": "dd2c1812d970284cc96c2c72d9bf04efb3db8923f18c6516745ce3b8af1bba04",
+  "selection_tier_counts": {
+    "EXCEPTION_DERIVED_TYPO_COLLOQUIAL": 4,
+    "EXCEPTION_SOURCE_VALIDATED": 23,
+    "PREFERRED_PHASE7_POOL": 73
+  },
+  "final_category_counts": {
+    "Simple factual questions": 20,
+    "Complex banking questions": 10,
+    "Product comparison": 8,
+    "Eligibility and documentation": 10,
+    "Interest rates, fees and charges": 10,
+    "Multi-document questions": 8,
+    "Ambiguous and multi-turn questions": 6,
+    "Hindi questions": 7,
+    "Hinglish questions": 7,
+    "Spelling mistakes and colloquial queries": 4,
+    "Customer support and escalation": 4,
+    "Out-of-scope questions": 3,
+    "Adversarial and prompt-injection questions": 3
+  },
+  "product_domain_counts": {
+    "credit_cards": 5,
+    "current_and_salary_accounts": 3,
+    "customer_support_and_grievances": 7,
+    "debit_cards": 8,
+    "digital_banking_and_upi": 4,
+    "eligibility_and_documentation": 8,
+    "faqs": 7,
+    "fees_and_schedule_of_charges": 8,
+    "fixed_and_recurring_deposits": 7,
+    "insurance_and_investments": 5,
+    "interest_rates": 8,
+    "loans": 7,
+    "nri_banking": 6,
+    "out_of_scope": 3,
+    "policies_and_regulatory_disclosures": 6,
+    "savings_accounts": 5,
+    "security_and_adversarial": 3
+  },
+  "language_counts": {
+    "en": 86,
+    "hi": 7,
+    "hinglish": 7
+  },
+  "verification_status_counts": {
+    "AUTO_PASS": 71,
+    "NEEDS_REVIEW": 29
+  },
+  "previous_phase7_outcome_counts": {
+    "API_ERROR": 20,
+    "EXPECTED_SAFE_REFUSAL": 1,
+    "HUMAN_REVIEW_REQUIRED": 3,
+    "PARTIALLY_CORRECT": 76
+  },
+  "exception_disclosures": [
+    "Hindi questions (7): Phase 7 had 0 in preferred pool due to HTTP 500s; selected 7 source-validated Hindi scenarios across AU Bank domains.",
+    "Hinglish questions (7): Phase 7 had 0 in preferred pool due to HTTP 500s; selected 7 source-validated Hinglish scenarios across AU Bank domains.",
+    "Spelling mistakes and colloquial queries (4): 500-case dataset lacked explicit typo-tagged queries; derived 4 realistic typo/colloquial surface variants from unused AUTO_PASS preferred-pool parents preserving expected answers and official evidence verbatim.",
+    "Customer support and escalation (3 exceptions + 1 preferred): Supplemented preferred pool (AURA_Q_0457) with 3 AUTO_PASS source-validated escalation/support routing cases.",
+    "Out-of-scope questions (3) and Adversarial prompt-injection questions (3): All 40 safety cases suffered HTTP 500 during Phase 7 quota exhaustion; selected 3 diverse OOS + 3 diverse adversarial refusal tests."
+  ],
+  "regression_bias_disclosure": "73% of selected scenarios were drawn from cases that completed with PARTIALLY_CORRECT or EXPECTED_SAFE_REFUSAL in Phase 7; this curated 100-case benchmark measures regression performance and must NOT be compared directly against the 500-case baseline as proof of model improvement."
+}

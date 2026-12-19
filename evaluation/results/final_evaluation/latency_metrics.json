@@ -1,0 +1,23 @@
+{
+  "scope_disclosure": "Actual POST /api/chat HTTP latency excluding queue wait and rate-limiter wait; excludes browser UI rendering.",
+  "per_api_request": {
+    "sample_size": 112,
+    "successful_requests": 110,
+    "mean_seconds": 3.4486,
+    "p50_seconds": 2.2775,
+    "p95_seconds": 7.6978,
+    "max_seconds": 29.4504
+  },
+  "per_scenario": {
+    "sample_size": 100,
+    "mean_seconds": 3.8624,
+    "p50_seconds": 2.1726,
+    "p95_seconds": 11.6938
+  },
+  "retry_accounting": {
+    "total_first_pass_turns": 112,
+    "total_api_attempts_including_retries": 124,
+    "total_retries": 12,
+    "first_attempt_failed_turns": 8
+  }
+}

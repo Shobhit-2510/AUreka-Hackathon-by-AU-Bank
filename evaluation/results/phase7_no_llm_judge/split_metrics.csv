@@ -1,5 +1,0 @@
-﻿split,total_scenarios,confirmed_successful,human_review_required,partially_correct,incorrect,unexpected_abstention,api_error,human_verified_count,lower_bound_accuracy_pct,upper_bound_accuracy_pct,partial_correctness_pct,api_success_rate_pct,unexpected_abstention_rate_pct,question_mean_completeness_pct,aggregate_element_completeness_pct,total_factual_claims,citation_confirmed_pct,citation_upper_bound_pct,citation_unverifiable_claims,unsupported_confirmed_pct,unsupported_upper_bound_pct,official_unverifiable_claims,p50_latency_seconds,p95_latency_seconds,mean_latency_seconds
-smoke,50,0,16,15,4,15,0,0,0.0,32.0,30.0,100.0,30.0,38.78,44.92,143,71.33,96.5,36,7.69,18.88,16,2.7184,15.6609,4.629
-development,150,0,40,45,2,46,17,0,0.0,26.67,30.0,88.67,30.67,34.56,34.42,409,38.88,96.33,235,10.51,38.39,114,2.6254,12.0981,4.6404
-held_out,300,1,33,66,5,59,136,0,0.33,11.33,22.0,54.67,19.67,18.94,18.85,732,26.91,95.63,503,7.1,39.21,235,2.2633,10.9932,4.3043
-overall_500,500,1,89,126,11,120,153,0,0.2,18.0,25.2,69.4,24.0,25.57,25.65,1284,35.67,95.95,774,8.26,36.68,365,2.4156,11.7368,4.4376

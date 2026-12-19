@@ -1,0 +1,15 @@
+﻿slice_type,category,experiment,sample_size_queries,recall_at_5_pct,recall_at_10_pct,recall_at_25_pct,precision_at_5_pct,mrr_at_10,ndcg_at_10,avg_latency_ms,note
+final_category,Simple factual questions,hybrid_rrf,20,51.17,61.5,62.5,33.0,0.5687,0.5918,1358.29,
+final_category,Complex banking questions,hybrid_rrf,10,41.71,52.5,52.5,24.0,0.2867,0.4485,5083.48,
+final_category,Product comparison,hybrid_rrf,8,48.44,55.0,55.0,30.0,0.7054,0.5568,1755.1,Small sample size — directional only
+final_category,Eligibility and documentation,hybrid_rrf,10,40.67,57.67,57.67,16.0,0.4343,0.5142,631.0,
+final_category,"Interest rates, fees and charges",hybrid_rrf,10,32.53,44.66,46.88,28.0,0.5243,0.4605,757.24,
+final_category,Multi-document questions,hybrid_rrf,8,35.42,43.75,43.75,17.5,0.7812,0.5668,594.6,Small sample size — directional only
+final_category,Ambiguous and multi-turn questions,hybrid_rrf,18,45.28,52.22,52.22,17.78,0.4176,0.4953,579.9,
+final_category,Hindi questions,hybrid_rrf,7,4.08,10.2,12.24,5.71,0.1429,0.1964,546.53,Small sample size — directional only
+final_category,Hinglish questions,hybrid_rrf,7,57.14,71.43,78.57,20.0,0.5238,0.5355,610.08,Small sample size — directional only
+final_category,Spelling mistakes and colloquial queries,hybrid_rrf,4,41.67,50.0,50.0,20.0,0.375,0.472,1351.27,Small sample size — directional only
+final_category,Customer support and escalation,hybrid_rrf,3,37.22,49.44,57.78,40.0,0.6111,0.4505,1069.46,Small sample size — directional only
+language,Language: English,hybrid_rrf,91,43.26,53.37,54.11,24.62,0.5118,0.5188,1425.63,
+language,Language: Hindi,hybrid_rrf,7,4.08,10.2,12.24,5.71,0.1429,0.1964,546.53,Small sample size — directional only
+language,Language: Hinglish,hybrid_rrf,7,57.14,71.43,78.57,20.0,0.5238,0.5355,610.08,Small sample size — directional only
