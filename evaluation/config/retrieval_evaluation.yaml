@@ -1,0 +1,35 @@
+# AUreka — Complete Retrieval Quality Evaluation Configuration (Strictly Read-Only OpenSearch, Zero Evaluator LLM)
+
+evaluation_version: "retrieval-eval-v1.0"
+no_evaluator_llm: true
+
+paths:
+  benchmark_jsonl: "data/benchmark/final_benchmark_100.jsonl"
+  benchmark_manifest_json: "data/benchmark/benchmark_manifest.json"
+  official_snapshots_jsonl: "data/sources/official_snapshots.jsonl"
+  output_dir: "results/retrieval_evaluation"
+  report_md: "reports/retrieval_evaluation_report.md"
+  report_pdf: "reports/retrieval_evaluation_report.pdf"
+  log_file: "logs/retrieval_evaluation.log"
+
+retrieval:
+  # Evaluation-only top-K override (production RetrievalConfig uses retrieval_k=15, final_top_k=5)
+  eval_top_k: 25
+  eval_k_per_leg: 25
+  rrf_weights: [0.5, 0.5]
+  rrf_c: 60
+  max_concurrency: 1
+  # Query rewriting matches backend/retrieval/orchestrator.py:_contextualize_query
+  use_backend_query_rewriter: true
+  # Read-only OpenSearch check (never create, index, delete, update, or refresh)
+  read_only_opensearch: true
+  # Leave null/empty to inspect backend/.env RERANKER_MODEL; do not alter production config
+  reranker_model_override: null
+
+targets:
+  recall_at_5_pct: 85.0
+  recall_at_10_pct: 90.0
+  recall_at_25_pct: 95.0
+  precision_at_5_pct: 80.0
+  mrr_at_10: 0.85
+  ndcg_at_10: 0.85

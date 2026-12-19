@@ -1,0 +1,7 @@
+﻿response_category,count,percentage,included_in_confirmed_accuracy,included_in_optimistic_accuracy
+CONFIRMED_CORRECT,6,6.0,True,True
+HUMAN_REVIEW_REQUIRED,12,12.0,False,True
+PARTIALLY_CORRECT,69,69.0,False,False
+INCORRECT,1,1.0,False,False
+UNEXPECTED_ABSTENTION,10,10.0,False,False
+API_ERROR,2,2.0,False,False

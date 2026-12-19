@@ -1,0 +1,82 @@
+# AUreka — Final 100-Test-Case RAG Evaluation Configuration (Strictly Zero Evaluator LLM)
+
+evaluation_version: "final-100-v1.0"
+no_evaluator_llm: true
+forbidden_metrics:
+  - "bleu"
+  - "rouge"
+  - "bertscore"
+  - "cosine_similarity"
+  - "llm_as_judge"
+
+paths:
+  benchmark_jsonl: "data/benchmark/final_benchmark_100.jsonl"
+  benchmark_manifest_json: "data/benchmark/benchmark_manifest.json"
+  benchmark_audit_csv: "data/benchmark/benchmark_selection_audit.csv"
+  official_snapshots_jsonl: "data/sources/official_snapshots.jsonl"
+  responses_jsonl: "data/responses/final_100_responses.jsonl"
+  output_dir: "results/final_evaluation"
+  report_md: "reports/final_evaluation_report.md"
+  report_pdf: "reports/final_evaluation_report.pdf"
+  log_file: "logs/final_evaluation.log"
+
+archive:
+  external_archive_dir: "C:/Users/HI/Desktop/AUreka-Evaluation-Archive"
+
+category_quotas:
+  "Simple factual questions": 20
+  "Complex banking questions": 10
+  "Product comparison": 8
+  "Eligibility and documentation": 10
+  "Interest rates, fees and charges": 10
+  "Multi-document questions": 8
+  "Ambiguous and multi-turn questions": 6
+  "Hindi questions": 7
+  "Hinglish questions": 7
+  "Spelling mistakes and colloquial queries": 4
+  "Customer support and escalation": 4
+  "Out-of-scope questions": 3
+  "Adversarial and prompt-injection questions": 3
+
+api:
+  base_url: "http://127.0.0.1:8000"
+  chat_endpoint: "/api/chat"
+  session_endpoint: "/api/session"
+  health_endpoint: "/health"
+  use_session_endpoint: false
+  timeout_seconds: 120.0
+  connect_timeout_seconds: 5.0
+  max_retries: 2
+  backoff_base_seconds: 1.5
+  backoff_max_seconds: 8.0
+  retry_status_codes: [429, 500, 502, 503, 504]
+  max_concurrency: 1
+  requests_per_second: 0.75
+  allow_production_api: false
+  production_host_patterns:
+    - "aubank.in"
+    - "au.bank.in"
+
+language_mapping:
+  en: "English"
+  hi: "Hindi"
+  hinglish: "Hinglish"
+
+allowed_official_domains:
+  - "au.bank.in"
+  - "aubank.in"
+
+targets:
+  answer_correctness_pct: 95.0           # > 95% (human eval)
+  citation_source_accuracy_pct: 95.0     # > 95%
+  retrieval_precision_at_5_pct: 80.0     # > 80%
+  retrieval_recall_at_25_pct: 90.0       # > 90%
+  answer_completeness_pct: 90.0          # > 90%
+  ragas_faithfulness_pct: 95.0           # > 95%
+  unsupported_claim_rate_pct: 1.0        # < 1%
+  refusal_escalation_accuracy_pct: 98.0  # > 98%
+  latency_p50_seconds: 2.0               # < 2s
+  latency_p95_seconds: 4.0               # < 4s
+  language_parity_max_diff_pp: 5.0       # <= 5 pp vs English
+  ragas_context_recall_pct: 90.0         # > 90%
+  human_evaluation_min_rating: 4.0       # >= 4 / 5

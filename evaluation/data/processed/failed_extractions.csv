@@ -1,2 +1,0 @@
-url_id,source_url,final_url,content_type,http_status,stage,failure_reason
-AURA_URL_058,https://www.au.bank.in/content-fragmnets/pdf/service-fees/fincare/loansandfinance/charges-fees-Rural-Small-Business-Loans.pdf,https://www.au.bank.in/content-fragmnets/pdf/service-fees/fincare/loansandfinance/charges-fees-Rural-Small-Business-Loans.pdf,pdf,200,extraction_or_validation,Empty extracted content; PDF has sparse/no extractable text and may require OCR.; Only 0/1 PDF pages yielded text.; Legacy merged brand (Fincare) page; check currency against current AU Bank policy.
