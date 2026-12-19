@@ -1,5 +1,6 @@
 import {
   DEFAULT_API_TIMEOUT_MS,
+  DEFAULT_PRODUCTION_BACKEND_URL,
   DEFAULT_RUNTIME_CONFIG,
   IS_WIDGET_BUILD,
   parseTimeoutMs,
@@ -10,7 +11,7 @@ import {
  * Supports environment variables as well as runtime overrides (e.g. Web Component attributes).
  */
 
-export { DEFAULT_API_TIMEOUT_MS, parseTimeoutMs };
+export { DEFAULT_API_TIMEOUT_MS, DEFAULT_PRODUCTION_BACKEND_URL, parseTimeoutMs };
 
 const DEFAULT_CONFIG = DEFAULT_RUNTIME_CONFIG;
 
@@ -90,8 +91,12 @@ export function validateApiBaseUrl(rawUrl, { required = false } = {}) {
 
 export function resolveApiConfig(overrides = {}) {
   const safeOverrides = cleanOverrides(overrides);
-  const requireApiUrl = Boolean(safeOverrides.requireApiUrl) || IS_WIDGET_BUILD;
-  const fallbackBaseUrl = requireApiUrl ? '' : DEFAULT_CONFIG.baseUrl;
+  const requireApiUrl = Boolean(safeOverrides.requireApiUrl);
+  const defaultBaseUrl =
+    IS_WIDGET_BUILD || safeOverrides.useWidgetDefault
+      ? DEFAULT_PRODUCTION_BACKEND_URL
+      : DEFAULT_CONFIG.baseUrl;
+  const fallbackBaseUrl = requireApiUrl ? '' : defaultBaseUrl;
   const candidateBaseUrl = String(
     safeOverrides.apiUrl ?? safeOverrides.baseUrl ?? fallbackBaseUrl ?? ''
   )

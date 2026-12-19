@@ -9,7 +9,11 @@ import {
 } from '../../widget/register.js';
 import { AuraChatWidget } from '../reactEntry.js';
 import { VALID_SERVICE_IDS } from '../config/bankingServices.js';
-import { apiRequest, resolveApiConfig } from '../services/api.js';
+import {
+  DEFAULT_PRODUCTION_BACKEND_URL,
+  apiRequest,
+  resolveApiConfig,
+} from '../services/api.js';
 import globalCss from '../styles/global.css?raw';
 
 function mockSuccessFetch(answerText = 'Regular FD tenures start from 7 days.', sources = []) {
@@ -418,40 +422,68 @@ describe('AUra Floating Widget, Banking Services Dashboard & Guided Journeys', (
     unmount();
   });
 
-  it('requires explicit apiUrl in floating widget & strict widget builds, rejects insecure inline URLs, and supports configurable /api/v1 endpoints', async () => {
+  it('defaults floating JS, Web Component, and React widgets to deployed Azure HTTPS backend, preserves explicit overrides, and enforces HTTPS + strict requireApiUrl', async () => {
     const user = userEvent.setup();
-    global.fetch = mockSuccessFetch('Versioned endpoint response.');
+    global.fetch = mockSuccessFetch('Default Azure backend response.');
 
-    // 1. Missing apiUrl in floating initAuraWidget renders clear configuration error without calling fetch
-    const missingWidget = initAuraWidget({
+    // 1. Omitting apiUrl in initAuraWidget defaults to deployed Azure HTTPS backend (no error card)
+    const defaultWidget = initAuraWidget({
       defaultOpen: true,
-      widgetId: 'missing-url-widget',
+      initialView: 'chat',
+      widgetId: 'default-azure-widget',
     });
-    const alertNode = await waitFor(() => {
-      const node = missingWidget.element.shadowRoot.querySelector('[role="alert"]');
-      expect(node).not.toBeNull();
-      return node;
+    expect(defaultWidget.element.getAttribute('api-url')).toBe(DEFAULT_PRODUCTION_BACKEND_URL);
+    const defaultInput = await waitFor(() => {
+      const el = defaultWidget.element.shadowRoot.querySelector('textarea.aura-composer__input');
+      expect(el).not.toBeNull();
+      return el;
     });
-    expect(alertNode.textContent).toContain('AUra Configuration Error');
-    expect(alertNode.textContent).toContain('Backend API URL (apiUrl) is required.');
-    expect(global.fetch).not.toHaveBeenCalled();
-
-    // Error card close button closes the floating panel
-    await user.click(missingWidget.element.shadowRoot.querySelector('.aura-widget-config-error__close'));
+    await user.type(defaultInput, 'Default backend query{Enter}');
     await waitFor(() => {
-      expect(missingWidget.element.shadowRoot.querySelector('[role="dialog"]')).toHaveAttribute('aria-hidden', 'true');
+      expect(global.fetch).toHaveBeenCalledTimes(1);
     });
-    missingWidget.destroy();
+    expect(global.fetch.mock.calls[0][0]).toBe(`${DEFAULT_PRODUCTION_BACKEND_URL}/api/chat`);
+    defaultWidget.destroy();
 
-    // 2. Missing apiUrl in React <AuraChatWidget mode="floating" /> displays configuration error
-    const { unmount } = render(
-      <AuraChatWidget mode="floating" defaultOpen widgetId="react-missing-url" />
+    // 2. Omitting apiUrl in <aura-assistant mode="floating"> uses deployed Azure HTTPS backend
+    const wcFloating = document.createElement('aura-assistant');
+    wcFloating.setAttribute('mode', 'floating');
+    wcFloating.setAttribute('default-open', 'true');
+    wcFloating.setAttribute('initial-view', 'chat');
+    wcFloating.setAttribute('widget-id', 'wc-azure-default');
+    document.body.appendChild(wcFloating);
+    const wcInput = await waitFor(() => {
+      const el = wcFloating.shadowRoot?.querySelector('textarea.aura-composer__input');
+      expect(el).not.toBeNull();
+      return el;
+    });
+    await user.type(wcInput, 'Web component default query{Enter}');
+    await waitFor(() => {
+      expect(global.fetch).toHaveBeenCalledTimes(2);
+    });
+    expect(global.fetch.mock.calls[1][0]).toBe(`${DEFAULT_PRODUCTION_BACKEND_URL}/api/chat`);
+    wcFloating.remove();
+
+    // 3. Omitting apiUrl in React <AuraChatWidget mode="floating" /> uses deployed Azure HTTPS backend cleanly
+    const { getByPlaceholderText, unmount } = render(
+      <AuraChatWidget
+        mode="floating"
+        defaultOpen
+        initialView="chat"
+        widgetId="react-azure-default"
+      />
     );
-    expect(document.body.textContent).toContain('AUra Configuration Error');
-    expect(document.body.textContent).toContain('Backend API URL (apiUrl) is required.');
+    const reactInput = await waitFor(() =>
+      getByPlaceholderText('Ask in English, Hindi, or Hinglish...')
+    );
+    await user.type(reactInput, 'React default query{Enter}');
+    await waitFor(() => {
+      expect(global.fetch).toHaveBeenCalledTimes(3);
+    });
+    expect(global.fetch.mock.calls[2][0]).toBe(`${DEFAULT_PRODUCTION_BACKEND_URL}/api/chat`);
     unmount();
 
-    // 3. Insecure non-local HTTP URL in inline <aura-assistant> also surfaces configuration error
+    // 4. Insecure non-local HTTP URL in inline <aura-assistant> surfaces configuration error
     const inlineInsecure = document.createElement('aura-assistant');
     inlineInsecure.setAttribute('api-url', 'http://public-insecure.example.com');
     document.body.appendChild(inlineInsecure);
@@ -462,16 +494,18 @@ describe('AUra Floating Widget, Banking Services Dashboard & Guided Journeys', (
     });
     inlineInsecure.remove();
 
-    // 4. resolveApiConfig + apiRequest enforce requireApiUrl cleanly
+    // 5. resolveApiConfig + apiRequest support useWidgetDefault and explicit requireApiUrl
+    const widgetResolved = resolveApiConfig({ useWidgetDefault: true });
+    expect(widgetResolved.baseUrl).toBe(DEFAULT_PRODUCTION_BACKEND_URL);
     const strictResolved = resolveApiConfig({ requireApiUrl: true });
     expect(strictResolved.baseUrl).toBe('');
     expect(strictResolved.baseUrlErrorCode).toBe('MISSING_URL');
     await expect(
       apiRequest('/api/chat', { method: 'POST', body: { message: 'hi' } }, { requireApiUrl: true })
     ).rejects.toMatchObject({ code: 'MISSING_URL' });
-    expect(global.fetch).not.toHaveBeenCalled();
+    expect(global.fetch).toHaveBeenCalledTimes(3);
 
-    // 5. Explicit localhost and versioned /api/v1 endpoints work cleanly
+    // 6. Explicit localhost and versioned /api/v1 overrides still work cleanly
     const localVersionedWidget = initAuraWidget({
       apiUrl: 'http://localhost:8000',
       chatEndpoint: '/api/v1/chat',
@@ -486,9 +520,9 @@ describe('AUra Floating Widget, Banking Services Dashboard & Guided Journeys', (
     });
     await user.type(input, 'Versioned API check{Enter}');
     await waitFor(() => {
-      expect(global.fetch).toHaveBeenCalledTimes(1);
+      expect(global.fetch).toHaveBeenCalledTimes(4);
     });
-    expect(global.fetch.mock.calls[0][0]).toBe('http://localhost:8000/api/v1/chat');
+    expect(global.fetch.mock.calls[3][0]).toBe('http://localhost:8000/api/v1/chat');
     localVersionedWidget.destroy();
   });
 });

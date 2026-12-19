@@ -1,4 +1,4 @@
-import { IS_WIDGET_BUILD } from '@aura-runtime-defaults';
+import { DEFAULT_PRODUCTION_BACKEND_URL, IS_WIDGET_BUILD } from '@aura-runtime-defaults';
 import { parseEnabledServicesInput } from './bankingServices.js';
 import { validateApiBaseUrl } from '../services/api.js';
 import { normalizeLanguage } from '../services/languageService.js';
@@ -70,14 +70,23 @@ export function validateWidgetConfig(
   const themeRaw = String(opts.theme || 'light').trim().toLowerCase();
   const theme = themeRaw === 'dark' ? 'dark' : 'light';
 
+  const rawApiUrl = typeof opts.apiUrl === 'string' ? opts.apiUrl.trim() : opts.apiUrl;
+  const hasExplicitApiUrl = rawApiUrl !== undefined && rawApiUrl !== null && rawApiUrl !== '';
   const shouldRequireApiUrl =
     requireApiUrl !== undefined
       ? Boolean(requireApiUrl)
       : opts.requireApiUrl !== undefined
         ? Boolean(opts.requireApiUrl)
-        : mode === 'floating' || IS_WIDGET_BUILD;
+        : false;
+  const shouldUseProductionDefault =
+    !hasExplicitApiUrl && !shouldRequireApiUrl && (mode === 'floating' || IS_WIDGET_BUILD);
+  const effectiveApiCandidate = hasExplicitApiUrl
+    ? opts.apiUrl
+    : shouldUseProductionDefault
+      ? DEFAULT_PRODUCTION_BACKEND_URL
+      : opts.apiUrl;
 
-  const apiCheck = validateApiBaseUrl(opts.apiUrl, { required: shouldRequireApiUrl });
+  const apiCheck = validateApiBaseUrl(effectiveApiCandidate, { required: shouldRequireApiUrl });
   const apiUrl = apiCheck.valid ? apiCheck.normalized || undefined : undefined;
   const configError = apiCheck.valid ? '' : apiCheck.reason;
 

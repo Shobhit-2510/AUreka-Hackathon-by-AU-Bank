@@ -7,6 +7,7 @@ import type {
   registerAuraAssistant,
   validateWidgetConfig,
   resolveBankingServices,
+  DEFAULT_PRODUCTION_BACKEND_URL,
   DEFAULT_BANKING_SERVICES,
   VALID_SERVICE_IDS,
 } from './index.d.ts';
@@ -51,6 +52,7 @@ export declare function useChat(options?: {
   feedbackEndpoint?: string;
   timeoutMs?: number;
   requireApiUrl?: boolean;
+  useWidgetDefault?: boolean;
   initialLanguage?: AuraLanguage;
   storageNamespace?: string;
 }): {
@@ -91,6 +93,7 @@ export declare const AuraVoiceClient: typeof VoiceClientClass;
 export declare function useVoice(options?: VoiceClientOptions): Record<string, unknown>;
 
 export {
+  DEFAULT_PRODUCTION_BACKEND_URL,
   DEFAULT_BANKING_SERVICES,
   VALID_SERVICE_IDS,
   resolveBankingServices,

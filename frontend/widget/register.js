@@ -8,6 +8,7 @@ import {
   resolveBankingServices,
 } from '../src/config/bankingServices.js';
 import { validateWidgetConfig } from '../src/config/widgetConfig.js';
+import { DEFAULT_PRODUCTION_BACKEND_URL } from '../src/services/api.js';
 import {
   AuraAssistantElement,
   registerAuraAssistant,
@@ -156,6 +157,7 @@ export {
   AuraAssistantElement,
   registerAuraAssistant,
   validateWidgetConfig,
+  DEFAULT_PRODUCTION_BACKEND_URL,
   DEFAULT_BANKING_SERVICES,
   VALID_SERVICE_IDS,
   resolveBankingServices,

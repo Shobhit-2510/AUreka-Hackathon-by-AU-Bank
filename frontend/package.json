@@ -1,6 +1,6 @@
 {
   "name": "aureka-ai-assistant",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": false,
   "description": "AUra – Embeddable floating AU Bank AI Discovery Assistant with Banking Services Dashboard, Guided Journeys, Shadow DOM Web Component, and FastAPI RAG integration.",
   "type": "module",
