@@ -2,15 +2,21 @@ import asyncio
 from contextlib import asynccontextmanager, suppress
 import logging
 import os
+import re
 from uuid import uuid4
 
 import anyio
 from dotenv import load_dotenv
-from fastapi import APIRouter, FastAPI, HTTPException, Request, status
+from fastapi import APIRouter, FastAPI, File, Form, HTTPException, Request, UploadFile, status
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from .config import ENV_FILE, RetrievalConfig, _clean_env_value, load_retrieval_config
+from .document_parser import (
+    MAX_UPLOAD_BYTES,
+    DocumentValidationError,
+    parse_uploaded_document,
+)
 from .orchestrator import RagOrchestrator
 from .schemas import (
     ChatRequest,
@@ -19,8 +25,12 @@ from .schemas import (
     FeedbackResponse,
     SessionCreateRequest,
     SessionCreateResponse,
+    normalize_language,
 )
 from .security import SlidingWindowRateLimiter, extract_client_ip
+
+_SESSION_ID_RE = re.compile(r"^[A-Za-z0-9_-]{1,128}$")
+_READ_CHUNK_BYTES = 64 * 1024
 
 logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/api", tags=["retrieval"])
@@ -77,6 +87,64 @@ async def chat_endpoint(body: ChatRequest, request: Request) -> ChatResponse:
     _enforce_rate_limit(request, "chat", chat_limit)
     orchestrator = _get_orchestrator(request)
     return await orchestrator.handle_chat(body)
+
+
+@router.post("/chat/upload", response_model=ChatResponse)
+async def chat_upload_endpoint(
+    request: Request,
+    file: UploadFile = File(...),
+    message: str = Form(default=""),
+    session_id: str | None = Form(default=None),
+    language: str = Form(default="English"),
+) -> ChatResponse:
+    """Process a PDF, TXT, or DOCX upload in memory alongside a customer question."""
+    _, chat_limit, _, _, _ = _get_runtime_security_settings(request)
+    _enforce_rate_limit(request, "chat", chat_limit)
+    orchestrator = _get_orchestrator(request)
+
+    cleaned_session_id = session_id.strip() if isinstance(session_id, str) and session_id.strip() else None
+    if cleaned_session_id is not None and not _SESSION_ID_RE.match(cleaned_session_id):
+        raise HTTPException(status_code=400, detail="session_id contains invalid characters")
+
+    cleaned_message = (message or "").strip()
+    if len(cleaned_message) > 2000:
+        raise HTTPException(status_code=400, detail="message exceeds maximum length of 2000 characters")
+
+    chunks: list[bytes] = []
+    total_read = 0
+    try:
+        while True:
+            chunk = await file.read(_READ_CHUNK_BYTES)
+            if not chunk:
+                break
+            total_read += len(chunk)
+            if total_read > MAX_UPLOAD_BYTES:
+                raise HTTPException(
+                    status_code=413,
+                    detail="File exceeds the maximum allowed size of 5 MB.",
+                )
+            chunks.append(chunk)
+    finally:
+        await file.close()
+
+    raw_bytes = b"".join(chunks)
+    try:
+        parsed_doc = await anyio.to_thread.run_sync(
+            lambda: parse_uploaded_document(
+                filename=file.filename,
+                content_type=file.content_type,
+                raw_bytes=raw_bytes,
+            )
+        )
+    except DocumentValidationError as exc:
+        raise HTTPException(status_code=exc.status_code, detail=exc.message) from exc
+
+    return await orchestrator.handle_chat_with_document(
+        message=cleaned_message,
+        session_id=cleaned_session_id,
+        language=normalize_language(language),
+        uploaded_document=parsed_doc,
+    )
 
 
 @router.post("/session", response_model=SessionCreateResponse)
