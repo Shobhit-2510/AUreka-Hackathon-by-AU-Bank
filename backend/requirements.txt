@@ -12,6 +12,7 @@ litellm
 tenacity
 pydantic-settings
 fastapi
+python-multipart
 uvicorn[standard]
 datasketch
 pymupdf>=1.25.0

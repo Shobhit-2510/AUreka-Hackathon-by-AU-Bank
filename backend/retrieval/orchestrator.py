@@ -11,10 +11,17 @@ from langchain_core.messages import BaseMessage
 from db.repositories import record_chat_feedback
 
 from .config import RetrievalConfig
+from .document_parser import ParsedUploadedDocument
 from .generator import DEFAULT_SUGGESTIONS, OFFICIAL_SUPPORT_CITATION, GroundedGenerator
 from .retriever import HybridRetriever
-from .schemas import ChatRequest, ChatResponse, FeedbackRequest
+from .schemas import ChatRequest, ChatResponse, FeedbackRequest, SupportedLanguage
 from .security import GENERAL_INFO_DISCLAIMER, PRIVACY_REDACTION_NOTICE, SecurityGuardrails
+
+_DEFAULT_UPLOAD_PROMPTS: dict[SupportedLanguage, str] = {
+    "English": "Please summarize the uploaded document and highlight any AU Bank-relevant points or actions.",
+    "Hindi": "कृपया अपलोड किए गए दस्तावेज़ का सारांश बताएं और AU Bank से जुड़े मुख्य बिंदु समझाएं।",
+    "Hinglish": "Please upload kiye gaye document ka summary batayein aur AU Bank se jude key points explain karein.",
+}
 
 logger = logging.getLogger(__name__)
 MAX_IN_MEMORY_SESSIONS = 1000
@@ -195,4 +202,118 @@ class RagOrchestrator:
             session_id=session_id,
             disclaimer=disclaimer,
             safety_flags=combined_flags,
+        )
+
+    async def handle_chat_with_document(
+        self,
+        *,
+        message: str,
+        session_id: str | None,
+        language: SupportedLanguage,
+        uploaded_document: ParsedUploadedDocument,
+    ) -> ChatResponse:
+        """Process a customer question and sanitized document through layered security and RAG."""
+        active_session_id = session_id or f"aura_{uuid4()}"
+        session_hash = hashlib.sha256(active_session_id.encode("utf-8")).hexdigest()[:12]
+        raw_query = (message or "").strip() or _DEFAULT_UPLOAD_PROMPTS[language]
+
+        inspection = self.guardrails.inspect_input(raw_query, language)
+        if not inspection.allowed:
+            logger.warning(
+                "Upload chat input blocked session_hash=%s reason=%s flags=%s",
+                session_hash,
+                inspection.block_reason,
+                inspection.safety_flags,
+            )
+            return ChatResponse(
+                answer=inspection.refusal_message or "",
+                sources=[OFFICIAL_SUPPORT_CITATION],
+                suggested_questions=list(DEFAULT_SUGGESTIONS[language]),
+                status="blocked",
+                session_id=active_session_id,
+                disclaimer=inspection.disclaimer or GENERAL_INFO_DISCLAIMER[language],
+                safety_flags=list(dict.fromkeys([*inspection.safety_flags, *uploaded_document.safety_flags])),
+                attachment_info=uploaded_document.to_metadata(),
+            )
+
+        clean_query = self._pre_check(inspection.clean_query) if self._pre_check else inspection.clean_query
+        history_store = self.session_store.get_history(active_session_id)
+        recent_history = (
+            history_store.messages[-self.cfg.history_window :]
+            if self.cfg.history_window > 0
+            else []
+        )
+
+        doc_snippet = uploaded_document.extracted_text[:400].replace("\n", " ").strip()
+        retrieval_base = (
+            clean_query
+            if len(clean_query.split()) >= 6
+            else f"{clean_query} {doc_snippet}".strip()
+        )
+        retrieval_query = _contextualize_query(retrieval_base, recent_history)
+        docs = await self.retriever.aretrieve(retrieval_query)
+
+        if hasattr(self.generator, "agenerate_checked"):
+            answer, sources, suggestions, cannot_answer, gen_flags = await self.generator.agenerate_checked(
+                query=clean_query,
+                language=language,
+                history=recent_history,
+                docs=docs,
+                uploaded_document=uploaded_document,
+            )
+        else:
+            answer, sources, suggestions, cannot_answer = await self.generator.agenerate(
+                query=clean_query,
+                language=language,
+                history=recent_history,
+                docs=docs,
+                uploaded_document=uploaded_document,
+            )
+            gen_flags = []
+
+        output_check = self.guardrails.validate_output(
+            answer,
+            suggestions,
+            language,
+            default_suggestions=DEFAULT_SUGGESTIONS[language],
+        )
+        answer = output_check.answer
+        suggestions = output_check.suggested_questions
+        output_blocked = output_check.blocked or any(flag.endswith("_blocked") for flag in gen_flags)
+        if output_check.blocked:
+            cannot_answer = True
+            sources = [OFFICIAL_SUPPORT_CITATION]
+
+        combined_flags = list(
+            dict.fromkeys(
+                [
+                    *inspection.safety_flags,
+                    *uploaded_document.safety_flags,
+                    *gen_flags,
+                    *output_check.safety_flags,
+                ]
+            )
+        )
+
+        if not output_blocked:
+            if inspection.advice_mode == "hybrid" and not cannot_answer:
+                answer = f"{answer}\n\n**Note:** {GENERAL_INFO_DISCLAIMER[language]}"
+            if "pii_redacted" in inspection.safety_flags:
+                answer = f"**Privacy Notice:** {PRIVACY_REDACTION_NOTICE[language]}\n\n{answer}"
+
+        history_store.add_user_message(f"[Uploaded {uploaded_document.filename}] {clean_query}")
+        history_store.add_ai_message(answer)
+
+        chat_status = "blocked" if output_blocked else ("abstained" if cannot_answer else "success")
+        disclaimer = inspection.disclaimer or GENERAL_INFO_DISCLAIMER[language]
+
+        return ChatResponse(
+            answer=answer,
+            sources=sources,
+            suggested_questions=suggestions,
+            status=chat_status,
+            session_id=active_session_id,
+            disclaimer=disclaimer,
+            safety_flags=combined_flags,
+            attachment_info=uploaded_document.to_metadata(),
         )

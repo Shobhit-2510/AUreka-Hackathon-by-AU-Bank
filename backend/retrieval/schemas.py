@@ -86,6 +86,7 @@ class ChatResponse(BaseModel):
     session_id: str | None = None
     disclaimer: str | None = None
     safety_flags: list[str] = Field(default_factory=list)
+    attachment_info: dict[str, Any] | None = None
 
 
 class SessionCreateRequest(BaseModel):
