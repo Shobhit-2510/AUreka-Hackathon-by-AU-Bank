@@ -1,109 +1,128 @@
-# AUra — Intelligent Banking Discovery Assistant
+![Banner](./assets/banner.svg)
 
-AI-powered conversational search assistant built for **AUreka: Hackathon by AU Small Finance Bank** by Team **AlphaQuestTeam** (Madhusudhan Reddy Ayyaluri & Shobhit Kumar).
+<p align="center">
+  <a href="https://www.npmjs.com/package/aureka-ai-assistant"><code>npm: aureka-ai-assistant</code></a> ·
+  <code>Azure Container Apps</code> ·
+  <code>Python 3.11 · FastAPI</code> ·
+  <code>OpenSearch Hybrid RAG</code> ·
+  <code>React 19 · Vite 6</code> ·
+  <code>License: MIT</code>
+</p>
+
+> AI-powered multilingual conversational search assistant built for **AUreka: Hackathon by AU Small Finance Bank** by Team **AlphaQuestTeam** (Madhusudhan Reddy Ayyaluri & Shobhit Kumar).
+
+---
 
 ## Overview
 
-- **Problem:** AU Small Finance Bank's public website (`au.bank.in`) spans **3,403** deduplicated sitemap URLs (`1,336` in `sitemap.xml` + `2,067` in `blog-sitemap.xml`) plus linked PDFs—making it hard for customers to find accurate, up-to-date product, fee, policy, and eligibility details.
-- **Solution:** A grounded Hybrid-RAG assistant supporting **English**, **Hindi**, and **Hinglish** (plus Web Speech voice input), backed by OpenSearch (`website-documents`), layered safety/citation gates, and an embeddable Shadow DOM Web Component (`<aura-assistant>`).
+- **Problem:** AU Small Finance Bank's public website (`au.bank.in`) spans **3,403** deduplicated sitemap URLs (`1,336` in `sitemap.xml` + `2,067` in `blog-sitemap.xml`) plus linked PDFs—making it challenging for customers to quickly discover accurate, up-to-date product, fee, policy, and eligibility details.
+- **Solution:** **AUra** is a grounded Hybrid-RAG discovery assistant supporting **English**, **Hindi**, and **Hinglish** (plus Web Speech voice input), backed by OpenSearch (`website-documents`), layered PII/guardrail gates, `au.bank.in` citation enforcement, and an embeddable Shadow DOM Web Component (`<aura-assistant>`) published as [`aureka-ai-assistant`](https://www.npmjs.com/package/aureka-ai-assistant).
 
-## Documentation Map
+---
 
-| Document | What It Covers |
-|---|---|
-| [ARCHITECTURE.md](ARCHITECTURE.md) | End-to-end system diagram, design tradeoffs, RAM/hosting constraints, deferred Redis/PostgreSQL extension hooks, and CI/CD topology |
-| [SECURITY.md](SECURITY.md) | Layered prompt-injection, jailbreak, leakage, rate-limiting, credential/PII protection, responsible AI boundaries, and known limitations |
-| [CONTRIBUTING.md](CONTRIBUTING.md) | Git & branch workflow, dev setup, pre-PR verification checklist, and known gotchas/troubleshooting |
-| [backend/README.md](backend/README.md) | Backend overview, shared `backend/.env` reference, Docker setup, and backend test commands |
-| [backend/retrieval/README.md](backend/retrieval/README.md) | Hybrid RAG pipeline (`BM25` + dense `k-NN` + RRF), LiteLLM grounded generator, FastAPI chat/session/feedback endpoints |
-| [backend/ingestion/README.md](backend/ingestion/README.md) | Sitemap & PDF ingestion pipeline, MinHash LSH dedup, conflict detection, delta refresh, and env-var configuration |
-| [backend/app/README.md](backend/app/README.md) | Standalone Admin API (`/api/admin/crawl-status`, `/api/admin/refresh`, `/api/admin/failures`, `/api/admin/jobs`, `/api/admin/conflicts`) with fail-closed `X-Admin-Key` auth, single-flight locking, and job audit tracking |
-| [backend/tests/README.md](backend/tests/README.md) | Ingestion & Admin API pytest suite (20 offline tests) |
-| [backend/retrieval/tests/README.md](backend/retrieval/tests/README.md) | Retrieval & FastAPI contract pytest suite (9 offline tests) |
-| [.github/workflows/README.md](.github/workflows/README.md) | GitHub Actions CI/CD (GHCR + Azure Container Apps deploy) and 24h auto-ingestion workflows |
-| [frontend/README.md](frontend/README.md) | React + Vite standalone app, Shadow DOM `<aura-assistant>` Web Component, React library build, and REST/voice contracts |
+## Key Engineering Highlights
 
-## Quickstart (Local Run)
+- **Hybrid RAG with Reciprocal Rank Fusion (`c=60`):** Combines OpenSearch **BM25** lexical search (`OpenSearchRetriever`) and **Dense k-NN** vector search (`OpenSearchVectorSearch` with `EmbeddingNandi-450M` on CPU float32) via LangChain `EnsembleRetriever`, with optional `CrossEncoderReranker` and `tenacity` retries (`backend/retrieval/retriever.py`).
+- **Grounded Generation & Citation Allowlist:** Uses `litellm.acompletion` with structured `GroundedAnswer` Pydantic outputs, strict abstention rules, and `resolve_citations` enforcing `au.bank.in` source links (`backend/retrieval/generator.py`).
+- **Layered Security & PII Shield:** Protects every request with Luhn/Verhoeff credential and PII redaction (`pii.py`), prompt-injection / jailbreak / financial-advice guardrails (`guardrails.py`), and a bounded sliding-window `429` rate limiter (`rate_limiter.py`).
+- **Multilingual & Document-Aware:** Normalizes `en` / `hi` / `hinglish` queries (`schemas.py`), contextualizes short follow-ups (`<= 10` words) via `InMemorySessionStore` (`orchestrator.py`), and supports user-uploaded PDF/TXT/DOCX parsing (`document_parser.py`).
+- **Automated Ingestion & OCR Pipeline:** Crawls sitemaps, deduplicates near-identical pages with MinHash LSH (`datasketch`), extracts tables/text from PDFs via `pymupdf4llm` and `rapidocr-onnxruntime` (`opencv-python-headless`), and indexes chunks into OpenSearch (`backend/ingestion/ingest_urls.py`).
+- **PostgreSQL Feedback & Admin API:** Logs chat feedback and session telemetry via SQLAlchemy 2.0 + `psycopg` (`backend/db/`, `backend/app/admin_api.py`).
+- **Embeddable npm Web Component:** Built with React 19 + Vite 6 as `<aura-assistant>` (Shadow DOM isolated), React wrapper (`AuraChatWidget`), and vanilla JS initializer (`initAuraWidget`), preconfigured for the Azure Container Apps backend (`aura-backend.livelymoss-14e85e59.uaenorth.azurecontainerapps.io`).
+- **Automated CI/CD:** GitHub Actions workflows run daily delta ingestion at `02:00 UTC` opening `chore/auto-ingest` PRs (`.github/workflows/auto_ingest.yml`) and build/push `aura-backend:latest` to GHCR (`.github/workflows/backend-image.yml`).
 
-### 1. Start the Backend Retrieval API
+---
 
-Ensure `backend/.env` has valid `OPENSEARCH_URL`, `OPENSEARCH_USERNAME`, `OPENSEARCH_PASSWORD`, and your LLM API key (e.g., `GEMINI_API_KEY` or `GROQ_API_KEY`). See [backend/README.md](backend/README.md) for the full variable list.
+## System Architecture
 
-```powershell
-cd backend
-pip install -r requirements.txt
-uvicorn retrieval.api:app --host 0.0.0.0 --port 8000 --reload
+```mermaid
+flowchart LR
+  subgraph Ingestion["Offline & Daily Ingestion (auto_ingest.yml)"]
+    S["AU Bank Sitemaps & PDFs (3,403 URLs)"] --> P["Parser & OCR (pymupdf4llm / RapidOCR)"]
+    P --> D["MinHash LSH Dedup & Table-Aware Chunking"]
+    D --> E1["EmbeddingNandi-450M (CPU float32)"]
+    E1 --> OS[("OpenSearch Index: website-documents")]
+  end
+
+  subgraph Client["Embeddable Frontend (npm: aureka-ai-assistant)"]
+    U["User (EN / HI / Hinglish / Voice)"] --> WC["<aura-assistant> Shadow DOM Widget (React 19 + Vite 6)"]
+  end
+
+  subgraph Backend["FastAPI Retrieval & Guardrail Service (Azure Container Apps)"]
+    WC -->|"POST /chat, /session, /feedback"| RL["Sliding-Window Rate Limiter (429)"]
+    RL --> PII["PII & Credential Shield (Luhn / Verhoeff)"]
+    PII --> GR["Prompt Injection & Advice Guardrails"]
+    GR --> ORC["RagOrchestrator & Session Store (<=10w Contextualizer)"]
+    ORC --> HYB["HybridRetriever: BM25 + k-NN (RRF c=60)"]
+    OS <-->|"Tenacity Retries"| HYB
+    HYB --> GEN["GroundedGenerator (LiteLLM + GroundedAnswer)"]
+    GEN --> CIT["au.bank.in Citation Allowlist & Output Gate"]
+    CIT -->|"Grounded Response + Citations"| WC
+    ORC --> DB[("PostgreSQL (SQLAlchemy 2.0 + psycopg)")]
+  end
 ```
 
-Verify the server is healthy:
-
-```powershell
-curl.exe -s http://localhost:8000/health
-```
-
-### 2. Start the Frontend App
-
-```powershell
-cd frontend
-Copy-Item .env.example .env
-npm install
-npm run dev
-```
-
-- **Main application:** `http://localhost:5173`
-- **Shadow DOM widget demo:** `http://localhost:5173/widget-demo.html`
-
-> [!NOTE]
-> The ingestion pipeline (`backend/ingestion/ingest_urls.py`) and Admin API (`backend/app/admin.py`) run separately from the Retrieval API. See [backend/ingestion/README.md](backend/ingestion/README.md) and [backend/app/README.md](backend/app/README.md).
+---
 
 ## Repository Structure
 
-```text
-Repo/
-├── .github/
-│   └── workflows/
-│       ├── auto_ingest.yml          # Daily 02:00 UTC delta ingestion -> chore/auto-ingest PR
-│       └── backend-image.yml        # Builds & pushes aura-backend:latest to ghcr.io
-│
-├── backend/
-│   ├── app/                         # Standalone Admin API (crawl status & manual refresh)
-│   ├── ingestion/                   # Sitemap/PDF crawler, table-aware chunker, OpenSearch indexer
-│   │   ├── crawler/                 # Sitemap parser, robots/domain policy, HTML & PDF extractors
-│   │   ├── data/                    # vectorized_links.json, crawl_history.json, sitemaps/
-│   │   ├── indexing/                # Table-aware chunking, EmbeddingNandi-450M, OpenSearch store
-│   │   ├── pipeline/                # Runner, batching, MinHash LSH dedup, conflict detection
-│   │   └── tracking/                # Atomic JSON state, 24h freshness, crawl history, alerts
-│   ├── retrieval/                   # Hybrid RAG (BM25 + k-NN RRF), LiteLLM generator, FastAPI API
-│   │   └── tests/                   # Retrieval & FastAPI contract tests
-│   ├── tests/                       # Ingestion & Admin API unit/integration tests
-│   ├── Dockerfile                   # python:3.11-slim + CPU PyTorch serving retrieval.api:app:7860
-│   └── requirements.txt
-│
-├── frontend/                        # React + Vite app & <aura-assistant> Shadow DOM Web Component
-│   ├── public/                      # Static assets & widget-demo.html
-│   ├── src/                         # Components, hooks, services, styles, webcomponent, tests
-│   └── widget/                      # Web Component auto-registration entry
-│
-├── ARCHITECTURE.md
-├── CONTRIBUTING.md
-└── README.md
+| Path | Purpose | Docs |
+| --- | --- | --- |
+| `backend/retrieval/` | FastAPI service (`api.py`), `HybridRetriever`, `GroundedGenerator`, `RagOrchestrator`, `document_parser.py`, `security/` | [Retrieval README](./backend/retrieval/README.md) |
+| `backend/ingestion/` | Sitemap & PDF crawler, `pymupdf4llm` / `rapidocr-onnxruntime`, MinHash LSH dedup (`ingest_urls.py`) | [Backend README](./backend/README.md) |
+| `backend/app/` & `backend/db/` | Admin API (`admin_api.py`), SQLAlchemy 2.0 models & PostgreSQL feedback persistence | [Architecture](./ARCHITECTURE.md) |
+| `frontend/` | React 19 + Vite 6 app, `<aura-assistant>` Web Component, `widget-demo.html` | [Frontend README](./frontend/README.md) |
+| `evaluation/` | RAG evaluation suite & 100-case benchmark | — |
+| `.github/workflows/` | `auto_ingest.yml` (daily delta ingestion PRs) & `backend-image.yml` (GHCR Docker build) | [Contributing](./CONTRIBUTING.md) |
+| `SECURITY.md` | Security policy and vulnerability reporting | [Security](./SECURITY.md) |
+
+---
+
+## Verified Tech Stack
+
+| Layer | Technologies |
+| --- | --- |
+| **Backend & API** | Python `3.11`, FastAPI, Uvicorn, Pydantic v2 (`pydantic-settings`), `litellm`, `python-multipart` |
+| **Hybrid RAG & ML** | OpenSearch (`opensearch-py`, `langchain-opensearch`), `langchain`, `langchain-community`, `langchain-huggingface`, `langchain-text-splitters`, `sentence-transformers` (`EmbeddingNandi-450M`), `tenacity` |
+| **Ingestion & OCR** | `pymupdf` (`>=1.25.0`), `pymupdf4llm` (`>=0.0.17`), `rapidocr-onnxruntime`, `opencv-python-headless`, `beautifulsoup4`, `datasketch` |
+| **Database** | PostgreSQL, SQLAlchemy (`>=2.0.0`), `psycopg[binary]` (`>=3.1.0`) |
+| **Frontend & Widget** | React `19.1`, Vite `6.3`, `lucide-react`, Shadow DOM Web Component (`aureka-ai-assistant` on npm) |
+| **Testing & DevOps** | `pytest`, Vitest `3.1`, `@testing-library/react`, `jsdom`, Docker (`python:3.11-slim`), GitHub Actions, GHCR, Azure Container Apps |
+
+---
+
+## Local Setup & Run Commands
+
+### 1. Backend API (`backend/`)
+
+```bash
+cd backend
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+
+# Configure backend/.env (OpenSearch URL, LiteLLM keys, PostgreSQL DSN)
+uvicorn retrieval.api:app --host 0.0.0.0 --port 8000 --reload
 ```
 
-## Testing
+### 2. Frontend & Web Component (`frontend/`)
 
-```powershell
-# Backend ingestion & admin tests
-python -m pytest backend/tests -v
+```bash
+cd frontend
+npm install
 
-# Backend retrieval & FastAPI contract tests
-python -m pytest backend/retrieval/tests -v
+# Run local dev server
+npm run dev
 
-# Frontend Vitest suite (from frontend/)
+# Build app + npm Web Component library
+npm run build:all
+```
+
+### 3. Tests
+
+```bash
+# Backend retrieval & guardrail unit tests (from repo root)
+python -m pytest backend/retrieval/tests/ -q
+
+# Frontend & widget unit tests (from frontend/)
 npm test
 ```
-
-## Deployment & CI/CD Summary
-
-- **Backend:** Packaged via [backend/Dockerfile](backend/Dockerfile), published to GitHub Container Registry (`ghcr.io/<owner>/aura-backend`), and automatically deployed to **Azure Container Apps** (`aura-backend` in `aura-rg-uae`, `2.0` CPU / `4.0 GiB` RAM for `EmbeddingNandi-450M`) by [backend-image.yml](.github/workflows/backend-image.yml) on pushes to `main`.
-- **Frontend:** Hosted as a static Vite/React build on **Vercel**, pointing `VITE_API_BASE_URL` at the Azure Container App URL.
-- **24h Auto-Ingestion:** Scheduled daily at `02:00 UTC` via [auto_ingest.yml](.github/workflows/auto_ingest.yml), opening an auto-merged PR on `chore/auto-ingest` when tracking JSONs or sitemaps change (subject to Cloudflare datacenter IP rules—see [ARCHITECTURE.md](ARCHITECTURE.md#cicd--cloud-topology)).
